@@ -3421,6 +3421,7 @@ const STRINGS = {
     goal: goal => `Goal — ${goal}`,
     collected: "Collected",
     completedTitle: "Completed fundraisers",
+    fundraiserLink: "Fundraiser ↓",
     countLine: (n, done) => `${n} titles now on the site` +
       (done ? ` · <a class="completed-link" href="#completed">Fundraiser ↓</a>` : ""),
     introH1: "rusub — human-made subtitles. here collect russian subtitles that are translated and formatted by people",
@@ -3468,6 +3469,7 @@ const STRINGS = {
     goal: goal => `Цель — ${goal}`,
     collected: "Собрано",
     completedTitle: "Завершённые сборы",
+    fundraiserLink: "Сборы ↓",
     countLine: (n, done) => `на сайте уже ${n} тайтлов` +
       (done ? ` · <a class="completed-link" href="#completed">Сборы ↓</a>` : ""),
     introH1: "rusub — субтитры, сделанные людьми. здесь собраны русские субтитры, переведённые и оформленные людьми",
@@ -4312,11 +4314,7 @@ function renderShell(){
   document.title = t("docTitle");
   const h1 = document.querySelector(".intro h1");
   if(h1) h1.textContent = t("introH1");
-  // Ссылка на телеграм — прямой ребёнок шапки (панель subcompare живёт
-  // внутри .intro-top и под этот селектор не попадает).
-  const tgLink = Array.from(document.querySelector(".intro").children)
-    .find(el => el.tagName === "A");
-  if(tgLink) tgLink.textContent = t("telegramLink");
+  // Тексты subcompare (сама строка собирается в renderMetaLine).
   const scL1 = document.getElementById("subcompare-l1");
   if(scL1) scL1.textContent = t("subcompareL1");
   const scL2 = document.getElementById("subcompare-l2");
@@ -4356,36 +4354,57 @@ function renderFaq(){  const faq = document.querySelector(".faq");
   });
 }
 
-// Серая строка над заголовком: телеграм · счётчик · сборы
-// (пилюля языка живёт в левом верхнем углу, не в строке).
-// Классы штатные (.updated, .type-toggle, .type-option, .completed-link) —
-// CSS не трогаем. Статичную ссылку на телеграм из шапки забираем в строку.
+// Серая мета-зона шапки: язык слева, subcompare справа вверху.
+// Десктоп: по центру две строки — счётчик, под ним telegram · fundraiser.
+// Уже 1280px: верхняя строка — вертикальная пилюля слева, telegram/fundraiser
+// слева в центре, subcompare справа, а счётчик — отдельной строкой ближе
+// к заголовку. Пилюля дублируется: уголок (#lang-corner, десктоп) и строка
+// (.lang-inline, уже 1280px) — CSS показывает одну из них, обработчик языка
+// делегирован на document ([data-lang]).
 let cachedTgHref = "";
+const TG_FALLBACK_HREF = "https://t.me/+g35p_Ftq7PY0YWZi";
 function renderMetaLine(titleCount, doneCount){
-  const line = document.getElementById("title-count");
-  if(!line) return;
-  const header = line.closest(".intro");
-  if(header && !cachedTgHref){
-    const directA = Array.from(header.children).find(el => el.tagName === "A");
-    if(directA) cachedTgHref = directA.href;
+  const top = document.getElementById("intro-top");
+  if(!top) return;
+  if(!cachedTgHref){
+    const header = top.closest(".intro");
+    const directA = header ? Array.from(header.children).find(el => el.tagName === "A") : null;
+    const oldA = top.querySelector("a[href*='t.me']");
+    cachedTgHref = (directA && directA.href) || (oldA && oldA.href) || TG_FALLBACK_HREF;
+    if(directA) directA.remove();
   }
   const btnBase = "min-height:0;padding:5px 11px;";
   const pill =
     `<span class="type-toggle" role="group" aria-label="${escapeHtml(t("langGroup"))}" style="vertical-align:middle;">` +
     `<button type="button" class="type-option" data-lang="en" style="${btnBase}color:${lang === "en" ? "#fff" : "#5b6266"};">EN</button>` +
     `<button type="button" class="type-option" data-lang="ru" style="${btnBase}color:${lang === "ru" ? "#fff" : "#5b6266"};">РУ</button></span>`;
-  line.innerHTML = pill +
-    `<span class="meta-lead"> · </span>` +
-    (cachedTgHref ? `<a class="completed-link" href="${escapeHtml(cachedTgHref)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("telegramLink"))}</a> · ` : "") +
-    `${t("countLine")(titleCount, doneCount)}`;
-  // Дубликат пилюли в левый верхний угол — виден на всех ширинах
-  // (внутри строки пилюля всегда скрыта через CSS).
+  const tg = cachedTgHref ? `<a class="completed-link" href="${escapeHtml(cachedTgHref)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("telegramLink"))}</a>` : "";
+  const fund = doneCount ? `<a class="completed-link" href="#completed">${escapeHtml(t("fundraiserLink"))}</a>` : "";
+  const sep = `<span class="meta-sep"> · </span>`;
+  const combo = [tg, fund].filter(Boolean).join(sep);
+  const count = t("countLine")(titleCount, 0);
+  top.innerHTML =
+    `<div class="headline-row">` +
+      `<span class="lang-inline">${pill}</span>` +
+      `<div class="meta-side">` +
+        `<div class="meta-line meta-line--combo">${combo}</div>` +
+        `<div class="meta-line meta-line--split meta-line--tg">${tg}</div>` +
+        `<div class="meta-line meta-line--split meta-line--fund">${fund}</div>` +
+        `<div class="meta-line meta-line--count">${escapeHtml(count)}</div>` +
+      `</div>` +
+      `<aside class="subcompare" id="subcompare">` +
+        `<a class="subcompare-link" href="https://subcompare.pages.dev" target="_blank" rel="noopener">` +
+          `<img class="subcompare-icon" src="https://subcompare.pages.dev/assets/icon.svg" alt="" aria-hidden="true">` +
+          `<span class="subcompare-text">` +
+            `<span class="subcompare-name" id="subcompare-l1">${escapeHtml(t("subcompareL1"))}</span>` +
+            `<span class="subcompare-name" id="subcompare-l2">${escapeHtml(t("subcompareL2"))}</span>` +
+          `</span>` +
+        `</a>` +
+      `</aside>` +
+    `</div>` +
+    `<p class="updated updated--under" id="title-count-under">${escapeHtml(count)}</p>`;
   const corner = document.getElementById("lang-corner");
   if(corner) corner.innerHTML = pill;
-  if(header){
-    const staticTg = Array.from(header.children).find(el => el.tagName === "A");
-    if(staticTg) staticTg.remove();
-  }
 }
 // РУ-режим: длинные русские слова не переносятся и режутся по бокам
 // (центровка + overflow:hidden), длинные названия — маской снизу.
