@@ -368,6 +368,21 @@ const FILMS = [
   },
 
   {
+    id: "yaga-2026",
+    title: "Yaga",
+    titleRu: "Яга",
+    year: 2026,
+    type: "series",
+    poster: "posters/yaga-2026.jpg",
+    zip: "subtitles/yaga-2026.zip",
+    season: 1,
+    episodesAvailable: 8,
+    episodesTotal: 8,
+    authors: ["focs", "alice"],
+    description: ""
+  },
+
+  {
     id: "blade-runner-2099",
     title: "Blade Runner 2099",
     titleRu: "Бегущий по лезвию 2099",
