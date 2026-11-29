@@ -8,6 +8,10 @@
 - порог 5% от лучшей корзины — второстепенные цвета попадают в градиент;
 - колпак доминанты 65% — градиент виден даже на почти одноцветных постерах;
 - схлопнувшаяся в один оттенок тройка разводится тональными ступенями;
+- бледная кожа/беж (15–45°, sat<90) — тоже фон, как серый, иначе все
+  портретные постеры дают коричневую бумагу. УСЛОВНО: только если
+  настоящего (не-кожа) цвета в постере меньше 5% пикселей — иначе
+  сочные тёплые и акценты (Blade Runner 2099) остаются как были;
 - ч/б постеры (ни одного цветного пикселя) — серый градиент из яркостных
   перцентилей с лёгким tint-оттенком среднего цвета постера.
 
@@ -68,7 +72,7 @@ def gray_palette(lums, avg):
     n = len(lums)
     picks = [lums[min(n - 1, int(n * q))] for q in (0.15, 0.5, 0.85)]
     lights = [f"hsl({h} {t}% {80 + p * 16 // 255}%)" for p in picks]
-    darks = [f"hsl({h} {t}% {12 + p * 20 // 255}%)" for p in picks]
+    darks = [f"hsl({h} {t}% {20 + p * 20 // 255}%)" for p in picks]
     return [lights, darks, [0.34, 0.33, 0.33]]
 
 
@@ -82,6 +86,8 @@ def palette(path):
     bins = [{"n": 0, "r": 0, "g": 0, "b": 0} for _ in range(24)]
     lums = []
     sr = sg = sb = 0
+    rec = []
+    nonskin = 0
     for y in range(nh):
         for x in range(s):
             r, g, b = px[x, y]
@@ -93,7 +99,7 @@ def palette(path):
             sb += b
             sat = mx - mn
             # Только насыщенность: серый/белый/чёрный отсекаются,
-            # итоговая светлота всё равно фиксирована (90%/24%).
+            # итоговая светлота всё равно фиксирована (90%/32%).
             if sat < 64:
                 continue
             if mx == r:
@@ -105,11 +111,21 @@ def palette(path):
             hue *= 60
             if hue < 0:
                 hue += 360
-            bn = bins[min(23, int(hue // 15))]
-            bn["n"] += 1
-            bn["r"] += r
-            bn["g"] += g
-            bn["b"] += b
+            rec.append((hue, sat, r, g, b))
+            if not (15 <= hue < 45 and sat < 90):
+                nonskin += 1
+    # Кожа/беж — фон, только если настоящего цвета меньше 5% пикселей
+    # (Яга, La bola negra → серый). Иначе скип не применяем: сочные тёплые
+    # и акценты (Blade Runner 2099) остаются как были.
+    skip_skin = nonskin / (s * nh) < 0.05
+    for hue, sat, r, g, b in rec:
+        if skip_skin and 15 <= hue < 45 and sat < 90:
+            continue
+        bn = bins[min(23, int(hue // 15))]
+        bn["n"] += 1
+        bn["r"] += r
+        bn["g"] += g
+        bn["b"] += b
     scored = [(b["n"], b) for b in bins if b["n"]]
     if not scored:
         n = len(lums)
@@ -137,9 +153,9 @@ def palette(path):
             f"hsl({h} {s3}% 80%)",
         ]
         darks = [
-            f"hsl({h} {st}% 24%)",
-            f"hsl({h} {st}% 29%)",
-            f"hsl({h} {st}% 34%)",
+            f"hsl({h} {st}% 32%)",
+            f"hsl({h} {st}% 36%)",
+            f"hsl({h} {st}% 40%)",
         ]
         return [lights, darks, weights], False
     hs = [
@@ -147,7 +163,7 @@ def palette(path):
         for _, b in top
     ]
     lights = [f"hsl({h} {st}% 90%)" for h, st in hs]
-    darks = [f"hsl({h} {st}% 24%)" for h, st in hs]
+    darks = [f"hsl({h} {st}% 32%)" for h, st in hs]
     return [lights, darks, weights], False
 
 

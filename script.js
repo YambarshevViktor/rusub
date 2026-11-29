@@ -379,6 +379,7 @@ const FILMS = [
     episodesAvailable: 8,
     episodesTotal: 8,
     authors: ["focs", "alice"],
+    ratings: { imdb: 6.5 },
     description: ""
   },
 
@@ -3681,9 +3682,12 @@ function hashString(str){
 
 // Палитра постера — топ-3 оттенка по площади с весами (тот же подсчёт, что
 // в scripts/paper.py): самые большие цветные зоны (то, что видит глаз),
-// серый фон отсекается порогом насыщенности. Правила красоты (зеркально
-// в paper.py): порог 5%, колпак доминанты 65%, тональные ступени для
-// одноцветных, серый градиент для ч/б.
+// серый фон отсекается порогом насыщенности, бледная кожа/беж (15–45°,
+// sat<90) — тоже фон, но УСЛОВНО: только если настоящего цвета меньше 5%
+// пикселей (Яга → серый); иначе скип не применяем и сочные тёплые/акценты
+// (Blade Runner 2099) остаются. Правила красоты (зеркально в paper.py):
+// порог 5%, колпак доминанты 65%, тональные ступени для одноцветных,
+// серый градиент для ч/б.
 function posterPalette(img){
   try{
     const s = 24;
@@ -3698,6 +3702,8 @@ function posterPalette(img){
     for(let i = 0; i < bins.length; i++) bins[i] = { n:0, r:0, g:0, b:0 };
     const lums = [];
     let sumR = 0, sumG = 0, sumB = 0;
+    const rec = [];
+    let nonskin = 0;
     for(let i = 0; i < data.length; i += 4){
       const r = data[i], g = data[i+1], b = data[i+2];
       const mx = Math.max(r,g,b), mn = Math.min(r,g,b);
@@ -3706,7 +3712,7 @@ function posterPalette(img){
       const sat = mx - mn;
       // Только насыщенность: серый/белый/чёрный отсекаются, а яркие акценты
       // (R=255) и тёмные тени учитываются — итоговая светлота всё равно
-      // фиксирована (90%/24%).
+      // фиксирована (90%/32%).
       if(sat < 64) continue;
       const d = sat;
       let hue;
@@ -3716,6 +3722,14 @@ function posterPalette(img){
       else hue = (r-g)/d + 4;
       hue *= 60;
       if(hue < 0) hue += 360;
+      rec.push([hue, sat, r, g, b]);
+      if(!(hue >= 15 && hue < 45 && sat < 90)) nonskin++;
+    }
+    // Кожа/беж — фон, только если настоящего цвета меньше 5% пикселей.
+    // Иначе скип не применяем: сочные тёплые и акценты остаются как были.
+    const skipSkin = nonskin / (c.width * c.height) < 0.05;
+    for(const [hue, sat, r, g, b] of rec){
+      if(skipSkin && hue >= 15 && hue < 45 && sat < 90) continue;
       const bin = bins[Math.min(23, Math.floor(hue/15))];
       bin.n++; bin.sat += sat; bin.r += r; bin.g += g; bin.b += b;
     }
@@ -3743,7 +3757,7 @@ function posterPalette(img){
       const picks = [at(0.15), at(0.5), at(0.85)];
       return {
         lights: picks.map(p => `hsl(${h} ${tint}% ${80 + Math.round(p * 16 / 255)}%)`),
-        darks: picks.map(p => `hsl(${h} ${tint}% ${12 + Math.round(p * 20 / 255)}%)`),
+        darks: picks.map(p => `hsl(${h} ${tint}% ${20 + Math.round(p * 20 / 255)}%)`),
         weights: [0.34, 0.33, 0.33]
       };
     };
@@ -3775,16 +3789,15 @@ function posterPalette(img){
       const s2 = Math.max(30, s - 12), s3 = Math.max(30, s - 18);
       return {
         lights: [`hsl(${h} ${s}% 90%)`, `hsl(${h} ${s2}% 85%)`, `hsl(${h} ${s3}% 80%)`],
-        darks: [`hsl(${h} ${s}% 24%)`, `hsl(${h} ${s}% 29%)`, `hsl(${h} ${s}% 34%)`],
+        darks: [`hsl(${h} ${s}% 32%)`, `hsl(${h} ${s}% 36%)`, `hsl(${h} ${s}% 40%)`],
         weights
       };
     }
     const binTones = ([, bin]) => {
       const [h, s] = hsOf(bin.r / bin.n, bin.g / bin.n, bin.b / bin.n);
-      // Светлая тема — очень светлая бумага (90%): текст через mix-blend
-      // difference инвертируется почти в чистый чёрный. Тёмная — 24%:
-      // цвет глуше, белый текст остаётся белым.
-      return { light: `hsl(${h} ${s}% 90%)`, dark: `hsl(${h} ${s}% 24%)` };
+      // Бумага единая (тёмная) для обеих тем — 32%: белый текст читается,
+      // на ховере белый + difference даёт читаемость на любом фото.
+      return { light: `hsl(${h} ${s}% 90%)`, dark: `hsl(${h} ${s}% 32%)` };
     };
     const toned = top.map(binTones);
     return {
@@ -3796,7 +3809,9 @@ function posterPalette(img){
 }
 
 // Мягкий градиент-«бумага» из топ-3 цветов: главный доминирует (но не шире 65%,
-// остаток — вторым/третьим), переходы плавные. Стопы — из весов (paper.json
+// остаток — вторым/третьим). Переход начинается раньше середины плашки
+// (55% веса) и тянется до середины переходной зоны — стыки мягче, чем
+// встык, но без растянутой серой середины. Стопы — из весов (paper.json
 // или canvas). Вариант — один из 16 (8 углов × обычный/развёрнутый), по хэшу
 // названия: градиенты разные на разных карточках, но стабильны для одного
 // фильма. shift — редкий сдвиг от анти-повтора соседей (см. refreshGrid).
@@ -3809,6 +3824,11 @@ function paperGradient(colors, weights, seed, shift){
   const w = (weights && weights.length === 3) ? weights : [1, 0, 0];
   let p1 = Math.min(100, Math.round(w[0] * 100));
   let p2 = Math.min(100, Math.max(p1, Math.round((w[0] + w[1]) * 100)));
+  // B-вариант: плоская плашка короче (55% веса), второй цвет раньше.
+  const q = Math.round((p1 + p2) / 2);
+  p1 = Math.round(p1 * 0.55);
+  p2 = q;
+  if(p2 <= p1) p2 = Math.min(100, p1 + 1);
   let [c1, c2, c3] = colors;
   const v = paperVariant(seed, shift);
   const ang = PAPER_ANGLES[v % 8];
@@ -3893,8 +3913,9 @@ function makeCard(film, i, shift){
     : "";
 
   // Цвет красится сразу из предрасчёта (paper.json) — ждать картинку не надо.
+  // Бумага единая для обеих тем: всегда тёмный вариант (paper[1]), текст белый.
   const paper = (typeof cachedPaper !== "undefined" && cachedPaper?.[film.poster]) || null;
-  const paperStyle = paper ? `;--paper-light:${paperGradient(paper[0], paper[2], film.title, shift)};--paper-dark:${paperGradient(paper[1], paper[2], film.title, shift)}` : "";
+  const paperStyle = paper ? `;--paper:${paperGradient(paper[1], paper[2], film.title, shift)}` : "";
   return `
   <article class="card" id="${escapeHtml(film.id)}" data-vshift="${shift || 0}" data-search="${escapeHtml(searchText)}" data-year="${film.year}" data-type="${isSeries ? 'series' : 'movie'}" data-award="${film.award ? '1' : ''}" data-authors="${escapeHtml((film.authors || []).join(' '))}" style="--poster:url('${escapeHtml(film.poster)}')${paperStyle}">
     ${stackLayers}
@@ -4072,7 +4093,7 @@ function revealDeepLinkTarget(){
   setTimeout(() => el.classList.remove("is-target"), 10000);
 }
 // Постер грузится лениво → когда кадр пришёл, из него берём главный цвет
-// и ставим оба варианта "бумаги" карточки (светлый/тёмный, выбор — в CSS по теме OS).
+// и ставим единый тёмный вариант "бумаги" карточки (один для обеих тем OS).
 function attachPaperColors(){
   document.querySelectorAll(".card .poster-image").forEach(img => {
     // Повторный вызов после догрузки чанка — старые узлы пропускаем.
@@ -4080,7 +4101,7 @@ function attachPaperColors(){
     img.dataset.paperBound = "1";
     // Цвет уже вшит инлайном из paper.json — canvas не нужен.
     const card = img.closest(".card");
-    if(card && card.style.getPropertyValue("--paper-light")) return;
+    if(card && card.style.getPropertyValue("--paper")) return;
     if(img.complete && img.naturalWidth){
       applyPaper(img);
       return;
@@ -4101,8 +4122,7 @@ function applyPaper(img){
   const card = img.closest(".card");
   const seed = card?.querySelector(".poster-button")?.dataset.title || "";
   const shift = Number(card?.dataset.vshift || 0);
-  if(card) card.style.setProperty("--paper-light", paperGradient(p.lights, p.weights, seed, shift));
-  if(card) card.style.setProperty("--paper-dark", paperGradient(p.darks, p.weights, seed, shift));
+  if(card) card.style.setProperty("--paper", paperGradient(p.darks, p.weights, seed, shift));
 }
 
 const CHEVRON = '<svg class="chevron" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 2 L6 6.2 L10.5 2"/></svg>';

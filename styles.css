@@ -259,16 +259,10 @@ body{
   position:relative;
   min-width:0;
   isolation:isolate;
-  /* "Бумага" карточки = светлый вариант главного цвета постера (ставится из JS).
-     Тёмный вариант — в media-запросе ниже, по системной теме. */
-  --paper: var(--paper-light,#f4f2e9);
-  --poster-text:#000;
-}
-@media (prefers-color-scheme: dark){
-  .card{
-    --paper: var(--paper-dark,#12181d);
-    --poster-text:#fff;
-  }
+  /* "Бумага" карточки = тёмный вариант главного цвета постера (ставится из JS),
+     единый для светлой и тёмной темы; текст на бумаге всегда белый. */
+  --paper:#12181d;
+  --poster-text:#fff;
 }
 
 .poster-button{
@@ -282,7 +276,7 @@ body{
   border: 1px solid rgba(12, 16, 19, 1);
   overflow:hidden;
   cursor:pointer;
-  background:var(--paper,#f4f2e9);
+  background:var(--paper,#12181d);
   font:inherit;
   text-align:center;
   object-fit:cover;
@@ -346,8 +340,8 @@ body{
   transition:opacity 0s,transform .7s cubic-bezier(.2,.7,.2,1);
 }
 
-/* Текст на постере: в покое — явный чёрный/белый (--poster-text) поверх
-   бумаги; на hover — белый + difference для читаемости на любом фото. */
+/* Текст на постере: в покое — белый (--poster-text) поверх тёмной бумаги;
+   на hover — белый + difference для читаемости на любом фото. */
 .poster-content{
   position:relative;
   z-index:2;
@@ -357,7 +351,7 @@ body{
   align-items:center;
   justify-content:center;
   padding:17.5px 15px 50px;
-  color:var(--poster-text,#000);
+  color:var(--poster-text,#fff);
 }
 .card:hover .poster-content{
   color:#fff;
@@ -496,7 +490,7 @@ body{
   align-items:center;
   justify-content:center;
   gap:7.5px;
-  color:var(--poster-text,#000);
+  color:var(--poster-text,#fff);
   font-family:"Victor Mono", monospace;
   font-size:17.5px;
   font-style:italic;
@@ -919,7 +913,7 @@ body{
   right:0;
   height:var(--poster-h);
   z-index:-1;
-  background:var(--paper,#f4f2e9);
+  background:var(--paper,#12181d);
   border:1px solid rgba(12, 16, 19, 1);
   /* фото внутри обрезается по бумаге: листик уже обложки,
      а картинка — в масштабе постера */
