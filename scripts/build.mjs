@@ -100,9 +100,9 @@ for(const f of films){
 <meta charset="utf-8">
 <title>${escapeHtml(`${f.title}${year}${ru}`)} | rusub</title>
 <meta name="description" content="${escapeHtml(desc)}">
-<link rel="canonical" href="${SITE}/#${escapeHtml(f.id)}">
+<link rel="canonical" href="${SITE}/${escapeHtml(f.id)}">
 <meta property="og:type" content="website">
-<meta property="og:url" content="${SITE}/t/${escapeHtml(f.id)}.html">
+<meta property="og:url" content="${SITE}/${escapeHtml(f.id)}">
 <meta property="og:site_name" content="rusub">
 <meta property="og:title" content="${escapeHtml(`${f.title}${year}${ru}`)}">
 <meta property="og:description" content="${escapeHtml(desc)}">
@@ -123,3 +123,11 @@ ${imgTags}
 }
 
 console.log(`OK: ${films.length} страниц → t/*.html`);
+
+// --- _redirects: красивые ссылки /<id> → тихий реврайт на t/<id>.html ---
+// (Cloudflare Pages отдаёт страницу под чистым URL; статика не страдает:
+// правила срабатывают только там, где нет реального файла)
+const redirectRules = films.map(f => `/${f.id}  /t/${f.id}.html  200`).join("\n");
+fs.writeFileSync("_redirects", `${redirectRules}\n`);
+
+console.log(`OK: ${films.length} правил → _redirects`);

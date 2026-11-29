@@ -4007,7 +4007,7 @@ function attachCopyHandlers(){
     button.addEventListener("click", async () => {
       const id = button.dataset.copyId;
       if(!id) return;
-      const url = location.href.split("#")[0] + "#" + id;
+      const url = location.origin + "/" + id;
       try{
         await navigator.clipboard.writeText(url);
       }catch{
