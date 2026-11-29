@@ -3416,6 +3416,9 @@ const STRINGS = {
     downloadAria: (title, isZip) => `Download subtitles${isZip ? " (zip)" : ""}: ${title}`,
     video: "Video",
     videoAria: "Find video on trackers",
+    copy: "Copy link",
+    copied: "Copied",
+    copyAria: "Copy link to this title",
     awardAria: "Award-winning title",
     fundraiser: "Fundraiser",
     goal: goal => `Goal — ${goal}`,
@@ -3464,6 +3467,9 @@ const STRINGS = {
     downloadAria: (title, isZip) => `Скачать субтитры${isZip ? " (zip)" : ""}: ${title}`,
     video: "Видео",
     videoAria: "Найти видео на трекерах",
+    copy: "Скопировать",
+    copied: "Скопировано",
+    copyAria: "Скопировать ссылку на этот тайтл",
     awardAria: "Фильм с наградой",
     fundraiser: "Сбор",
     goal: goal => `Цель — ${goal}`,
@@ -3857,6 +3863,13 @@ function makeCard(film, i, shift){
         ${TRACKERS.map(t => `<a class="dl-pop-link" href="${t.url(dlQuery)}" target="_blank" rel="noopener noreferrer">${t.label}</a>`).join("")}
       </div>
     </div>`;
+  const copyHtml = `
+    <div class="copy-wrap">
+      <button type="button" class="copy-row" data-copy-id="${escapeHtml(film.id)}" aria-label="${escapeHtml(t("copyAria"))}" title="${escapeHtml(t("copyAria"))}">
+        <span class="copy-row-label">${escapeHtml(t("copy"))}</span>
+        <svg class="copy-row-icon" viewBox="0 0 14 14" aria-hidden="true"><path d="M5.5 5.5h6v6h-6z M8.5 5.5v-3h-6v6h3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>`;
 
   const searchText = filmSearchText(film);
 
@@ -3868,7 +3881,7 @@ function makeCard(film, i, shift){
   const paper = (typeof cachedPaper !== "undefined" && cachedPaper?.[film.poster]) || null;
   const paperStyle = paper ? `;--paper-light:${paperGradient(paper[0], paper[2], film.title, shift)};--paper-dark:${paperGradient(paper[1], paper[2], film.title, shift)}` : "";
   return `
-  <article class="card" data-vshift="${shift || 0}" data-search="${escapeHtml(searchText)}" data-year="${film.year}" data-type="${isSeries ? 'series' : 'movie'}" data-award="${film.award ? '1' : ''}" data-authors="${escapeHtml((film.authors || []).join(' '))}" style="--poster:url('${escapeHtml(film.poster)}')${paperStyle}">
+  <article class="card" id="${escapeHtml(film.id)}" data-vshift="${shift || 0}" data-search="${escapeHtml(searchText)}" data-year="${film.year}" data-type="${isSeries ? 'series' : 'movie'}" data-award="${film.award ? '1' : ''}" data-authors="${escapeHtml((film.authors || []).join(' '))}" style="--poster:url('${escapeHtml(film.poster)}')${paperStyle}">
     ${stackLayers}
     <button class="poster-button" type="button"
       aria-label="${escapeHtml(t("downloadAria")(cardTitle, isSeries))}"
@@ -3894,7 +3907,10 @@ function makeCard(film, i, shift){
 
     <div class="meta">
       ${ratingsHtml}
-      ${dlHtml}
+      <div class="meta-actions">
+        ${dlHtml}
+        ${copyHtml}
+      </div>
       ${metaLinks}
     </div>
     ${film.description ? `<p class="description">${escapeHtml(film.description)}</p>` : ""}
@@ -3979,6 +3995,67 @@ function attachDownloadHandlers(){
   });
 }
 
+// Кнопка «Скопировать»: кладёт в буфер прямую ссылку на тайтл (/#id),
+// хэш страницы тоже обновляет (без прыжка), 2 секунды показывает «Скопировано».
+function attachCopyHandlers(){
+  document.querySelectorAll(".copy-row").forEach((button) => {
+    if(button.dataset.copyBound) return;
+    button.dataset.copyBound = "1";
+
+    const label = button.querySelector(".copy-row-label");
+
+    button.addEventListener("click", async () => {
+      const id = button.dataset.copyId;
+      if(!id) return;
+      const url = location.href.split("#")[0] + "#" + id;
+      try{
+        await navigator.clipboard.writeText(url);
+      }catch{
+        const ta = document.createElement("textarea");
+        ta.value = url;
+        document.body.appendChild(ta);
+        ta.select();
+        try{ document.execCommand("copy"); }catch{}
+        ta.remove();
+      }
+      try{ history.replaceState(null, "", "#" + id); }catch{}
+
+      label.textContent = t("copied");
+      button.classList.add("is-copied");
+      setTimeout(() => {
+        label.textContent = t("copy");
+        button.classList.remove("is-copied");
+      }, 2000);
+    });
+  });
+}
+
+// Дип-линк /#id: сбросить фильтры (карточку мог скрывать поиск),
+// дорисовать чанки до нужной, проскроллить и подсветить.
+function revealDeepLinkTarget(){
+  const raw = (location.hash || "").replace(/^#/, "");
+  if(!raw || raw === "completed") return;
+  let id = raw;
+  try{ id = decodeURIComponent(raw); }catch{}
+  const known = FILMS.some(f => f.id === id && f.type !== "fundraiser");
+  if(!known) return; // такого тайтла нет — молча игнорируем
+  filterState.author = "";
+  filterState.year = "";
+  filterState.type = "";
+  filterState.award = "";
+  filterState.q = "";
+  renderFilters();
+  refreshGrid();
+  let guard = 0;
+  while(!document.getElementById(id) && gridRendered < gridList.length && guard++ < 100){
+    renderGridChunk();
+  }
+  const el = document.getElementById(id);
+  if(!el) return;
+  el.scrollIntoView({ block: "center" });
+  el.classList.add("is-target");
+  setTimeout(() => el.classList.remove("is-target"), 10000);
+}
 // Постер грузится лениво → когда кадр пришёл, из него берём главный цвет
 // и ставим оба варианта "бумаги" карточки (светлый/тёмный, выбор — в CSS по теме OS).
 function attachPaperColors(){
@@ -4174,6 +4251,7 @@ function renderGridChunk(){
   else document.getElementById("grid").insertAdjacentHTML("beforeend", html);
   gridRendered += next.length;
   attachDownloadHandlers();
+  attachCopyHandlers();
   attachPaperColors();
   fitTitles();
   cachedCards = document.querySelectorAll(".card");
@@ -4208,6 +4286,9 @@ function attachFilterHandlers(){
 
   if(shellHandlersAttached) return;
   shellHandlersAttached = true;
+
+  // Смена хэша вручную/по ссылке /#id — раскрыть нужный тайтл.
+  window.addEventListener("hashchange", revealDeepLinkTarget);
 
   // Контейнер #filters статичен (меняется только его innerHTML), поэтому
   // делегированный listener — один на весь сеанс. Повторный addEventListener
@@ -4466,6 +4547,7 @@ async function renderPage(){
   renderMetaLine(titleCount, doneCount);
 
   fitTitles();
+  revealDeepLinkTarget();
 }
 
 if(document.fonts && document.fonts.ready){
