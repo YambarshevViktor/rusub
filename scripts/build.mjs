@@ -4,6 +4,9 @@
 //                невидим, потому что отрисовку и так делает script.js)
 //   sitemap.xml — корень + по якорю /#<id> на каждый тайтл
 //   robots.txt — Allow: / + ссылка на sitemap
+//   t/<id>.html — плоские (без папок) страницы-ссылки для шеринга в соцсетях:
+//                OG-теги с постером + редирект на /#<id>. Краулер телеги/дискорда
+//                якоря не видит, поэтому под каждый тайтл свой URL с тегами.
 //
 // Запуск: node scripts/build.mjs  (из корня репозитория)
 // Готовые файлы коммитятся — деплой остаётся статическим.
@@ -74,3 +77,49 @@ if(/<noscript>[\s\S]*?<\/noscript>/.test(html)){
 fs.writeFileSync("index.html", html);
 
 console.log(`OK: ${films.length} тайтлов → index.html, sitemap.xml, robots.txt`);
+
+// --- t/<id>.html: плоские страницы для шеринга (постер в превью + редирект) ---
+fs.rmSync("t", { recursive: true, force: true });
+fs.mkdirSync("t", { recursive: true });
+for(const f of films){
+  const year = f.year ? ` (${f.year})` : "";
+  const ru = f.titleRu && f.titleRu !== f.title ? ` — ${f.titleRu}` : "";
+  const a = authorsLabel(f);
+  const by = a ? ` в человеческом переводе: ${a}` : "";
+  const ext = f.zip ? ".zip" : ".srt";
+  const what = f.type === "series" ? "сериалу" : "фильму";
+  const desc = `Русские субтитры к ${what} ${f.title}${year}${by}. Скачать ${ext} бесплатно.`;
+  const poster = f.poster ? `${SITE}/${f.poster}` : "";
+  const imgTags = poster
+    ? `<meta property="og:image" content="${escapeHtml(poster)}">\n<meta property="og:image:alt" content="${escapeHtml(`${f.title}${year}${ru}`)}">\n<meta name="twitter:image" content="${escapeHtml(poster)}">`
+    : `<meta name="twitter:card" content="summary">`;
+  const page =
+`<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>${escapeHtml(`${f.title}${year}${ru}`)} | rusub</title>
+<meta name="description" content="${escapeHtml(desc)}">
+<link rel="canonical" href="${SITE}/#${escapeHtml(f.id)}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="${SITE}/t/${escapeHtml(f.id)}.html">
+<meta property="og:site_name" content="rusub">
+<meta property="og:title" content="${escapeHtml(`${f.title}${year}${ru}`)}">
+<meta property="og:description" content="${escapeHtml(desc)}">
+${imgTags}
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${escapeHtml(`${f.title}${year}${ru}`)}">
+<meta name="twitter:description" content="${escapeHtml(desc)}">
+<meta http-equiv="refresh" content="0;url=/#${escapeHtml(f.id)}">
+</head>
+<body>
+<p><a href="/#${escapeHtml(f.id)}">${escapeHtml(`${f.title}${year}${ru}`)} — скачать русские субтитры</a></p>
+<script>location.replace("/#${escapeHtml(f.id)}");</script>
+</body>
+</html>
+`;
+  fs.writeFileSync(`t/${f.id}.html`, page);
+}
+
+console.log(`OK: ${films.length} страниц → t/*.html`);
