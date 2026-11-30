@@ -341,6 +341,14 @@ const PEOPLE = {
     label: "stirlooo"
   },
 
+  jaskier: {
+    label: "Jaskier"
+  },
+
+  johnikmnemonic: {
+    label: "johnikmnemonic"
+  },
+
 };
 
 const FILMS = [
@@ -369,6 +377,105 @@ const FILMS = [
     ratings: { letterboxd: 4.4 },
     link: { label: "Genco", href: "https://t.me/genco_tm/461" },
     shade: true
+  },
+
+  {
+    id: "no-other-choice-2025",
+    title: "No Other Choice",
+    titleRu: "Другого выбора нет",
+    year: 2025,
+    poster: "posters/no-other-choice-2025.jpg",
+    srt: "subtitles/no-other-choice-2025.srt",
+    authors: ["focs", "alice"],
+    ratings: { letterboxd: 4.1 },
+    description: ""
+  },
+
+  {
+    id: "pinocchio-2022",
+    title: "Pinocchio",
+    titleRu: "Пиноккио",
+    year: 2022,
+    poster: "posters/pinocchio-2022.jpg",
+    srt: "subtitles/pinocchio-2022.srt",
+    authors: ["jaskier"],
+    ratings: { letterboxd: 2.0 },
+    description: ""
+  },
+
+  {
+    id: "speak-no-evil-2022",
+    title: "Speak No Evil",
+    titleRu: "Не говори никому",
+    year: 2022,
+    poster: "posters/speak-no-evil-2022.jpg",
+    srt: "subtitles/speak-no-evil-2022.srt",
+    authors: ["jaskier"],
+    ratings: { letterboxd: 3.4 },
+    description: ""
+  },
+
+  {
+    id: "sorry-baby-2025",
+    title: "Sorry, Baby",
+    titleRu: "Прости, детка",
+    year: 2025,
+    award: true,
+    poster: "posters/sorry-baby-2025.jpg",
+    srt: "subtitles/sorry-baby-2025.srt",
+    authors: ["one"],
+    ratings: { letterboxd: 4.1 },
+    description: ""
+  },
+
+  {
+    id: "three-thousand-years-of-longing-2022",
+    title: "Three Thousand Years of Longing",
+    titleRu: "Три тысячи лет желаний",
+    year: 2022,
+    poster: "posters/three-thousand-years-of-longing-2022.jpg",
+    srt: "subtitles/three-thousand-years-of-longing-2022.srt",
+    authors: ["focs"],
+    ratings: { letterboxd: 3.4 },
+    description: ""
+  },
+
+  {
+    id: "rotting-in-the-sun-2023",
+    title: "Rotting in the Sun",
+    titleRu: "Сгнить на солнце",
+    year: 2023,
+    poster: "posters/rotting-in-the-sun-2023.jpg",
+    srt: "subtitles/rotting-in-the-sun-2023.srt",
+    authors: ["johnikmnemonic"],
+    ratings: { letterboxd: 3.7 },
+    description: ""
+  },
+
+  {
+    id: "the-fabelmans-2022",
+    title: "The Fabelmans",
+    titleRu: "Фабельманы",
+    year: 2022,
+    award: true,
+    poster: "posters/the-fabelmans-2022.jpg",
+    srt: "subtitles/the-fabelmans-2022.srt",
+    authors: ["focs"],
+    ratings: { letterboxd: 4.0 },
+    description: ""
+  },
+
+  {
+    id: "the-souvenir-2019",
+    title: "The Souvenir",
+    titleRu: "Сувенир",
+    year: 2019,
+    award: true,
+    poster: "posters/the-souvenir-2019.jpg",
+    srt: "subtitles/the-souvenir-2019.srt",
+    authors: ["alice"],
+    ratings: { letterboxd: 3.5 },
+    description: ""
   },
 
   {
