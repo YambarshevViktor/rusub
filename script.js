@@ -514,6 +514,18 @@ const FILMS = [
   },
 
   {
+    id: "gentle-monster-2026-g",
+    title: "Gentle Monster",
+    titleRu: "Нежный монстр",
+    year: 2026,
+    poster: "posters/gentle-monster-2026.jpg",
+    srt: "subtitles/gentle-monster-2026-g.srt",
+    authors: ["genco"],
+    ratings: { letterboxd: 3.3 },
+    description: ""
+  },
+
+  {
     id: "gentle-monster-2026",
     title: "Gentle Monster",
     titleRu: "Нежный монстр",
