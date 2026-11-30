@@ -337,6 +337,10 @@ const PEOPLE = {
     label: "RebelProject"
   },
 
+  stirlooo: {
+    label: "stirlooo"
+  },
+
 };
 
 const FILMS = [
@@ -365,6 +369,91 @@ const FILMS = [
     ratings: { letterboxd: 4.4 },
     link: { label: "Genco", href: "https://t.me/genco_tm/461" },
     shade: true
+  },
+
+  {
+    id: "my-wife-cries-2026",
+    title: "My Wife Cries",
+    titleRu: "Моя жена плачет",
+    year: 2026,
+    poster: "posters/my-wife-cries-2026.jpg",
+    srt: "subtitles/my-wife-cries-2026.srt",
+    authors: ["kleinzeit", "chacun"],
+    ratings: { letterboxd: 3.2 },
+    description: ""
+  },
+
+  {
+    id: "riff-raff-2025",
+    title: "Riff Raff",
+    titleRu: "Рифф-Рафф",
+    year: 2025,
+    poster: "posters/riff-raff-2025.jpg",
+    srt: "subtitles/riff-raff-2025.srt",
+    authors: ["stirlooo"],
+    ratings: { letterboxd: 2.7 },
+    description: ""
+  },
+
+  {
+    id: "the-creator-2023",
+    title: "The Creator",
+    titleRu: "Создатель",
+    year: 2023,
+    poster: "posters/the-creator-2023.jpg",
+    srt: "subtitles/the-creator-2023.srt",
+    authors: ["stirlooo"],
+    ratings: { letterboxd: 3.3 },
+    description: ""
+  },
+
+  {
+    id: "trap-2024",
+    title: "Trap",
+    titleRu: "Ловушка",
+    year: 2024,
+    poster: "posters/trap-2024.jpg",
+    srt: "subtitles/trap-2024.srt",
+    authors: ["stirlooo"],
+    ratings: { letterboxd: 2.6 },
+    description: ""
+  },
+
+  {
+    id: "blink-twice-2024",
+    title: "Blink Twice",
+    titleRu: "Подай знак",
+    year: 2024,
+    poster: "posters/blink-twice-2024.jpg",
+    srt: "subtitles/blink-twice-2024.srt",
+    authors: ["stirlooo"],
+    ratings: { letterboxd: 3.4 },
+    description: ""
+  },
+
+  {
+    id: "caddo-lake-2024",
+    title: "Caddo Lake",
+    titleRu: "Озеро Каддо",
+    year: 2024,
+    poster: "posters/caddo-lake-2024.jpg",
+    srt: "subtitles/caddo-lake-2024.srt",
+    authors: ["stirlooo"],
+    ratings: { letterboxd: 3.5 },
+    description: ""
+  },
+
+  {
+    id: "the-room-next-door-2024",
+    title: "The Room Next Door",
+    titleRu: "Комната по соседству",
+    year: 2024,
+    award: true,
+    poster: "posters/the-room-next-door-2024.jpg",
+    srt: "subtitles/the-room-next-door-2024.srt",
+    authors: ["stirlooo"],
+    ratings: { letterboxd: 3.4 },
+    description: ""
   },
 
   {
