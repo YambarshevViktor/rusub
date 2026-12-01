@@ -349,6 +349,18 @@ const PEOPLE = {
     label: "johnikmnemonic"
   },
 
+  fadeev: {
+    label: "Владимир Фадеев"
+  },
+
+  den107miller: {
+    label: "Дэн 107miller"
+  },
+
+  hdrezka: {
+    label: "HDrezka"
+  },
+
 };
 
 const FILMS = [
@@ -377,6 +389,79 @@ const FILMS = [
     ratings: { letterboxd: 4.4 },
     link: { label: "Genco", href: "https://t.me/genco_tm/461" },
     shade: true
+  },
+
+  {
+    id: "i-origins-2014",
+    title: "I Origins",
+    titleRu: "Я — начало",
+    year: 2014,
+    award: true,
+    poster: "posters/i-origins-2014.jpg",
+    srt: "subtitles/i-origins-2014.srt",
+    authors: ["fadeev"],
+    ratings: { letterboxd: 3.8 },
+    description: ""
+  },
+
+  {
+    id: "after-the-dark-2013",
+    title: "After the Dark",
+    titleRu: "Философы. Урок выживания",
+    year: 2013,
+    poster: "posters/after-the-dark-2013.jpg",
+    srt: "subtitles/after-the-dark-2013.srt",
+    authors: ["den107miller"],
+    ratings: { letterboxd: 2.6 },
+    description: ""
+  },
+
+  {
+    id: "mars-express-2023",
+    title: "Mars Express",
+    titleRu: "Марс Экспресс",
+    year: 2023,
+    poster: "posters/mars-express-2023.jpg",
+    srt: "subtitles/mars-express-2023.srt",
+    authors: ["chatAndalou"],
+    ratings: { letterboxd: 4.0 },
+    description: ""
+  },
+
+  {
+    id: "him-2025",
+    title: "Him",
+    titleRu: "Тот самый",
+    year: 2025,
+    poster: "posters/him-2025.jpg",
+    srt: "subtitles/him-2025.srt",
+    authors: ["hdrezka"],
+    ratings: { letterboxd: 2.5 },
+    description: ""
+  },
+
+  {
+    id: "the-legend-of-ochi-2025",
+    title: "The Legend of Ochi",
+    titleRu: "Очи",
+    year: 2025,
+    poster: "posters/the-legend-of-ochi-2025.jpg",
+    srt: "subtitles/the-legend-of-ochi-2025.srt",
+    authors: ["hdrezka"],
+    ratings: { letterboxd: 2.9 },
+    description: ""
+  },
+
+  {
+    id: "juror-2-2024",
+    title: "Juror #2",
+    titleRu: "Присяжный номер два",
+    year: 2024,
+    poster: "posters/juror-2-2024.jpg",
+    srt: "subtitles/juror-2-2024.srt",
+    authors: ["hdrezka"],
+    ratings: { letterboxd: 3.4 },
+    description: ""
   },
 
   {
