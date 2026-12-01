@@ -417,6 +417,18 @@ const FILMS = [
   },
 
   {
+    id: "big-girls-dont-cry-2026",
+    title: "Big Girls Don't Cry",
+    titleRu: "Большие девочки не плачут",
+    year: 2026,
+    poster: "posters/big-girls-dont-cry-2026.jpg",
+    srt: "subtitles/big-girls-dont-cry-2026.srt",
+    authors: ["noBetter"],
+    ratings: { letterboxd: 3.5 },
+    description: ""
+  },
+
+  {
     id: "mars-express-2023",
     title: "Mars Express",
     titleRu: "Марс Экспресс",
@@ -572,6 +584,18 @@ const FILMS = [
     srt: "subtitles/my-wife-cries-2026.srt",
     authors: ["kleinzeit", "chacun"],
     ratings: { letterboxd: 3.2 },
+    description: ""
+  },
+
+  {
+    id: "challengers-2024",
+    title: "Challengers",
+    titleRu: "Претенденты",
+    year: 2024,
+    poster: "posters/challengers-2024.jpg",
+    srt: "subtitles/challengers-2024.srt",
+    authors: ["focs", "chatAndalou"],
+    ratings: { letterboxd: 3.8 },
     description: ""
   },
 
