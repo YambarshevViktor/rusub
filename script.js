@@ -417,6 +417,50 @@ const FILMS = [
   },
 
   {
+    id: "satranic-panic-2023",
+    title: "Satranic Panic",
+    titleRu: "Сатраническая паника",
+    year: 2023,
+    poster: "posters/satranic-panic-2023.jpg",
+    srt: "subtitles/satranic-panic-2023.srt",
+    authors: ["afterAll"],
+    ratings: { letterboxd: 3.2 },
+    description: ""
+  },
+
+  {
+    id: "cunk-on-cinema-2026",
+    title: "Cunk on Cinema",
+    titleRu: "Кино глазами Канк",
+    year: 2026,
+    type: "series",
+    poster: "posters/cunk-on-cinema-2026.jpg",
+    zip: "subtitles/cunk-on-cinema-2026.zip",
+    season: 1,
+    episodesAvailable: 6,
+    episodesTotal: 6,
+    authors: ["olya22222"],
+    ratings: { imdb: 7.4 },
+    description: ""
+  },
+
+  {
+    id: "fool-night-2026",
+    title: "Fool Night",
+    titleRu: "Ночь дурака",
+    year: 2026,
+    type: "series",
+    poster: "posters/fool-night-2026.jpg",
+    zip: "subtitles/fool-night-2026.zip",
+    season: 1,
+    episodesAvailable: 12,
+    episodesTotal: 12,
+    authors: ["olya22222"],
+    ratings: { imdb: 8.1 },
+    description: ""
+  },
+
+  {
     id: "big-girls-dont-cry-2026",
     title: "Big Girls Don't Cry",
     titleRu: "Большие девочки не плачут",
