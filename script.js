@@ -361,6 +361,10 @@ const PEOPLE = {
     label: "HDrezka"
   },
 
+  epoha: {
+    label: "Эпоха без кино"
+  },
+
 };
 
 const FILMS = [
@@ -389,6 +393,55 @@ const FILMS = [
     ratings: { letterboxd: 4.4 },
     link: { label: "Genco", href: "https://t.me/genco_tm/461" },
     shade: true
+  },
+
+  {
+    id: "dracula-2025",
+    title: "Dracula",
+    titleRu: "Дракула",
+    year: 2025,
+    poster: "posters/dracula-2025.jpg",
+    srt: "subtitles/dracula-2025.srt",
+    authors: ["chacun", "one"],
+    ratings: { letterboxd: 3.1 },
+    description: ""
+  },
+
+  {
+    id: "the-secret-agent-2025",
+    title: "The Secret Agent",
+    titleRu: "Секретный агент",
+    year: 2025,
+    award: true,
+    poster: "posters/the-secret-agent-2025.jpg",
+    srt: "subtitles/the-secret-agent-2025.srt",
+    authors: ["chatAndalou"],
+    ratings: { letterboxd: 3.8 },
+    description: ""
+  },
+
+  {
+    id: "my-fathers-shadow-2025",
+    title: "My Father's Shadow",
+    titleRu: "Тень моего отца",
+    year: 2025,
+    poster: "posters/my-fathers-shadow-2025.jpg",
+    srt: "subtitles/my-fathers-shadow-2025.srt",
+    authors: ["genco"],
+    ratings: { letterboxd: 4.2 },
+    description: ""
+  },
+
+  {
+    id: "yes-2025",
+    title: "Yes",
+    titleRu: "Да",
+    year: 2025,
+    poster: "posters/yes-2025.jpg",
+    srt: "subtitles/yes-2025.srt",
+    authors: ["alice", "one"],
+    ratings: { letterboxd: 3.5 },
+    description: ""
   },
 
   {
@@ -2612,6 +2665,18 @@ const FILMS = [
   },
 
   {
+    id: "28-years-later-the-bone-temple-2026",
+    title: "28 Years Later: The Bone Temple",
+    titleRu: "28 лет спустя: Храм костей",
+    year: 2026,
+    poster: "posters/28-years-later-the-bone-temple-2026.jpg",
+    srt: "subtitles/28-years-later-the-bone-temple-2026.srt",
+    authors: ["ripley", "summer", "chatAndalou", "epoha"],
+    ratings: { letterboxd: 3.8 },
+    description: ""
+  },
+
+  {
     id: "remarkably-bright-creatures-2026",
     title: "Remarkably Bright Creatures",
     titleRu: "Необычайно умные создания",
@@ -4048,7 +4113,8 @@ function hashString(str){
 // пикселей (Яга → серый); иначе скип не применяем и сочные тёплые/акценты
 // (Blade Runner 2099) остаются. Правила красоты (зеркально в paper.py):
 // порог 5%, колпак доминанты 65%, тональные ступени для одноцветных,
-// серый градиент для ч/б.
+// серый градиент для ч/б; почти ч/б с крошками цвета (цветных <6%) +
+// доминантный чёрный (тьмы >60%) — тоже красивый серый (Fool Night).
 function posterPalette(img){
   try{
     const s = 24;
@@ -4065,6 +4131,7 @@ function posterPalette(img){
     let sumR = 0, sumG = 0, sumB = 0;
     const rec = [];
     let nonskin = 0;
+    let nDark = 0;
     for(let i = 0; i < data.length; i += 4){
       const r = data[i], g = data[i+1], b = data[i+2];
       const mx = Math.max(r,g,b), mn = Math.min(r,g,b);
@@ -4074,7 +4141,7 @@ function posterPalette(img){
       // Только насыщенность: серый/белый/чёрный отсекаются, а яркие акценты
       // (R=255) и тёмные тени учитываются — итоговая светлота всё равно
       // фиксирована (90%/32%).
-      if(sat < 64) continue;
+      if(sat < 64){ if((mx + mn) / 2 < 85) nDark++; continue; }
       const d = sat;
       let hue;
       if(d === 0) continue;
@@ -4111,10 +4178,11 @@ function posterPalette(img){
       return [Math.round(hue), Math.round(Math.min(0.7, Math.max(0.45, sv * 1.1)) * 100)];
     };
     // Ч/б постер: серый градиент тени → света + tint среднего цвета.
+    // Тёплый tint грязнит — душим до нейтрали; холодный оставляем.
     const grayTones = (sorted, avg) => {
       const at = q => sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * q))];
       const [h, s] = hsOf(avg[0], avg[1], avg[2]);
-      const tint = Math.min(25, s);
+      const tint = (h >= 10 && h < 75) ? Math.min(8, s) : Math.min(25, s);
       const picks = [at(0.15), at(0.5), at(0.85)];
       return {
         lights: picks.map(p => `hsl(${h} ${tint}% ${80 + Math.round(p * 16 / 255)}%)`),
@@ -4124,7 +4192,10 @@ function posterPalette(img){
     };
     // Ранжирование по площади: самая большая цветная зона побеждает.
     const scored = bins.filter(b => b.n).map(b => [b.n, b]);
-    if(!scored.length){
+    const totalPx = c.width * c.height;
+    const coloredShare = rec.length / totalPx;
+    const darkShare = nDark / totalPx;
+    if(!scored.length || (coloredShare < 0.06 && darkShare > 0.60)){
       const n = lums.length;
       return grayTones([...lums].sort((a, b) => a - b), [sumR / n, sumG / n, sumB / n]);
     }
