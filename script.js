@@ -423,6 +423,7 @@ const FILMS = [
     episodesAvailable: 8,
     episodesTotal: 8,
     authors: ["olya22222"],
+    ratings: { imdb: 6.2 },
     description: ""
   },
 
