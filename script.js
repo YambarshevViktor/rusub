@@ -396,6 +396,37 @@ const FILMS = [
   },
 
   {
+    id: "blade-runner-2099",
+    title: "Blade Runner 2099",
+    titleRu: "Бегущий по лезвию 2099",
+    year: 2026,
+    type: "series",
+    poster: "posters/blade-runner-2099.jpg",
+    zip: "subtitles/blade-runner-2099.zip",
+    season: 1,
+    episodesAvailable: 8,
+    episodesTotal: 8,
+    authors: ["hdrezka"],
+    ratings: { imdb: 5.7 },
+    description: ""
+  },
+
+  {
+    id: "brothers-2026",
+    title: "Brothers",
+    titleRu: "Братья",
+    year: 2026,
+    type: "series",
+    poster: "posters/brothers-2026.jpg",
+    zip: "subtitles/brothers-2026.zip",
+    season: 1,
+    episodesAvailable: 8,
+    episodesTotal: 8,
+    authors: ["olya22222"],
+    description: ""
+  },
+
+  {
     id: "dracula-2025",
     title: "Dracula",
     titleRu: "Дракула",
@@ -782,22 +813,6 @@ const FILMS = [
     episodesTotal: 8,
     authors: ["focs", "alice"],
     ratings: { imdb: 6.5 },
-    description: ""
-  },
-
-  {
-    id: "blade-runner-2099",
-    title: "Blade Runner 2099",
-    titleRu: "Бегущий по лезвию 2099",
-    year: 2026,
-    type: "series",
-    poster: "posters/blade-runner-2099.jpg",
-    zip: "subtitles/blade-runner-2099.zip",
-    season: 1,
-    episodesAvailable: 2,
-    episodesTotal: 8,
-    authors: ["afterAll"],
-    ratings: { imdb: 5.7 },
     description: ""
   },
 
