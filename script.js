@@ -365,6 +365,10 @@ const PEOPLE = {
     label: "Эпоха без кино"
   },
 
+  blayton: {
+    label: "Blayton"
+  },
+
 };
 
 const FILMS = [
@@ -393,6 +397,50 @@ const FILMS = [
     ratings: { letterboxd: 4.4 },
     link: { label: "Genco", href: "https://t.me/genco_tm/461" },
     shade: true
+  },
+
+  {
+    id: "kevin-can-f-k-himself-2021",
+    title: "Kevin Can F**k Himself",
+    titleRu: "Кевин может пойти к чёрту",
+    year: 2021,
+    type: "series",
+    poster: "posters/kevin-can-f-k-himself-2021.jpg",
+    zip: "subtitles/kevin-can-f-k-himself-2021.zip",
+    season: 1,
+    episodesAvailable: 8,
+    episodesTotal: 8,
+    authors: ["blayton"],
+    ratings: { imdb: 7.2 },
+    description: ""
+  },
+
+  {
+    id: "kevin-can-f-k-himself-2022",
+    title: "Kevin Can F**k Himself",
+    titleRu: "Кевин может пойти к чёрту",
+    year: 2022,
+    type: "series",
+    poster: "posters/kevin-can-f-k-himself-2022.jpg",
+    zip: "subtitles/kevin-can-f-k-himself-2022.zip",
+    season: 2,
+    episodesAvailable: 8,
+    episodesTotal: 8,
+    authors: ["rusubmaker"],
+    ratings: { imdb: 7.2 },
+    description: ""
+  },
+
+  {
+    id: "whalefall-2026",
+    title: "Whalefall",
+    titleRu: "Кит: Во тьме глубин",
+    year: 2026,
+    poster: "posters/whalefall-2026.jpg",
+    srt: "subtitles/whalefall-2026.srt",
+    authors: ["olya22222"],
+    ratings: { letterboxd: 3.2 },
+    description: ""
   },
 
   {
