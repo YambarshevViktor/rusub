@@ -400,6 +400,18 @@ const FILMS = [
   },
 
   {
+    id: "clayface-2026",
+    title: "Clayface",
+    titleRu: "Клейфейс",
+    year: 2026,
+    poster: "posters/clayface-2026.jpg",
+    srt: "subtitles/clayface-2026.srt",
+    authors: ["hdrezka"],
+    ratings: { letterboxd: 3.7 },
+    description: ""
+  },
+
+  {
     id: "kevin-can-f-k-himself-2021",
     title: "Kevin Can F**k Himself",
     titleRu: "Кевин может пойти к чёрту",
