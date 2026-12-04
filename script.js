@@ -4174,13 +4174,54 @@ function hashString(str){
 // в scripts/paper.py): самые большие цветные зоны (то, что видит глаз),
 // серый фон отсекается порогом насыщенности, бледная кожа/беж (15–45°,
 // sat<90) — тоже фон, но УСЛОВНО: только если настоящего цвета меньше 5%
-// пикселей (Яга → серый); иначе скип не применяем и сочные тёплые/акценты
-// (Blade Runner 2099) остаются. Правила красоты (зеркально в paper.py):
+// пикселей (Яга → серый); иначе мелкие кожаные крошки (лица, руки, рамы)
+// давят бумагу в коричневый: сносим кожаные бины меньше 15% от лучшего, а
+// крупные тёплые поля (пустыня Blade Runner 2099) остаются. Плюс пол:
+// бин меньше 1% пикселей — шум, а не зона. Пастель (светлота>=170,
+// 40<=sat<64) — тоже цвет, иначе бледные заливки выпадают из градиента.
+// Точечные исключения — через PINNED ниже (зеркально — PINNED в paper.py).
+// Правила красоты (зеркально в paper.py): порог 5%, колпак доминанты 65%, тональные ступени
 // порог 5%, колпак доминанты 65%, тональные ступени для одноцветных,
 // серый градиент для ч/б; почти ч/б с крошками цвета (цветных <6%) +
 // доминантный чёрный (тьмы >60%) — тоже красивый серый (Fool Night).
 function posterPalette(img){
   try{
+    // Точечные исключения: спорные постеры пиним вручную измеренными
+    // значениями (алгоритм крошку кожи от крошки-акцента не отличает).
+    const PINNED = {
+      "kevin-can-f-k-himself-2022.jpg": {
+        lights: ["hsl(208 51% 90%)", "hsl(321 45% 90%)", "hsl(212 46% 90%)"],
+        darks: ["hsl(208 51% 32%)", "hsl(321 45% 32%)", "hsl(212 46% 32%)"],
+        weights: [0.65, 0.25, 0.1]
+      },
+      "the-creator-2023.jpg": {
+        lights: ["hsl(188 45% 90%)", "hsl(188 33% 85%)", "hsl(188 30% 80%)"],
+        darks: ["hsl(188 45% 32%)", "hsl(188 45% 36%)", "hsl(188 45% 40%)"],
+        weights: [0.33, 0.33, 0.33]
+      },
+      "the-room-next-door-2024.jpg": {
+        lights: ["hsl(15 45% 90%)", "hsl(15 33% 85%)", "hsl(15 30% 80%)"],
+        darks: ["hsl(15 45% 32%)", "hsl(15 45% 36%)", "hsl(15 45% 40%)"],
+        weights: [0.33, 0.33, 0.33]
+      },
+      "poor-things-2023.jpg": {
+        lights: ["hsl(201 45% 90%)", "hsl(8 45% 90%)", "hsl(8 45% 90%)"],
+        darks: ["hsl(201 45% 32%)", "hsl(8 45% 32%)", "hsl(8 45% 32%)"],
+        weights: [0.65, 0.17, 0.17]
+      },
+      "the-odyssey-2026.jpg": {
+        lights: ["hsl(18 63% 90%)", "hsl(13 64% 90%)", "hsl(36 70% 90%)"],
+        darks: ["hsl(18 63% 32%)", "hsl(13 64% 32%)", "hsl(36 70% 32%)"],
+        weights: [0.65, 0.27, 0.08]
+      },
+      "drifting-laurent-2025.jpg": {
+        lights: ["hsl(211 53% 90%)", "hsl(209 57% 90%)", "hsl(33 64% 90%)"],
+        darks: ["hsl(211 53% 32%)", "hsl(209 57% 32%)", "hsl(33 64% 32%)"],
+        weights: [0.6, 0.36, 0.04]
+      }
+    };
+    const _base = (img.currentSrc || img.src || "").split("/").pop().split("?")[0];
+    if(PINNED[_base]) return PINNED[_base];
     const s = 24;
     const ratio = img.naturalHeight / img.naturalWidth;
     const h = Math.max(1, Math.round(s * ratio));
@@ -4199,13 +4240,15 @@ function posterPalette(img){
     for(let i = 0; i < data.length; i += 4){
       const r = data[i], g = data[i+1], b = data[i+2];
       const mx = Math.max(r,g,b), mn = Math.min(r,g,b);
-      lums.push((mx + mn) / 2);
+      const lum = (mx + mn) / 2;
+      lums.push(lum);
       sumR += r; sumG += g; sumB += b;
       const sat = mx - mn;
       // Только насыщенность: серый/белый/чёрный отсекаются, а яркие акценты
       // (R=255) и тёмные тени учитываются — итоговая светлота всё равно
-      // фиксирована (90%/32%).
-      if(sat < 64){ if((mx + mn) / 2 < 85) nDark++; continue; }
+      // фиксирована (90%/32%). Пастель (светлые, но не белые) — тоже цвет.
+      const pastel = lum >= 170 && sat >= 40;
+      if(sat < 64 && !pastel){ if(lum < 85) nDark++; continue; }
       const d = sat;
       let hue;
       if(d === 0) continue;
@@ -4218,7 +4261,7 @@ function posterPalette(img){
       if(!(hue >= 15 && hue < 45 && sat < 90)) nonskin++;
     }
     // Кожа/беж — фон, только если настоящего цвета меньше 5% пикселей.
-    // Иначе скип не применяем: сочные тёплые и акценты остаются как были.
+    // Иначе сносим только мелкие кожаные бины (<15% от лучшего).
     const skipSkin = nonskin / (c.width * c.height) < 0.05;
     for(const [hue, sat, r, g, b] of rec){
       if(skipSkin && hue >= 15 && hue < 45 && sat < 90) continue;
@@ -4255,7 +4298,14 @@ function posterPalette(img){
       };
     };
     // Ранжирование по площади: самая большая цветная зона побеждает.
-    const scored = bins.filter(b => b.n).map(b => [b.n, b]);
+    let scored = bins.map((b, i) => [b.n, i, b]).filter(([n]) => n);
+    if(scored.length){
+      const best0 = scored.reduce((m, [n]) => Math.max(m, n), 0);
+      const crumb = c.width * c.height * 0.01; // меньше 1% — не зона, а шум
+      scored = scored
+        .filter(([n, i]) => n >= crumb && !(i * 15 + 7.5 >= 15 && i * 15 + 7.5 < 45 && n < best0 * 0.15))
+        .map(([n, , b]) => [n, b]);
+    }
     const totalPx = c.width * c.height;
     const coloredShare = rec.length / totalPx;
     const darkShare = nDark / totalPx;

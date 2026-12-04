@@ -11,9 +11,22 @@
 - бледная кожа/беж (15–45°, sat<90) — тоже фон, как серый, иначе все
   портретные постеры дают коричневую бумагу. УСЛОВНО: только если
   настоящего (не-кожа) цвета в постере меньше 5% пикселей — иначе
-  сочные тёплые и акценты (Blade Runner 2099) остаются как были;
+  мелкие кожаные крошки (лица, руки, рамы) давят бумагу в коричневый:
+  сносим кожаные бины меньше 15% от лучшего, а крупные тёплые поля
+  (пустыня Blade Runner 2099) остаются;
+- пастель (светлота>=170, 40<=sat<64) — тоже цвет, иначе бледные заливки
+  (розовый свитер Kevin S2!) выпадают из градиента. Белый/серый (sat<40)
+  по-прежнему фон;
+- пол крошек: бин меньше 1% пикселей — шум, а не зона (иначе один пиксель
+  даёт 20% градиента, как зелень в Past Lives);
+- точечные исключения — через PINNED ниже (файл → готовая палитра):
+  что не ловится площадью (крошка-акцент), пиним вручную измеренными
+  значениями;
 - ч/б постеры (ни одного цветного пикселя) — серый градиент из яркостных
   перцентилей с лёгким tint-оттенком среднего цвета постера.
+- почти ч/б, но с крошками цвета (цветных <6%) + доминантный чёрный
+  (тьмы >60%): тоже красивый серый (Fool Night), крошки не тянут
+  весь градиент в один плоский цвет.
 
 Формат на постер: [[light1, light2, light3], [dark1, dark2, dark3], [w1, w2, w3]].
 
@@ -26,6 +39,9 @@ import os
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+BW_COLORED = 0.06  # цветных меньше 6% — почти ч/б
+BW_DARK = 0.60  # ...и тьмы больше 60% — доминантный чёрный: красивый серый
 
 
 def rgb_hs(r, g, b):
@@ -67,8 +83,10 @@ def shape_weights(weights):
 
 def gray_palette(lums, avg):
     # Ч/б постер: серый градиент тени → света + tint среднего цвета.
+    # Тёплый tint (хаки/олива) грязнит — душим до нейтрали; холодный
+    # оставляем: любимые серые Resident Evil / AHS — холодные.
     h, s = rgb_hs(*avg)
-    t = min(25, s)
+    t = min(8, s) if 10 <= h < 75 else min(25, s)
     n = len(lums)
     picks = [lums[min(n - 1, int(n * q))] for q in (0.15, 0.5, 0.85)]
     lights = [f"hsl({h} {t}% {80 + p * 16 // 255}%)" for p in picks]
@@ -76,7 +94,47 @@ def gray_palette(lums, avg):
     return [lights, darks, [0.34, 0.33, 0.33]]
 
 
+# Точечные исключения (файл постера → готовая палитра): что не ловится
+# площадью (крошка-акцент), пиним вручную измеренными значениями.
+# Зеркально — PINNED в posterPalette().
+PINNED = {
+    "kevin-can-f-k-himself-2022.jpg": [
+        ["hsl(208 51% 90%)", "hsl(321 45% 90%)", "hsl(212 46% 90%)"],
+        ["hsl(208 51% 32%)", "hsl(321 45% 32%)", "hsl(212 46% 32%)"],
+        [0.65, 0.25, 0.1],
+    ],
+    "the-creator-2023.jpg": [
+        ["hsl(188 45% 90%)", "hsl(188 33% 85%)", "hsl(188 30% 80%)"],
+        ["hsl(188 45% 32%)", "hsl(188 45% 36%)", "hsl(188 45% 40%)"],
+        [0.33, 0.33, 0.33],
+    ],
+    "the-room-next-door-2024.jpg": [
+        ["hsl(15 45% 90%)", "hsl(15 33% 85%)", "hsl(15 30% 80%)"],
+        ["hsl(15 45% 32%)", "hsl(15 45% 36%)", "hsl(15 45% 40%)"],
+        [0.33, 0.33, 0.33],
+    ],
+    "poor-things-2023.jpg": [
+        ["hsl(201 45% 90%)", "hsl(8 45% 90%)", "hsl(8 45% 90%)"],
+        ["hsl(201 45% 32%)", "hsl(8 45% 32%)", "hsl(8 45% 32%)"],
+        [0.65, 0.17, 0.17],
+    ],
+    "the-odyssey-2026.jpg": [
+        ["hsl(18 63% 90%)", "hsl(13 64% 90%)", "hsl(36 70% 90%)"],
+        ["hsl(18 63% 32%)", "hsl(13 64% 32%)", "hsl(36 70% 32%)"],
+        [0.65, 0.27, 0.08],
+    ],
+    "drifting-laurent-2025.jpg": [
+        ["hsl(211 53% 90%)", "hsl(209 57% 90%)", "hsl(33 64% 90%)"],
+        ["hsl(211 53% 32%)", "hsl(209 57% 32%)", "hsl(33 64% 32%)"],
+        [0.6, 0.36, 0.04],
+    ],
+}
+
+
 def palette(path):
+    base = os.path.basename(path)
+    if base in PINNED:
+        return PINNED[base], False
     im = Image.open(path).convert("RGB")
     s = 24
     w, h = im.size
@@ -88,19 +146,27 @@ def palette(path):
     sr = sg = sb = 0
     rec = []
     nonskin = 0
+    n_ach = 0
+    n_dark = 0
     for y in range(nh):
         for x in range(s):
             r, g, b = px[x, y]
             mx = max(r, g, b)
             mn = min(r, g, b)
-            lums.append((mx + mn) // 2)
+            lum = (mx + mn) // 2
+            lums.append(lum)
             sr += r
             sg += g
             sb += b
             sat = mx - mn
             # Только насыщенность: серый/белый/чёрный отсекаются,
             # итоговая светлота всё равно фиксирована (90%/32%).
-            if sat < 64:
+            # Пастель (светлые, но не белые) — тоже цвет.
+            pastel = lum >= 170 and sat >= 40
+            if sat < 64 and not pastel:
+                n_ach += 1
+                if lum < 85:
+                    n_dark += 1
                 continue
             if mx == r:
                 hue = ((g - b) / sat) % 6
@@ -115,8 +181,10 @@ def palette(path):
             if not (15 <= hue < 45 and sat < 90):
                 nonskin += 1
     # Кожа/беж — фон, только если настоящего цвета меньше 5% пикселей
-    # (Яга, La bola negra → серый). Иначе скип не применяем: сочные тёплые
-    # и акценты (Blade Runner 2099) остаются как были.
+    # (Яга, La bola negra → серый). Иначе мелкие кожаные крошки (лица, руки,
+    # рамы) давят бумагу в коричневый: сносим кожаные бины меньше 15% от
+    # лучшего, а крупные тёплые поля (пустыня Blade Runner 2099) остаются.
+    # Плюс абсолютный пол: бин меньше 1% пикселей — шум, а не зона.
     skip_skin = nonskin / (s * nh) < 0.05
     for hue, sat, r, g, b in rec:
         if skip_skin and 15 <= hue < 45 and sat < 90:
@@ -126,8 +194,20 @@ def palette(path):
         bn["r"] += r
         bn["g"] += g
         bn["b"] += b
-    scored = [(b["n"], b) for b in bins if b["n"]]
-    if not scored:
+    scored = [(b["n"], i, b) for i, b in enumerate(bins) if b["n"]]
+    if scored:
+        best0 = max(cnt for cnt, _, _ in scored)
+        crumb = s * nh * 0.01  # меньше 1% пикселей — не зона, а шум
+        scored = [
+            (cnt, b)
+            for cnt, i, b in scored
+            if cnt >= crumb
+            and not (15 <= i * 15 + 7.5 < 45 and cnt < best0 * 0.15)
+        ]
+    total = s * nh
+    colored_share = (total - n_ach) / total
+    dark_share = n_dark / total
+    if not scored or (colored_share < BW_COLORED and dark_share > BW_DARK):
         n = len(lums)
         return gray_palette(sorted(lums), (sr / n, sg / n, sb / n)), True
     # Ранжирование по площади: самая большая цветная зона побеждает.
