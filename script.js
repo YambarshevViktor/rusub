@@ -400,6 +400,18 @@ const FILMS = [
   },
 
   {
+    id: "clayface-2026-g",
+    title: "Clayface",
+    titleRu: "Клейфейс",
+    year: 2026,
+    poster: "posters/clayface-2026.jpg",
+    srt: "subtitles/clayface-2026-g.srt",
+    authors: ["goodman"],
+    ratings: { letterboxd: 3.7 },
+    description: ""
+  },
+
+  {
     id: "clayface-2026",
     title: "Clayface",
     titleRu: "Клейфейс",
@@ -407,6 +419,19 @@ const FILMS = [
     poster: "posters/clayface-2026.jpg",
     srt: "subtitles/clayface-2026.srt",
     authors: ["hdrezka"],
+    ratings: { letterboxd: 3.7 },
+    description: ""
+  },
+
+  {
+    id: "a-real-pain-2024",
+    title: "A Real Pain",
+    titleRu: "Настоящая боль",
+    year: 2024,
+    award: true,
+    poster: "posters/a-real-pain-2024.jpg",
+    srt: "subtitles/a-real-pain-2024.srt",
+    authors: ["one"],
     ratings: { letterboxd: 3.7 },
     description: ""
   },
