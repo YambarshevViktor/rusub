@@ -400,6 +400,19 @@ const FILMS = [
   },
 
   {
+    id: "fatherland-2026",
+    title: "Fatherland",
+    titleRu: "Отечество",
+    year: 2026,
+    award: true,
+    poster: "posters/fatherland-2026.jpg",
+    srt: "subtitles/fatherland-2026.srt",
+    authors: ["genco"],
+    ratings: { letterboxd: 3.7 },
+    description: ""
+  },
+
+  {
     id: "clayface-2026-g",
     title: "Clayface",
     titleRu: "Клейфейс",
@@ -4255,6 +4268,11 @@ function posterPalette(img){
         lights: ["hsl(211 53% 90%)", "hsl(209 57% 90%)", "hsl(33 64% 90%)"],
         darks: ["hsl(211 53% 32%)", "hsl(209 57% 32%)", "hsl(33 64% 32%)"],
         weights: [0.6, 0.36, 0.04]
+      },
+      "fatherland-2026.jpg": {
+        lights: ["hsl(0 0% 80%)", "hsl(0 0% 81%)", "hsl(0 0% 83%)"],
+        darks: ["hsl(0 0% 20%)", "hsl(0 0% 21%)", "hsl(0 0% 23%)"],
+        weights: [0.34, 0.33, 0.33]
       }
     };
     const _base = (img.currentSrc || img.src || "").split("/").pop().split("?")[0];
