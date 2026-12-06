@@ -369,6 +369,15 @@ const PEOPLE = {
     label: "Blayton"
   },
 
+  samRaven: {
+    label: "Sam Raven",
+    href: "https://t.me/SRrussub"
+  },
+
+  kozlov: {
+    label: "Игорь Козлов"
+  },
+
 };
 
 const FILMS = [
@@ -397,6 +406,119 @@ const FILMS = [
     ratings: { letterboxd: 4.4 },
     link: { label: "Genco", href: "https://t.me/genco_tm/461" },
     shade: true
+  },
+
+  {
+    id: "the-newsreader-2021",
+    title: "The Newsreader",
+    titleRu: "Диктор новостей",
+    year: 2021,
+    type: "series",
+    poster: "posters/the-newsreader-2021.jpg",
+    zip: "subtitles/the-newsreader-2021.zip",
+    season: 1,
+    episodesAvailable: 6,
+    episodesTotal: 6,
+    authors: ["samRaven"],
+    ratings: { imdb: 7.9 },
+    description: ""
+  },
+
+  {
+    id: "the-newsreader-2023",
+    title: "The Newsreader",
+    titleRu: "Диктор новостей",
+    year: 2023,
+    type: "series",
+    poster: "posters/the-newsreader-2023.jpg",
+    zip: "subtitles/the-newsreader-2023.zip",
+    season: 2,
+    episodesAvailable: 6,
+    episodesTotal: 6,
+    authors: ["samRaven"],
+    ratings: { imdb: 7.9 },
+    description: ""
+  },
+
+  {
+    id: "the-newsreader-2025",
+    title: "The Newsreader",
+    titleRu: "Диктор новостей",
+    year: 2025,
+    type: "series",
+    poster: "posters/the-newsreader-2025.jpg",
+    zip: "subtitles/the-newsreader-2025.zip",
+    season: 3,
+    episodesAvailable: 6,
+    episodesTotal: 6,
+    authors: ["samRaven"],
+    ratings: { imdb: 7.9 },
+    description: ""
+  },
+
+  {
+    id: "cloud-atlas-2012",
+    title: "Cloud Atlas",
+    titleRu: "Облачный атлас",
+    year: 2012,
+    poster: "posters/cloud-atlas-2012.jpg",
+    srt: "subtitles/cloud-atlas-2012.srt",
+    ratings: { letterboxd: 3.5 },
+    description: ""
+  },
+
+  {
+    id: "you-wont-be-alone-2022",
+    title: "You Won't Be Alone",
+    titleRu: "Ты не будешь в одиночестве",
+    year: 2022,
+    poster: "posters/you-wont-be-alone-2022.jpg",
+    srt: "subtitles/you-wont-be-alone-2022.srt",
+    ratings: { letterboxd: 3.7 },
+    description: ""
+  },
+
+  {
+    id: "tale-of-tales-2015",
+    title: "Tale of Tales",
+    titleRu: "Страшные сказки",
+    year: 2015,
+    poster: "posters/tale-of-tales-2015.jpg",
+    srt: "subtitles/tale-of-tales-2015.srt",
+    ratings: { letterboxd: 4.1 },
+    description: ""
+  },
+
+  {
+    id: "kaos-2024",
+    title: "Kaos",
+    titleRu: "Каос",
+    year: 2024,
+    type: "series",
+    poster: "posters/kaos-2024.jpg",
+    zip: "subtitles/kaos-2024.zip",
+    season: 1,
+    episodesAvailable: 8,
+    episodesTotal: 8,
+    authors: ["kozlov"],
+    ratings: { imdb: 7.4 },
+    description: ""
+  },
+
+  {
+    id: "heated-rivalry-2025",
+    title: "Heated Rivalry",
+    titleRu: "Жаркое соперничество",
+    year: 2025,
+    type: "series",
+    poster: "posters/heated-rivalry-2025.jpg",
+    zip: "subtitles/heated-rivalry-2025.zip",
+    season: 1,
+    episodesAvailable: 6,
+    episodesTotal: 6,
+    authors: ["samRaven"],
+    ratings: { imdb: 8.7 },
+    description: ""
   },
 
   {
@@ -3965,6 +4087,9 @@ const STRINGS = {
     allYears: "All years",
     author: "Author",
     allAuthors: "All authors",
+    noAuthor: "No author",
+    yearFind: "Type a year…",
+    authorFind: "Type a name…",
     downloadSrt: "download srt",
     downloadZip: "download zip",
     downloadAss: "download ass",
@@ -4016,6 +4141,9 @@ const STRINGS = {
     allYears: "Все годы",
     author: "Автор",
     allAuthors: "Все авторы",
+    noAuthor: "Без автора",
+    yearFind: "Ввести год…",
+    authorFind: "Ввести имя…",
     downloadSrt: "скачать srt",
     downloadZip: "скачать zip",
     downloadAss: "скачать ass",
@@ -4681,7 +4809,11 @@ function revealDeepLinkTarget(){
   filterState.type = "";
   filterState.award = "";
   filterState.q = "";
-  renderFilters();
+  // Только syncFilterUI, НЕ renderFilters: фильтры уже в DOM, узлы #search
+  // и .filter-find переживают со своими слушателями. renderFilters пересоздал
+  // бы их без слушателей — и поиск молча умирал (баг: страница, открытая
+  // по /#id-ссылке из телеграма, с неработающим поиском).
+  syncFilterUI();
   refreshGrid();
   let guard = 0;
   while(!document.getElementById(id) && gridRendered < gridList.length && guard++ < 100){
@@ -4756,6 +4888,8 @@ function renderFilters(){
     .filter(a => a.label)
     .sort((a, b) => a.label.localeCompare(b.label, "en"));
 
+  const noAuthorCount = nonFund.filter(f => !(f.authors || []).length).length;
+
   const authorOptions = authors
     .map(a => `<button type="button" class="filter-option" data-filter="author" data-value="${escapeHtml(a.key)}"><span class="filter-count">${authorCounts[a.key]}</span><span class="filter-option-label">${escapeHtml(a.label)}</span></button>`)
     .join("");
@@ -4779,7 +4913,10 @@ function renderFilters(){
     <details class="filter filter-year" id="filter-year">
       <summary><span class="filter-label">${escapeHtml(t("year"))}</span>${CHEVRON}</summary>
       <div class="filter-menu">
-        <button type="button" class="filter-option is-active" data-filter="year" data-value="">${escapeHtml(t("allYears"))}</button>
+        <div class="filter-sticky">
+          <input type="search" class="filter-find" data-find="year" placeholder="${escapeHtml(t("yearFind"))}" aria-label="${escapeHtml(t("yearFind"))}" autocomplete="off">
+          <button type="button" class="filter-option is-active" data-filter="year" data-value="">${escapeHtml(t("allYears"))}</button>
+        </div>
         ${yearOptions}
       </div>
     </details>
@@ -4787,7 +4924,11 @@ function renderFilters(){
     <details class="filter filter-author" id="filter-author">
       <summary><span class="filter-label">${escapeHtml(t("author"))}</span>${CHEVRON}</summary>
       <div class="filter-menu">
-        <button type="button" class="filter-option is-active" data-filter="author" data-value="">${escapeHtml(t("allAuthors"))}</button>
+        <div class="filter-sticky">
+          <input type="search" class="filter-find" data-find="author" placeholder="${escapeHtml(t("authorFind"))}" aria-label="${escapeHtml(t("authorFind"))}" autocomplete="off">
+          <button type="button" class="filter-option is-active" data-filter="author" data-value="">${escapeHtml(t("allAuthors"))}</button>
+        </div>
+        <button type="button" class="filter-option" data-filter="author" data-value="__none"><span class="filter-count">${noAuthorCount}</span><span class="filter-option-label">${escapeHtml(t("noAuthor"))}</span></button>
         ${authorOptions}
       </div>
     </details>
@@ -4803,6 +4944,13 @@ function syncFilterUI(){
     search.value = filterState.q || "";
     search.classList.toggle("is-active", Boolean(filterState.q));
   }
+  // Поля быстрого поиска переживают смену состояния (их узлы не
+  // пересоздаются) — сбросить текст и сужение списка.
+  document.querySelectorAll(".filter-find[data-find]").forEach(input => {
+    if(input.value) input.value = "";
+    const menu = input.closest(".filter-menu");
+    if(menu) menu.querySelectorAll(".filter-option").forEach(b => { b.hidden = false; });
+  });
   document.querySelectorAll('.type-option[data-filter="type"], .type-option[data-filter="award"]').forEach(b => {
     b.classList.toggle("is-active", filterState[b.dataset.filter] === b.dataset.value);
   });
@@ -4817,7 +4965,7 @@ function syncFilterUI(){
   const authorDetails = document.getElementById("filter-author");
   if(authorDetails){
     authorDetails.querySelector(".filter-label").textContent =
-      (filterState.author && PEOPLE[filterState.author]?.label) || t("author");
+      (filterState.author === "__none" ? t("noAuthor") : (filterState.author && PEOPLE[filterState.author]?.label)) || t("author");
     authorDetails.classList.toggle("is-active", Boolean(filterState.author));
   }
 }
@@ -4836,7 +4984,8 @@ let gridObserver = null;
 function entryMatches(entry, state, tokenVariants){
   const film = entry.film;
   const isFund = film.type === "fundraiser";
-  const matchesAuthor = !state.author || ((film.authors || []).includes(state.author));
+  const matchesAuthor = !state.author ||
+    (state.author === "__none" ? (!isFund && (film.authors || []).length === 0) : ((film.authors || []).includes(state.author)));
   const matchesYear = !state.year || String(film.year ?? "") === state.year;
   const matchesType = !state.type || (!isFund && (film.type === "series" ? "series" : "movie") === state.type);
   const matchesAward = !state.award || Boolean(film.award);
@@ -4920,6 +5069,25 @@ function attachFilterHandlers(){
     refreshGrid();
   });
 
+  // Поля быстрого поиска в выпадашках года/автора тоже пересоздаются
+  // при каждом рендере — слушатели вешаем заново, как у #search.
+  // Поле только сужает список пунктов, выбор — кликом по пункту.
+  document.querySelectorAll(".filter-find[data-find]").forEach(input => {
+    const narrow = () => {
+      const q = normForSearch(input.value);
+      const menu = input.closest(".filter-menu");
+      if(!menu) return;
+      menu.querySelectorAll(".filter-option[data-value]").forEach(b => {
+        if(!b.dataset.value) return; // пункт «все» всегда виден
+        const label = b.querySelector(".filter-option-label")?.textContent || b.textContent;
+        b.hidden = Boolean(q) && !normForSearch(label).includes(q);
+      });
+    };
+    input.addEventListener("input", narrow);
+    input.addEventListener("keyup", narrow); // страховка от порядка событий
+    input.addEventListener("search", narrow); // штатный крестик очистки
+  });
+
   if(shellHandlersAttached) return;
   shellHandlersAttached = true;
 
@@ -4943,6 +5111,13 @@ function attachFilterHandlers(){
       const details = btn.closest("details");
 
       if(details){
+        // Выбор пункта сбрасывает быстрый поиск в этом меню.
+        const find = details.querySelector(".filter-find");
+        if(find && (key === "author" || key === "year")){
+          find.value = "";
+          details.querySelectorAll(".filter-option").forEach(b => { b.hidden = false; });
+        }
+
         const label = details.querySelector(".filter-label");
 
         if(label){

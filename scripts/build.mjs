@@ -13,6 +13,16 @@
 // При добавлении новых тайтлов в FILMS просто перезапустить скрипт.
 
 import fs from "node:fs";
+import crypto from "node:crypto";
+
+// --- Версии статики: ?v=<sha1> у styles.css и script.js, чтобы браузер
+// после каждой правки забирал свежие файлы, а не эвристически кэшированные
+// (python http.server шлёт только Last-Modified — без версий CSS может
+// залипать на часы, и страница выглядит/ведёт себя по-старому).
+function assetTag(file){
+  const hash = crypto.createHash("sha1").update(fs.readFileSync(file)).digest("hex").slice(0, 8);
+  return `${file}?v=${hash}`;
+}
 
 function readBlock(name){
   const src = fs.readFileSync("script.js", "utf8");
@@ -69,6 +79,9 @@ ${items}
 </noscript>`;
 
 let html = fs.readFileSync("index.html", "utf8");
+html = html
+  .replace(/(href=")styles\.css(\?v=[0-9a-f]{8})?(")/, `$1${assetTag("styles.css")}$3`)
+  .replace(/(src=")script\.js(\?v=[0-9a-f]{8})?(")/, `$1${assetTag("script.js")}$3`);
 if(/<noscript>[\s\S]*?<\/noscript>/.test(html)){
   html = html.replace(/<noscript>[\s\S]*?<\/noscript>/, noscriptBlock);
 } else {
