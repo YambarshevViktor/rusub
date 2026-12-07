@@ -383,32 +383,6 @@ const PEOPLE = {
 const FILMS = [
 
   {
-    type: "fundraiser",
-    active: true,
-    done: true,
-    title: "Primetime",
-    titleRu: "Прайм-тайм",
-    image: "fundraisers/primetime-2026.jpg",
-    goal: "7 000 ₽",
-    ratings: { letterboxd: 3.7 },
-    link: { label: "FOCS", href: "https://t.me/forFOCSsake/1287" },
-    shade: true
-  },
-
-  {
-    type: "fundraiser",
-    active: true,
-    done: true,
-    title: "La bola negra",
-    titleRu: "Чёрный шар",
-    image: "fundraisers/la-bola-negra-2026.jpg",
-    goal: "10 000 ₽",
-    ratings: { letterboxd: 4.4 },
-    link: { label: "Genco", href: "https://t.me/genco_tm/461" },
-    shade: true
-  },
-
-  {
     id: "leave-one-day-2025",
     title: "Leave One Day",
     titleRu: "Рецепт счастья",
@@ -1387,45 +1361,6 @@ const FILMS = [
     authors: ["chatAndalou"],
     ratings: { letterboxd: 3.4 },
     description: ""
-  },
-
-  {
-    type: "fundraiser",
-    active: true,
-    done: true,
-    title: "A Woman Under the Influence",
-    titleRu: "Женщина под влиянием",
-    image: "fundraisers/a-woman-under-the-influence-1974.jpg",
-    goal: "6 666 ₽",
-	  ratings: { imdb: 8.0 },
-    link: { label: "serpentarium", href: "https://t.me/serpentarium_subs/297" },
-    shade: true
-  },
-
-  {
-    type: "fundraiser",
-    active: true,
-    done: true,
-    title: "Teenage Sex and Death at Camp Miasma",
-    titleRu: "Подростковый секс и смерть в лагере «Миазма»",
-    image: "fundraisers/teenage-sex-and-death-at-camp-miasma-2026.jpg",
-    goal: "5 000 ₽",
-    ratings: { letterboxd: 3.8 },
-    link: { label: "one inch tall", href: "https://t.me/oneinchtall2/91" },
-    shade: true
-  },
-
-  {
-    type: "fundraiser",
-    active: true,
-    done: true,
-    title: "I Want Your Sex",
-    titleRu: "Хочу твоего секса",
-    image: "fundraisers/i-want-your-sex-2026.jpg",
-    goal: "6 000 ₽",
-	  ratings: { imdb: 6.4 },
-    link: { label: "one inch tall", href: "https://t.me/oneinchtall2/85" },
-    shade: true
   },
 
   {
@@ -4112,13 +4047,7 @@ const STRINGS = {
     copied: "Copied",
     copyAria: "Copy link to this title",
     awardAria: "Award-winning title",
-    fundraiser: "Fundraiser",
-    goal: goal => `Goal — ${goal}`,
-    collected: "Collected",
-    completedTitle: "Completed fundraisers",
-    fundraiserLink: "Fundraiser ↓",
-    countLine: (n, done) => `${n} titles now on the site` +
-      (done ? ` · <a class="completed-link" href="#completed">Fundraiser ↓</a>` : ""),
+    countLine: (n) => `${n} titles now on the site`,
     introH1: "rusub — human-made subtitles. here collect russian subtitles that are translated and formatted by people",
     telegramLink: "telegram",
     faqWatchQ: "How do I watch a movie?",
@@ -4166,13 +4095,7 @@ const STRINGS = {
     copied: "Скопировано",
     copyAria: "Скопировать ссылку на этот тайтл",
     awardAria: "Фильм с наградой",
-    fundraiser: "Сбор",
-    goal: goal => `Цель — ${goal}`,
-    collected: "Собрано",
-    completedTitle: "Завершённые сборы",
-    fundraiserLink: "Сборы ↓",
-    countLine: (n, done) => `на сайте уже ${n} тайтлов` +
-      (done ? ` · <a class="completed-link" href="#completed">Сборы ↓</a>` : ""),
+    countLine: (n) => `на сайте уже ${n} тайтлов`,
     introH1: "rusub — субтитры, сделанные людьми. здесь собраны русские субтитры, переведённые и оформленные людьми",
     telegramLink: "телеграм",
     faqWatchQ: "Как посмотреть кино?",
@@ -4210,77 +4133,6 @@ function t(key){
 // Название, крупно показанное на карточке; в РУ-режиме — русское (с фолбэком).
 function shownTitle(film){
   return (lang === "ru" && film.titleRu) ? film.titleRu : film.title;
-}
-
-// Карточка сбора на субтитры — не фильм, поэтому отдельная функция рендера,
-// но по сути та же самая карточка (постер + подпись снизу), просто вдвое
-// шире и текст на постере свой. Формат объекта в FILMS:
-//   {
-//     type: "fundraiser",
-//     active: true,             // false — просто не показывать, ничего не удаляя
-//     title: "The Odyssey",
-//     image: "fundraisers/the-odyssey.jpg",
-//     goal: "7 777 ₽",
-//     shade: false,             // true — тёмная плашка снизу, если текст плохо видно на фото
-//     ratings: { imdb: 7.8 },   // необязательно, как у обычных карточек
-//     link: { label: "FOCS", href: "https://t.me/forFOCSsake" } // ссылка на пост, не на автора,
-//                                                                  поэтому не через PEOPLE
-//   }
-// Двойная ширина, позиция в сетке — просто её место в массиве FILMS.
-function makeFundraiserCard(item){
-  const href = escapeHtml(item.link?.href || "#");
-  const searchText = normForSearch([item.title, item.titleRu, item.link?.label].filter(Boolean).join(" "));
-
-  return `
-  <article class="card fundraiser-card" data-search="${escapeHtml(searchText)}" style="--poster:url('${escapeHtml(item.image)}')">
-    <a class="poster-button" href="${href}" target="_blank" rel="noopener noreferrer"
-      aria-label="fundraiser: ${escapeHtml(item.title)}">
-      <img class="fundraiser-image" loading="lazy" src="${escapeHtml(item.image)}" alt="" aria-hidden="true">
-      ${item.shade ? `<span class="fundraiser-shade" aria-hidden="true"></span>` : ""}
-      <span class="fundraiser-content">
-        <span class="fundraiser-label">${escapeHtml(t("fundraiser"))}</span>
-        <span class="fundraiser-title">${escapeHtml(shownTitle(item))}</span>
-        <span class="fundraiser-goal">${escapeHtml(t("goal")(item.goal))}</span>
-      </span>
-    </a>
-
-    <div class="meta">
-      ${renderRatings(item.ratings)}
-      <a class="meta-link" href="${href}" target="_blank" rel="noopener noreferrer">
-        <svg class="meta-icon" viewBox="0 0 14 14" aria-hidden="true">${AUTHOR_ICON}</svg>
-        <span class="meta-link-text">${escapeHtml(item.link?.label || "")}</span>
-      </a>
-    </div>
-  </article>`;
-}
-
-// Карточка завершённого сбора — та же карточка сбора, но «Goal — …»
-// заменяется на «Collected ✓»: собирались, собрали, осталось как памятка.
-function makeCompletedCard(item){
-  const href = escapeHtml(item.link?.href || "#");
-  const searchText = normForSearch([item.title, item.titleRu, item.link?.label].filter(Boolean).join(" "));
-
-  return `
-  <article class="card fundraiser-card fundraiser-card--done" data-search="${escapeHtml(searchText)}" style="--poster:url('${escapeHtml(item.image)}')">
-    <a class="poster-button" href="${href}" target="_blank" rel="noopener noreferrer"
-      aria-label="fundraiser: ${escapeHtml(item.title)}">
-      <img class="fundraiser-image" loading="lazy" src="${escapeHtml(item.image)}" alt="" aria-hidden="true">
-      <span class="fundraiser-shade" aria-hidden="true"></span>
-      <span class="fundraiser-content">
-        <span class="fundraiser-label">${escapeHtml(t("fundraiser"))}</span>
-        <span class="fundraiser-title">${escapeHtml(shownTitle(item))}</span>
-        <span class="fundraiser-collected"><svg class="collected-check" viewBox="0 0 17 20" aria-hidden="true">${CHECK}</svg>${escapeHtml(t("collected"))}</span>
-      </span>
-    </a>
-
-    <div class="meta">
-      ${renderRatings(item.ratings)}
-      <a class="meta-link" href="${href}" target="_blank" rel="noopener noreferrer">
-        <svg class="meta-icon" viewBox="0 0 14 14" aria-hidden="true">${AUTHOR_ICON}</svg>
-        <span class="meta-link-text">${escapeHtml(item.link?.label || "")}</span>
-      </a>
-    </div>
-  </article>`;
 }
 
 // Скачивается всегда только ОДИН сезон целиком (один zip), поэтому подпись
@@ -4338,12 +4190,9 @@ function searchCandidates(token){
   return [token, translitLayout(token, true), translitLayout(token, false)];
 }
 
-// Тот же поисковый корпус, что зашит в data-search карточки в makeCard /
-// makeFundraiserCard, — для фильтрации на уровне данных (чанки грида).
+// Тот же поисковый корпус, что зашит в data-search карточки в makeCard, —
+// для фильтрации на уровне данных (чанки грида).
 function filmSearchText(film){
-  if(film.type === "fundraiser"){
-    return normForSearch([film.title, film.titleRu, film.link?.label].filter(Boolean).join(" "));
-  }
   return normForSearch([film.title, film.titleRu, film.year]
     .concat((film.authors || []).map(key => PEOPLE[key]?.label))
     .filter(Boolean).join(" "));
@@ -4580,7 +4429,7 @@ function paperGradient(colors, weights, seed, shift){
   return `linear-gradient(${ang}deg, ${c1} 0%, ${c1} ${p1}%, ${c2} ${p2}%, ${c3} 100%)`;
 }
 
-// Общий рендер блока рейтингов — используется и обычными карточками, и карточкой сбора
+// Общий рендер блока рейтингов под постером.
 function fmt(n){ return Number.isInteger(n) && n >= 0 && n < 10 ? n.toFixed(1) : n; }
 // Ширина заливки бара: значение / максимум шкалы (imdb — 10, letterboxd — 5, rt/mc — 100).
 function ratingFill(v, max){ const n = Number(v); if(!Number.isFinite(n)) return "0%"; return Math.min(100, Math.max(0, n / max * 100)).toFixed(1) + "%"; }
@@ -4605,11 +4454,6 @@ const TRACKERS = [
 ];
 
 function makeCard(film, i, shift){
-  if(film.type === "fundraiser"){
-    if(film.active === false || film.done) return "";
-    return makeFundraiserCard(film);
-  }
-  
   const arrow = ARROWS[hashString(film.title + i) % ARROWS.length];
   const isSeries = film.type === "series";
   const downloadPath = isSeries ? (film.zip || "") : (film.srt || "");
@@ -4810,10 +4654,10 @@ function attachCopyHandlers(){
 // дорисовать чанки до нужной, проскроллить и подсветить.
 function revealDeepLinkTarget(){
   const raw = (location.hash || "").replace(/^#/, "");
-  if(!raw || raw === "completed") return;
+  if(!raw) return;
   let id = raw;
   try{ id = decodeURIComponent(raw); }catch{}
-  const known = FILMS.some(f => f.id === id && f.type !== "fundraiser");
+  const known = FILMS.some(f => f.id === id);
   if(!known) return; // такого тайтла нет — молча игнорируем
   filterState.author = "";
   filterState.year = "";
@@ -4880,18 +4724,15 @@ const filterState = { author: "", year: "", type: "", award: "", q: "" };
 function renderFilters(){
   const years = [...new Set(
     FILMS
-      .filter(f => f.type !== "fundraiser")
       .map(f => f.year)
       .filter(year => year != null)
   )].sort((a, b) => b - a);
 
-  const nonFund = FILMS.filter(f => f.type !== "fundraiser");
-
   const authorCounts = {};
-  nonFund.forEach(f => (f.authors || []).forEach(k => { authorCounts[k] = (authorCounts[k] || 0) + 1; }));
+  FILMS.forEach(f => (f.authors || []).forEach(k => { authorCounts[k] = (authorCounts[k] || 0) + 1; }));
 
   const yearCounts = {};
-  nonFund.forEach(f => { if(f.year != null) yearCounts[f.year] = (yearCounts[f.year] || 0) + 1; });
+  FILMS.forEach(f => { if(f.year != null) yearCounts[f.year] = (yearCounts[f.year] || 0) + 1; });
 
   const authorKeys = Object.keys(authorCounts);
   const authors = authorKeys
@@ -4899,7 +4740,7 @@ function renderFilters(){
     .filter(a => a.label)
     .sort((a, b) => a.label.localeCompare(b.label, "en"));
 
-  const noAuthorCount = nonFund.filter(f => !(f.authors || []).length).length;
+  const noAuthorCount = FILMS.filter(f => !(f.authors || []).length).length;
 
   const authorOptions = authors
     .map(a => `<button type="button" class="filter-option" data-filter="author" data-value="${escapeHtml(a.key)}"><span class="filter-count">${authorCounts[a.key]}</span><span class="filter-option-label">${escapeHtml(a.label)}</span></button>`)
@@ -4994,11 +4835,10 @@ let gridObserver = null;
 // скрытые раньше карточками фильтры теперь просто не попадают в gridList.
 function entryMatches(entry, state, tokenVariants){
   const film = entry.film;
-  const isFund = film.type === "fundraiser";
   const matchesAuthor = !state.author ||
-    (state.author === "__none" ? (!isFund && (film.authors || []).length === 0) : ((film.authors || []).includes(state.author)));
+    (state.author === "__none" ? (film.authors || []).length === 0 : ((film.authors || []).includes(state.author)));
   const matchesYear = !state.year || String(film.year ?? "") === state.year;
-  const matchesType = !state.type || (!isFund && (film.type === "series" ? "series" : "movie") === state.type);
+  const matchesType = !state.type || (film.type === "series" ? "series" : "movie") === state.type;
   const matchesAward = !state.award || Boolean(film.award);
   // Каждый токен запроса должен лечь на карточку хоть одним из вариантов
   // (сам токен или ЙЦУКЕН-варианты) — так работают и "медведь 2026",
@@ -5016,7 +4856,6 @@ function refreshGrid(){
   gridList = [];
   let prevVariant = -1;
   FILMS.forEach((film, gi) => {
-    if(film.type === "fundraiser" && (film.active === false || film.done)) return;
     const entry = { film, gi, search: filmSearchText(film) };
     if(!entryMatches(entry, state, tokenVariants)) return;
     // Соседи не повторяются: если вариант совпал с предыдущим — сдвигаем.
@@ -5032,8 +4871,6 @@ function refreshGrid(){
     `<div class="sentinel" id="sentinel"><span class="sentinel-text">${escapeHtml(t("loadingMore"))}</span></div>`;
   renderGridChunk();
   setupGridObserver();
-  const completed = document.getElementById("completed");
-  if(completed) completed.classList.toggle("is-hidden", Boolean(state.q || state.author || state.year || state.type || state.award));
   cachedCards = document.querySelectorAll(".card");
 }
 
@@ -5258,15 +5095,15 @@ function renderFaq(){  const faq = document.querySelector(".faq");
 }
 
 // Серая мета-зона шапки: язык слева, subcompare справа вверху.
-// Десктоп: по центру две строки — счётчик, под ним telegram · fundraiser.
-// Уже 1280px: верхняя строка — вертикальная пилюля слева, telegram/fundraiser
-// слева в центре, subcompare справа, а счётчик — отдельной строкой ближе
-// к заголовку. Пилюля дублируется: уголок (#lang-corner, десктоп) и строка
+// Десктоп: по центру две строки — счётчик, под ним telegram.
+// Уже 1280px: верхняя строка — вертикальная пилюля слева, subcompare
+// справа, а telegram · счётчик — одной строкой по центру ближе к заголовку.
+// Пилюля дублируется: уголок (#lang-corner, десктоп) и строка
 // (.lang-inline, уже 1280px) — CSS показывает одну из них, обработчик языка
 // делегирован на document ([data-lang]).
 let cachedTgHref = "";
 const TG_FALLBACK_HREF = "https://t.me/+g35p_Ftq7PY0YWZi";
-function renderMetaLine(titleCount, doneCount){
+function renderMetaLine(titleCount){
   const top = document.getElementById("intro-top");
   if(!top) return;
   if(!cachedTgHref){
@@ -5281,18 +5118,15 @@ function renderMetaLine(titleCount, doneCount){
     `<span class="type-toggle" role="group" aria-label="${escapeHtml(t("langGroup"))}" style="vertical-align:middle;">` +
     `<button type="button" class="type-option" data-lang="en" style="${btnBase}color:${lang === "en" ? "#fff" : "#5b6266"};">EN</button>` +
     `<button type="button" class="type-option" data-lang="ru" style="${btnBase}color:${lang === "ru" ? "#fff" : "#5b6266"};">РУ</button></span>`;
-  const tg = cachedTgHref ? `<a class="completed-link" href="${escapeHtml(cachedTgHref)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("telegramLink"))}</a>` : "";
-  const fund = doneCount ? `<a class="completed-link" href="#completed">${escapeHtml(t("fundraiserLink"))}</a>` : "";
+  const tg = cachedTgHref ? `<a class="tg-link" href="${escapeHtml(cachedTgHref)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("telegramLink"))}</a>` : "";
   const sep = `<span class="meta-sep"> · </span>`;
-  const combo = [tg, fund].filter(Boolean).join(sep);
-  const count = t("countLine")(titleCount, 0);
+  const count = t("countLine")(titleCount);
+  const under = [tg, `<span>${escapeHtml(count)}</span>`].filter(Boolean).join(sep);
   top.innerHTML =
     `<div class="headline-row">` +
       `<span class="lang-inline">${pill}</span>` +
       `<div class="meta-side">` +
-        `<div class="meta-line meta-line--combo">${combo}</div>` +
-        `<div class="meta-line meta-line--split meta-line--tg">${tg}</div>` +
-        `<div class="meta-line meta-line--split meta-line--fund">${fund}</div>` +
+        `<div class="meta-line meta-line--combo">${tg}</div>` +
         `<div class="meta-line meta-line--count">${escapeHtml(count)}</div>` +
       `</div>` +
       `<aside class="subcompare" id="subcompare">` +
@@ -5305,7 +5139,7 @@ function renderMetaLine(titleCount, doneCount){
         `</a>` +
       `</aside>` +
     `</div>` +
-    `<p class="updated updated--under" id="title-count-under">${escapeHtml(count)}</p>`;
+    `<p class="updated updated--under" id="title-count-under">${under}</p>`;
   const corner = document.getElementById("lang-corner");
   if(corner) corner.innerHTML = pill;
 }
@@ -5340,20 +5174,6 @@ async function renderPage(){
     }
   });
 
-  const oldCompleted = document.getElementById("completed");
-  if(oldCompleted) oldCompleted.remove();
-
-  const doneCards = FILMS
-    .filter(f => f.type === "fundraiser" && f.done)
-    .map(makeCompletedCard);
-  if(doneCards.length){
-    document.getElementById("grid").insertAdjacentHTML("afterend",
-      `<section class="completed" id="completed">
-        <h2 class="completed-title">${escapeHtml(t("completedTitle"))}</h2>
-        <div class="grid">${doneCards.join("")}</div>
-      </section>`);
-  }
-
   // Сетка — чанками c автодогрузкой (первый чанк + сентинел).
   // Хендлеры, цвета бумаги и ужатие заголовков — внутри refreshGrid/renderGridChunk.
   refreshGrid();
@@ -5363,10 +5183,9 @@ async function renderPage(){
   renderShell();
 
   const titleCount = new Set(
-    FILMS.filter(f => f.type !== "fundraiser").map(f => f.title + f.year)
+    FILMS.map(f => f.title + f.year)
   ).size;
-  const doneCount = FILMS.filter(f => f.type === "fundraiser" && f.done).length;
-  renderMetaLine(titleCount, doneCount);
+  renderMetaLine(titleCount);
 
   fitTitles();
   revealDeepLinkTarget();

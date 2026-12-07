@@ -34,7 +34,7 @@ function readBlock(name){
 }
 
 const PEOPLE = readBlock("PEOPLE");
-const films = readBlock("FILMS").filter(f => f.id && f.type !== "fundraiser");
+const films = readBlock("FILMS").filter(f => f.id);
 
 const SITE = "https://rusub.pages.dev";
 
