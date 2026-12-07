@@ -394,6 +394,30 @@ const FILMS = [
   },
 
   {
+    id: "breeder-2026-a",
+    title: "Breeder",
+    titleRu: "Заводчица",
+    year: 2026,
+    poster: "posters/breeder-2026-a.jpg",
+    srt: "subtitles/breeder-2026-a.srt",
+    authors: ["afterAll"],
+    ratings: { letterboxd: 3.0 },
+    description: ""
+  },
+
+  {
+    id: "breeder-2026-o",
+    title: "Breeder",
+    titleRu: "Заводчица",
+    year: 2026,
+    poster: "posters/breeder-2026-o.jpg",
+    srt: "subtitles/breeder-2026-o.srt",
+    authors: ["one"],
+    ratings: { letterboxd: 3.0 },
+    description: ""
+  },
+
+  {
     id: "the-newsreader-2021",
     title: "The Newsreader",
     titleRu: "Диктор новостей",
