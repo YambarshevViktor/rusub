@@ -409,6 +409,17 @@ const FILMS = [
   },
 
   {
+    id: "leave-one-day-2025",
+    title: "Leave One Day",
+    titleRu: "Рецепт счастья",
+    year: 2025,
+    poster: "posters/leave-one-day-2025.jpg",
+    srt: "subtitles/leave-one-day-2025.srt",
+    ratings: { letterboxd: 3.2 },
+    description: ""
+  },
+
+  {
     id: "the-newsreader-2021",
     title: "The Newsreader",
     titleRu: "Диктор новостей",
