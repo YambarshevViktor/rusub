@@ -378,9 +378,45 @@ const PEOPLE = {
     label: "Игорь Козлов"
   },
 
+  coffeeTranslate: {
+    label: "Coffee Translate"
+  },
+
 };
 
 const FILMS = [
+
+  {
+    id: "sense8-2015",
+    title: "Sense8",
+    titleRu: "Восьмое чувство",
+    year: 2015,
+    type: "series",
+    poster: "posters/sense8-2015.jpg",
+    zip: "subtitles/sense8-2015.zip",
+    season: 1,
+    episodesAvailable: 12,
+    episodesTotal: 12,
+    authors: ["coffeeTranslate"],
+    ratings: { imdb: 8.2 },
+    description: ""
+  },
+
+  {
+    id: "sense8-2016",
+    title: "Sense8",
+    titleRu: "Восьмое чувство",
+    year: 2016,
+    type: "series",
+    poster: "posters/sense8-2016.jpg",
+    zip: "subtitles/sense8-2016.zip",
+    season: 2,
+    episodesAvailable: 12,
+    episodesTotal: 12,
+    authors: ["coffeeTranslate", "rebelProject"],
+    ratings: { imdb: 8.2 },
+    description: ""
+  },
 
   {
     id: "leave-one-day-2025",
