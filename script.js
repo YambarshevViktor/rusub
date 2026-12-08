@@ -282,6 +282,10 @@ const PEOPLE = {
     label: "PhysKids"
   },
 
+  nteam: {
+    label: "N-Team"
+  },
+
   kornickolay: {
     label: "kornickolay"
   },
@@ -415,6 +419,86 @@ const FILMS = [
     episodesTotal: 12,
     authors: ["coffeeTranslate", "rebelProject"],
     ratings: { imdb: 8.2 },
+    description: ""
+  },
+
+  {
+    id: "the-magicians-2015",
+    title: "The Magicians",
+    titleRu: "Волшебники",
+    year: 2015,
+    type: "series",
+    poster: "posters/the-magicians-2015.jpg",
+    zip: "subtitles/the-magicians-2015.zip",
+    season: 1,
+    episodesAvailable: 13,
+    episodesTotal: 13,
+    authors: ["nteam"],
+    ratings: { imdb: 7.4 },
+    description: ""
+  },
+
+  {
+    id: "the-magicians-2017",
+    title: "The Magicians",
+    titleRu: "Волшебники",
+    year: 2017,
+    type: "series",
+    poster: "posters/the-magicians-2017.jpg",
+    zip: "subtitles/the-magicians-2017.zip",
+    season: 2,
+    episodesAvailable: 13,
+    episodesTotal: 13,
+    authors: ["nteam"],
+    ratings: { imdb: 7.4 },
+    description: ""
+  },
+
+  {
+    id: "the-magicians-2018",
+    title: "The Magicians",
+    titleRu: "Волшебники",
+    year: 2018,
+    type: "series",
+    poster: "posters/the-magicians-2018.jpg",
+    zip: "subtitles/the-magicians-2018.zip",
+    season: 3,
+    episodesAvailable: 13,
+    episodesTotal: 13,
+    authors: ["physkids"],
+    ratings: { imdb: 7.4 },
+    description: ""
+  },
+
+  {
+    id: "the-magicians-2019",
+    title: "The Magicians",
+    titleRu: "Волшебники",
+    year: 2019,
+    type: "series",
+    poster: "posters/the-magicians-2019.jpg",
+    zip: "subtitles/the-magicians-2019.zip",
+    season: 4,
+    episodesAvailable: 13,
+    episodesTotal: 13,
+    authors: ["physkids"],
+    ratings: { imdb: 7.4 },
+    description: ""
+  },
+
+  {
+    id: "the-magicians-2020",
+    title: "The Magicians",
+    titleRu: "Волшебники",
+    year: 2020,
+    type: "series",
+    poster: "posters/the-magicians-2020.jpg",
+    zip: "subtitles/the-magicians-2020.zip",
+    season: 5,
+    episodesAvailable: 13,
+    episodesTotal: 13,
+    authors: ["physkids"],
+    ratings: { imdb: 7.4 },
     description: ""
   },
 
