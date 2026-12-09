@@ -1,11 +1,11 @@
 /* ============================================================================
-   RUSSUB — как добавить новый фильм
+   RUSUB — как добавить новый фильм
 
    Ничего в HTML/CSS трогать не нужно. Всё делается здесь, в двух местах:
 
    1) Файлы фильма кладутся в две папки рядом с index.html:
 
-        russub/
+        rusub/
           index.html
           styles.css
           script.js
@@ -4281,7 +4281,7 @@ const STRINGS = {
     faqNoteLetterboxd: "Closer to 5 = higher rating.",
     faqNoteRt: "Percentage of positive critic reviews.",
     faqNoteMc: "Average critic score. Higher = better.",
-    docTitle: "russub — human-made subtitles",
+    docTitle: "rusub — human-made subtitles",
     langGroup: "Language",
     subcompareL1: "compare",
     subcompareL2: "subtitles"
@@ -4329,7 +4329,7 @@ const STRINGS = {
     faqNoteLetterboxd: "Чем ближе к 5 — тем выше оценка.",
     faqNoteRt: "Процент положительных рецензий критиков.",
     faqNoteMc: "Средняя оценка критиков. Чем выше — тем лучше.",
-    docTitle: "russub — человеческие русские субтитры",
+    docTitle: "rusub — человеческие русские субтитры",
     langGroup: "Язык",
     subcompareL1: "сравнить",
     subcompareL2: "субтитры"
