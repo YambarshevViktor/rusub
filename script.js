@@ -391,6 +391,79 @@ const PEOPLE = {
 const FILMS = [
 
   {
+    id: "annihilation-2018-p",
+    title: "Annihilation",
+    titleRu: "Аннигиляция",
+    year: 2018,
+    poster: "posters/annihilation-2018-p.jpg",
+    srt: "subtitles/annihilation-2018-p.srt",
+    authors: ["physkids"],
+    ratings: { letterboxd: 3.6 },
+    description: ""
+  },
+
+  {
+    id: "annihilation-2018-f",
+    title: "Annihilation",
+    titleRu: "Аннигиляция",
+    year: 2018,
+    poster: "posters/annihilation-2018-f.jpg",
+    srt: "subtitles/annihilation-2018-f.srt",
+    authors: ["focs"],
+    ratings: { letterboxd: 3.6 },
+    description: ""
+  },
+
+  {
+    id: "lamb-2021",
+    title: "Lamb",
+    titleRu: "Ягнёнок",
+    year: 2021,
+    poster: "posters/lamb-2021.jpg",
+    srt: "subtitles/lamb-2021.srt",
+    authors: ["subbedAf"],
+    ratings: { letterboxd: 3.1 },
+    description: ""
+  },
+
+  {
+    id: "can-you-ever-forgive-me-2018",
+    title: "Can You Ever Forgive Me?",
+    titleRu: "Сможете ли вы меня простить?",
+    year: 2018,
+    award: true,
+    poster: "posters/can-you-ever-forgive-me-2018.jpg",
+    srt: "subtitles/can-you-ever-forgive-me-2018.srt",
+    authors: ["alice", "focs"],
+    ratings: { letterboxd: 3.7 },
+    description: ""
+  },
+
+  {
+    id: "all-of-us-strangers-2023",
+    title: "All of Us Strangers",
+    titleRu: "Мы всем чужие",
+    year: 2023,
+    poster: "posters/all-of-us-strangers-2023.jpg",
+    srt: "subtitles/all-of-us-strangers-2023.srt",
+    authors: ["focs"],
+    ratings: { letterboxd: 3.9 },
+    description: ""
+  },
+
+  {
+    id: "the-cakemaker-2017",
+    title: "The Cakemaker",
+    titleRu: "Кондитер",
+    year: 2017,
+    poster: "posters/the-cakemaker-2017.jpg",
+    srt: "subtitles/the-cakemaker-2017.srt",
+    authors: ["focs"],
+    ratings: { letterboxd: 3.6 },
+    description: ""
+  },
+
+  {
     id: "sense8-2015",
     title: "Sense8",
     titleRu: "Восьмое чувство",
