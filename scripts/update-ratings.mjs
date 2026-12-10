@@ -41,7 +41,7 @@ function readFilmsFromScript(){
   const FILMS = Function(`"use strict"; return ${match[1]};`)();
   return FILMS
     .filter(f => f.id) // без id фильм автоматика пропускает (сопоставлять не с чем)
-    .map(f => ({ id: f.id, title: f.title, year: f.year, type: f.type, season: f.season }));
+    .map(f => ({ id: f.id, title: f.title, year: f.year, type: f.type, season: f.season, episodesAvailable: f.episodesAvailable, episodesTotal: f.episodesTotal }));
 }
 
 const films = readFilmsFromScript();
@@ -149,6 +149,17 @@ async function updateSeason(film){
     .filter(n => Number.isFinite(n));
   if(nums.length === 0){
     console.warn(`У «${film.title}» (сезон ${film.season}) нет оценок ни у одной серии — пропуск.`);
+    return;
+  }
+
+  // Среднее только по полному набору: если сезон у нас закрыт
+  // (available == total), а оценок у OMDb меньше, чем серий, — данные
+  // дырявые (Mighty Nein: 6 оценок из 8; Vanished: 1 из 4), и среднее
+  // по огрызку врёт. Такое не пишем: авто-строка удаляется, показывается
+  // ручной рейтинг. Недобранные сезоны (available < total) — мимо проверки.
+  if(Number.isInteger(film.episodesTotal) && film.episodesAvailable === film.episodesTotal && nums.length < film.episodesTotal){
+    console.warn(`У «${film.title}» (сезон ${film.season}) неполные данные OMDb: оценок ${nums.length} из ${film.episodesTotal} — пропуск, авто-строка УДАЛЕНА, показывается ручной рейтинг.`);
+    delete ratings[film.id];
     return;
   }
 
