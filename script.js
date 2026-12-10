@@ -386,9 +386,46 @@ const PEOPLE = {
     label: "Coffee Translate"
   },
 
+  mysteryWorld: {
+    label: "Mystery World Team",
+    href: "https://t.me/+AprekYQ8rBU1ODAy"
+  },
+
 };
 
 const FILMS = [
+
+  {
+    id: "lastman-2016",
+    title: "Lastman",
+    titleRu: "Последний человек",
+    year: 2016,
+    type: "series",
+    poster: "posters/lastman-2016.jpg",
+    zip: "subtitles/lastman-2016.zip",
+    season: 1,
+    episodesAvailable: 26,
+    episodesTotal: 26,
+    authors: ["mysteryWorld"],
+    ratings: { imdb: 8.1 },
+    description: ""
+  },
+
+  {
+    id: "lastman-2022",
+    title: "Lastman",
+    titleRu: "Последний человек",
+    year: 2022,
+    type: "series",
+    poster: "posters/lastman-2022.jpg",
+    zip: "subtitles/lastman-2022.zip",
+    season: 2,
+    episodesAvailable: 6,
+    episodesTotal: 6,
+    authors: ["mysteryWorld"],
+    ratings: { imdb: 8.4 },
+    description: ""
+  },
 
   {
     id: "annihilation-2018-p",
@@ -475,7 +512,7 @@ const FILMS = [
     episodesAvailable: 12,
     episodesTotal: 12,
     authors: ["coffeeTranslate"],
-    ratings: { imdb: 8.2 },
+    ratings: { imdb: 8.4, metacritic: 64 },
     description: ""
   },
 
@@ -491,7 +528,7 @@ const FILMS = [
     episodesAvailable: 12,
     episodesTotal: 12,
     authors: ["coffeeTranslate", "rebelProject"],
-    ratings: { imdb: 8.2 },
+    ratings: { imdb: 8.8, metacritic: 73 },
     description: ""
   },
 
@@ -507,7 +544,7 @@ const FILMS = [
     episodesAvailable: 13,
     episodesTotal: 13,
     authors: ["nteam"],
-    ratings: { imdb: 7.4 },
+    ratings: { imdb: 7.8, metacritic: 60 },
     description: ""
   },
 
@@ -523,7 +560,7 @@ const FILMS = [
     episodesAvailable: 13,
     episodesTotal: 13,
     authors: ["nteam"],
-    ratings: { imdb: 7.4 },
+    ratings: { imdb: 8.0, metacritic: 74 },
     description: ""
   },
 
@@ -539,7 +576,7 @@ const FILMS = [
     episodesAvailable: 13,
     episodesTotal: 13,
     authors: ["physkids"],
-    ratings: { imdb: 7.4 },
+    ratings: { imdb: 8.6 },
     description: ""
   },
 
@@ -555,7 +592,7 @@ const FILMS = [
     episodesAvailable: 13,
     episodesTotal: 13,
     authors: ["physkids"],
-    ratings: { imdb: 7.4 },
+    ratings: { imdb: 8.2, metacritic: 81 },
     description: ""
   },
 
@@ -571,7 +608,7 @@ const FILMS = [
     episodesAvailable: 13,
     episodesTotal: 13,
     authors: ["physkids"],
-    ratings: { imdb: 7.4 },
+    ratings: { imdb: 8.0 },
     description: ""
   },
 
@@ -703,7 +740,7 @@ const FILMS = [
     episodesAvailable: 8,
     episodesTotal: 8,
     authors: ["kozlov"],
-    ratings: { imdb: 7.4 },
+    ratings: { imdb: 7.4, metacritic: 70 },
     description: ""
   },
 
@@ -719,7 +756,7 @@ const FILMS = [
     episodesAvailable: 6,
     episodesTotal: 6,
     authors: ["samRaven"],
-    ratings: { imdb: 8.7 },
+    ratings: { imdb: 9.4, metacritic: 67 },
     description: ""
   },
 
@@ -845,7 +882,7 @@ const FILMS = [
     episodesAvailable: 8,
     episodesTotal: 8,
     authors: ["olya22222"],
-    ratings: { imdb: 6.2 },
+    ratings: { imdb: 7.1, metacritic: 52 },
     description: ""
   },
 
@@ -1439,7 +1476,7 @@ const FILMS = [
     episodesAvailable: 8,
     episodesTotal: 8,
     authors: ["lebowski"],
-    ratings: { imdb: 8.7 },
+    ratings: { imdb: 8.2, metacritic: 64 },
     description: ""
   },
 
@@ -1564,7 +1601,7 @@ const FILMS = [
     episodesAvailable: 13,
     episodesTotal: 13,
     authors: ["focs"],
-    ratings: { imdb: 7.9 },
+    ratings: { imdb: 6.4, metacritic: 58 },
     description: ""
   },
 
@@ -1664,7 +1701,7 @@ const FILMS = [
     episodesAvailable: 8,
     episodesTotal: 8,
     authors: ["goodman"],
-    ratings: { rt: 94, metacritic: 72 },
+    ratings: { imdb: 8.2, metacritic: 72 },
     description: ""
   },
 
@@ -1680,7 +1717,7 @@ const FILMS = [
     episodesAvailable: 7,
     episodesTotal: 7,
     authors: ["olya22222"],
-    ratings: { imdb: 8.0 },
+    ratings: { imdb: 8.0, metacritic: 80 },
     description: ""
   },
 
@@ -2086,7 +2123,7 @@ const FILMS = [
     episodesAvailable: 12,
     episodesTotal: 12,
     authors: ["lebowski", "naruhinka"],
-    ratings: { imdb: 8.4 },
+    ratings: { imdb: 8.5, metacritic: 84 },
     description: ""
   },
 
@@ -2150,7 +2187,7 @@ const FILMS = [
     episodesAvailable: 6,
     episodesTotal: 6,
     authors: ["honami"],
-    ratings: { imdb: 8.0 },
+    ratings: { imdb: 8.2, metacritic: 66 },
     description: ""
   },
 
@@ -2166,7 +2203,7 @@ const FILMS = [
     episodesAvailable: 6,
     episodesTotal: 6,
     authors: ["oakislandtk"],
-    ratings: { imdb: 8.0 },
+    ratings: { imdb: 7.8, metacritic: 68 },
     description: ""
   },
 
@@ -2182,7 +2219,7 @@ const FILMS = [
     episodesAvailable: 1,
     episodesTotal: 1,
     authors: ["focs"],
-    ratings: { imdb: 8.0 },
+    ratings: { imdb: 7.4, metacritic: 61 },
     description: ""
   },
 
@@ -2407,7 +2444,7 @@ const FILMS = [
     episodesAvailable: 10,
     episodesTotal: 10,
     authors: ["rusubmaker"],
-    ratings: { imdb: 8.2 },
+    ratings: { imdb: 8.1, metacritic: 82 },
     award: true,
     description: ""
   },
@@ -2424,7 +2461,7 @@ const FILMS = [
     episodesAvailable: 8,
     episodesTotal: 8,
     authors: ["rusubmaker"],
-    ratings: { imdb: 8.2 },
+    ratings: { imdb: 8.3, metacritic: 88 },
     award: true,
     description: ""
   },
@@ -2441,7 +2478,7 @@ const FILMS = [
     episodesAvailable: 9,
     episodesTotal: 9,
     authors: ["rusubmaker"],
-    ratings: { imdb: 8.2 },
+    ratings: { imdb: 8.4, metacritic: 90 },
     award: true,
     description: ""
   },
@@ -2458,7 +2495,7 @@ const FILMS = [
     episodesAvailable: 10,
     episodesTotal: 10,
     authors: ["madnessmethod"],
-    ratings: { imdb: 8.2 },
+    ratings: { imdb: 8.4, metacritic: 91 },
     award: true,
     description: ""
   },
@@ -2475,7 +2512,7 @@ const FILMS = [
     episodesAvailable: 10,
     episodesTotal: 10,
     authors: ["Aldr22111"],
-    ratings: { imdb: 8.2 },
+    ratings: { imdb: 8.6, metacritic: 88 },
     award: true,
     description: ""
   },
@@ -2508,7 +2545,7 @@ const FILMS = [
     episodesAvailable: 10,
     episodesTotal: 10,
     authors: ["CoopGames"],
-    ratings: { imdb: 8.6 },
+    ratings: { imdb: 8.7, metacritic: 75 },
     description: ""
   },
 
@@ -2524,7 +2561,7 @@ const FILMS = [
     episodesAvailable: 6,
     episodesTotal: 6,
     authors: ["one"],
-    ratings: { imdb: 7.0 },
+    ratings: { imdb: 8.6, metacritic: 68 },
     description: ""
   },
 
@@ -2838,7 +2875,7 @@ const FILMS = [
     episodesAvailable: 8,
     episodesTotal: 8,
     authors: ["noBetter"],
-    ratings: { imdb: 7.6 },
+    ratings: { imdb: 7.8, metacritic: 81 },
     description: ""
   },
 
@@ -2952,7 +2989,7 @@ const FILMS = [
     episodesAvailable: 9,
     episodesTotal: 9,
     authors: ["lebowski"],
-    ratings: { imdb: 8.1 },
+    ratings: { imdb: 8.4, metacritic: 69 },
     description: ""
   },
 
@@ -2968,7 +3005,7 @@ const FILMS = [
     episodesAvailable: 8,
     episodesTotal: 8,
     authors: ["lebowski"],
-    ratings: { imdb: 8.1 },
+    ratings: { imdb: 8.8, metacritic: 73 },
     description: ""
   },
 
@@ -3294,7 +3331,7 @@ const FILMS = [
     episodesAvailable: 8,
     episodesTotal: 8,
     authors: ["goodman"],
-    ratings: { imdb: 8.7 },
+    ratings: { imdb: 8.9, metacritic: 77 },
     description: ""
   },
 
@@ -3482,6 +3519,7 @@ const FILMS = [
     episodesAvailable: 6,
     episodesTotal: 6,
     authors: ["focs"],
+    ratings: { imdb: 7.9, metacritic: 87 },
     description: ""
   },
 
@@ -3497,6 +3535,7 @@ const FILMS = [
     episodesAvailable: 10,
     episodesTotal: 10,
     authors: ["dungeons"],
+    ratings: { imdb: 7.6, metacritic: 68 },
     description: ""
   },
 
@@ -3912,7 +3951,7 @@ const FILMS = [
     episodesAvailable: 8,
     episodesTotal: 8,
     authors: ["lebowski", "naruhinka"],
-    ratings: { rt: 100, metacritic: 80 },
+    ratings: { imdb: 8.5, metacritic: 80 },
     description: ""
   },
 
@@ -3988,7 +4027,7 @@ const FILMS = [
     episodesAvailable: 8,
     episodesTotal: 8,
     authors: ["focs"],
-    ratings: { rt: 100, metacritic: 82 },
+    ratings: { imdb: 8.4, metacritic: 83 },
     award: true,
     description: ""
   },
