@@ -82,10 +82,6 @@
     "rt": 100,
     "updated": "2026-12-10"
   },
-  "lanterns-2026": {
-    "imdb": 8.4,
-    "updated": "2026-12-10"
-  },
   "the-death-of-cinema-and-my-father-too-2020": {
     "imdb": 6.6,
     "updated": "2026-12-10"
@@ -1125,10 +1121,6 @@
     "updated": "2026-12-10",
     "rt": 91
   },
-  "kevin-can-f-k-himself-2021": {
-    "imdb": 7.5,
-    "updated": "2026-12-10"
-  },
   "brothers-2026": {
     "imdb": 6.2,
     "updated": "2026-12-09"
@@ -1203,16 +1195,8 @@
     "metacritic": 82,
     "updated": "2026-12-10"
   },
-  "kaos-2024": {
-    "imdb": 7.5,
-    "updated": "2026-12-10"
-  },
   "heated-rivalry-2025": {
     "imdb": 9.5,
-    "updated": "2026-12-10"
-  },
-  "sense8-2015": {
-    "imdb": 8.4,
     "updated": "2026-12-10"
   },
   "annihilation-2018-p": {
@@ -1251,56 +1235,12 @@
     "metacritic": 74,
     "updated": "2026-12-10"
   },
-  "the-magicians-2015": {
-    "imdb": 7.8,
-    "updated": "2026-12-10"
-  },
-  "lastman-2016": {
-    "imdb": 7.8,
-    "updated": "2026-12-10"
-  },
-  "sense8-2016": {
-    "imdb": 8.8,
-    "updated": "2026-12-10"
-  },
   "the-magicians-2017": {
     "imdb": 8,
     "updated": "2026-12-10"
   },
-  "the-magicians-2018": {
-    "imdb": 8.5,
-    "updated": "2026-12-10"
-  },
   "the-magicians-2019": {
     "imdb": 8.2,
-    "updated": "2026-12-10"
-  },
-  "the-magicians-2020": {
-    "imdb": 8.1,
-    "updated": "2026-12-10"
-  },
-  "the-newsreader-2025": {
-    "imdb": 8.3,
-    "updated": "2026-12-10"
-  },
-  "kevin-can-f-k-himself-2022": {
-    "imdb": 8.6,
-    "updated": "2026-12-10"
-  },
-  "cunk-on-cinema-2026": {
-    "imdb": 7.6,
-    "updated": "2026-12-10"
-  },
-  "fool-night-2026": {
-    "imdb": 8.8,
-    "updated": "2026-12-10"
-  },
-  "yaga-2026": {
-    "imdb": 8.3,
-    "updated": "2026-12-10"
-  },
-  "american-horror-story-2026": {
-    "imdb": 6.4,
     "updated": "2026-12-10"
   },
   "the-legend-of-vox-machina-2024": {
@@ -1341,6 +1281,12 @@
   },
   "furious-2026": {
     "imdb": 8.1,
+    "updated": "2026-12-10"
+  },
+  "wildwood-2026": {
+    "imdb": 8.7,
+    "rt": 97,
+    "metacritic": 88,
     "updated": "2026-12-10"
   }
 }
