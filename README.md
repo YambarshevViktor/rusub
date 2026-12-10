@@ -15,6 +15,15 @@
 - Кнопка **Video** — подсказывает, где искать исходник на трекерах
 - Рейтинги IMDb / Letterboxd / Rotten Tomatoes / Metacritic
 
+## Источники
+
+- [IMDb](https://www.imdb.com/)
+- [OMDb API](https://www.omdbapi.com/)
+- [Letterboxd](https://letterboxd.com/)
+- [moviesranking.com](https://moviesranking.com/)
+- [TMDb](https://www.themoviedb.org/)
+- [Кинориум](https://ru.kinorium.com/)
+
 ## Технологии
 
 Vanilla JS, без сборки и зависимостей. Статика на Cloudflare Pages.

@@ -115,6 +115,23 @@ async function updateSeason(film){
     return;
   }
 
+  // Год в запрос НЕ передаём (у нас год сезона, а OMDb ждёт год старта
+  // сериала — слепое добавление &y= ломает все сезоны кроме первого), зато
+  // сверяем год ответа: это ловит однофамильцев с тем же названием
+  // (напр. «Vanished» 2006 вместо нашего 2026). Год старта сериала не может
+  // быть позже нашего сезона, а для 1-го сезона — дальше ±2 лет от него.
+  const found = `"${data.Title}" (${data.Year || "без года"}) [${data.imdbID || "без id"}]`;
+  const m = String(data.Year || "").match(/\d{4}/);
+  if(m){
+    const startYear = parseInt(m[0], 10);
+    const badStart = startYear > film.year || (film.season === 1 && Math.abs(startYear - film.year) > 2);
+    if(badStart){
+      console.warn(`OMDb нашёл не тот сериал для «${film.title}» (сезон ${film.season}): ${found} — похоже на однофамильца. Авто-строка УДАЛЕНА, показывается ручной рейтинг.`);
+      delete ratings[film.id];
+      return;
+    }
+  }
+
   const nums = (data.Episodes || [])
     .map(e => parseFloat(e.imdbRating))
     .filter(n => Number.isFinite(n));
@@ -132,7 +149,7 @@ async function updateSeason(film){
     imdb: avg,
     updated: new Date().toISOString().slice(0, 10)
   };
-  console.log(`✓ ${film.title} (${film.year}, сезон ${film.season}) →`, { imdb: avg });
+  console.log(`✓ ${film.title} (${film.year}, сезон ${film.season}) →`, { imdb: avg }, `| OMDb: ${found}`);
 }
 
 function saveEntry(film, entry){
