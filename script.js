@@ -396,6 +396,18 @@ const PEOPLE = {
 const FILMS = [
 
   {
+    id: "wildwood-2026",
+    title: "Wildwood",
+    titleRu: "Ведьмин лес",
+    year: 2026,
+    poster: "posters/wildwood-2026.jpg",
+    srt: "subtitles/wildwood-2026.srt",
+    authors: ["one"],
+    ratings: { imdb: 8.5, letterboxd: 4.4 },
+    description: ""
+  },
+
+  {
     id: "lastman-2016",
     title: "Lastman",
     titleRu: "Последний человек",
