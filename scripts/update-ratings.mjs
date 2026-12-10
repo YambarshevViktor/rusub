@@ -101,13 +101,25 @@ async function updateOverall(film){
   saveEntry(film, entry);
 }
 
-// Сезон сериала: среднее по оценкам серий. Год НЕ передаём (у нас год сезона,
-// а OMDb ждёт год старта сериала) — вместо этого сверяем название ответа.
+// Сезон сериала: среднее по оценкам серий. Для 1-го сезона сначала пробуем
+// С годом (?t=&y=&Season=): год сезона ≈ год старта сериала, и год
+// отсекает однофамильцев (Vanished 2026 находится, а 2006 — нет). Если с
+// годом не нашлось — повторяем без года (старый путь). Для сезонов 2+ год
+// не передаём вообще (у нас год сезона, а OMDb ждёт год старта).
 async function updateSeason(film){
-  const data = await fetchJson(
-    `https://www.omdbapi.com/?apikey=${OMDB_KEY}&t=${encodeURIComponent(film.title)}&Season=${film.season}`,
-    `«${film.title}» (сезон ${film.season})`
-  );
+  let data = null;
+  if(film.season === 1){
+    data = await fetchJson(
+      `https://www.omdbapi.com/?apikey=${OMDB_KEY}&t=${encodeURIComponent(film.title)}&y=${film.year}&Season=${film.season}`,
+      `«${film.title}» (${film.year}, сезон ${film.season})`
+    );
+  }
+  if(!data){
+    data = await fetchJson(
+      `https://www.omdbapi.com/?apikey=${OMDB_KEY}&t=${encodeURIComponent(film.title)}&Season=${film.season}`,
+      `«${film.title}» (сезон ${film.season})`
+    );
+  }
   if(!data) return;
 
   if(normTitle(data.Title) !== normTitle(film.title)){
@@ -149,7 +161,7 @@ async function updateSeason(film){
     imdb: avg,
     updated: new Date().toISOString().slice(0, 10)
   };
-  console.log(`✓ ${film.title} (${film.year}, сезон ${film.season}) →`, { imdb: avg }, `| OMDb: ${found}`);
+  console.log(`✓ ${film.title} (${film.year}, сезон ${film.season}) →`, { imdb: avg }, `| OMDb: ${found} | eps:${nums.length} [${nums.join(", ")}]`);
 }
 
 function saveEntry(film, entry){
