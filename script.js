@@ -1475,6 +1475,18 @@ const FILMS = [
   },
 
   {
+    id: "extra-geography-2026-nobetter",
+    title: "Extra Geography",
+    titleRu: "Внеклассная география",
+    year: 2026,
+    poster: "posters/extra-geography-2026.jpg",
+    srt: "subtitles/extra-geography-2026-nobetter.srt",
+    authors: ["noBetter"],
+    ratings: { letterboxd: 3.6 },
+    description: ""
+  },
+
+  {
     id: "finding-emily-2026",
     title: "Finding Emily",
     titleRu: "В поисках Эмили",
