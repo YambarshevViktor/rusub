@@ -408,6 +408,29 @@ const FILMS = [
   },
 
   {
+    id: "how-to-rob-a-bank-2026",
+    title: "How to Rob a Bank",
+    titleRu: "Как ограбить банк",
+    year: 2026,
+    poster: "posters/how-to-rob-a-bank-2026.jpg",
+    srt: "subtitles/how-to-rob-a-bank-2026.srt",
+    authors: ["naruhinka", "summer"],
+    ratings: { imdb: 6.3, letterboxd: 3.0 },
+    description: ""
+  },
+
+  {
+    id: "bad-day-2026",
+    title: "Bad Day",
+    titleRu: "День наперекосяк",
+    year: 2026,
+    poster: "posters/bad-day-2026.jpg",
+    srt: "subtitles/bad-day-2026.srt",
+    authors: ["olya22222"],
+    description: ""
+  },
+
+  {
     id: "lastman-2016",
     title: "Lastman",
     titleRu: "Последний человек",
