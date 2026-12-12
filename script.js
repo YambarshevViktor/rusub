@@ -427,7 +427,8 @@ const FILMS = [
     poster: "posters/bad-day-2026.jpg",
     srt: "subtitles/bad-day-2026.srt",
     authors: ["olya22222"],
-    description: ""
+    description: "",
+    ratings: { imdb: 5.8 },
   },
 
   {
@@ -666,7 +667,7 @@ const FILMS = [
     poster: "posters/breeder-2026-a.jpg",
     srt: "subtitles/breeder-2026-a.srt",
     authors: ["afterAll"],
-    ratings: { letterboxd: 3.0 },
+    ratings: { imdb: 6.1, letterboxd: 3.0 },
     description: ""
   },
 
@@ -678,7 +679,7 @@ const FILMS = [
     poster: "posters/breeder-2026-o.jpg",
     srt: "subtitles/breeder-2026-o.srt",
     authors: ["one"],
-    ratings: { letterboxd: 3.0 },
+    ratings: { imdb: 6.1, letterboxd: 3.0 },
     description: ""
   },
 
@@ -759,7 +760,7 @@ const FILMS = [
     year: 2015,
     poster: "posters/tale-of-tales-2015.jpg",
     srt: "subtitles/tale-of-tales-2015.srt",
-    ratings: { letterboxd: 4.1 },
+    ratings: { imdb: 6.4, letterboxd: 4.1 },
     description: ""
   },
 
@@ -929,7 +930,7 @@ const FILMS = [
     poster: "posters/dracula-2025.jpg",
     srt: "subtitles/dracula-2025.srt",
     authors: ["chacun", "one"],
-    ratings: { letterboxd: 3.1 },
+    ratings: { imdb: 6.2, letterboxd: 3.1 },
     description: ""
   },
 
@@ -954,7 +955,7 @@ const FILMS = [
     poster: "posters/my-fathers-shadow-2025.jpg",
     srt: "subtitles/my-fathers-shadow-2025.srt",
     authors: ["genco"],
-    ratings: { letterboxd: 4.2 },
+    ratings: { imdb: 7.4, letterboxd: 4.2 },
     description: ""
   },
 
@@ -1003,7 +1004,7 @@ const FILMS = [
     poster: "posters/satranic-panic-2023.jpg",
     srt: "subtitles/satranic-panic-2023.srt",
     authors: ["afterAll"],
-    ratings: { letterboxd: 3.2 },
+    ratings: { imdb: 5.4, letterboxd: 3.2 },
     description: ""
   },
 
@@ -1047,7 +1048,7 @@ const FILMS = [
     poster: "posters/big-girls-dont-cry-2026.jpg",
     srt: "subtitles/big-girls-dont-cry-2026.srt",
     authors: ["noBetter"],
-    ratings: { letterboxd: 3.5 },
+    ratings: { imdb: 6.3, letterboxd: 3.5 },
     description: ""
   },
 
@@ -1059,7 +1060,7 @@ const FILMS = [
     poster: "posters/mars-express-2023.jpg",
     srt: "subtitles/mars-express-2023.srt",
     authors: ["chatAndalou"],
-    ratings: { letterboxd: 4.0 },
+    ratings: { imdb: 7.5, letterboxd: 4.0 },
     description: ""
   },
 
@@ -1107,7 +1108,7 @@ const FILMS = [
     poster: "posters/no-other-choice-2025.jpg",
     srt: "subtitles/no-other-choice-2025.srt",
     authors: ["focs", "alice"],
-    ratings: { letterboxd: 4.1 },
+    ratings: { imdb: 7.5, letterboxd: 4.1 },
     description: ""
   },
 
@@ -1206,7 +1207,7 @@ const FILMS = [
     poster: "posters/my-wife-cries-2026.jpg",
     srt: "subtitles/my-wife-cries-2026.srt",
     authors: ["kleinzeit", "chacun"],
-    ratings: { letterboxd: 3.2 },
+    ratings: { imdb: 5.6, letterboxd: 3.2 },
     description: ""
   },
 
@@ -1419,7 +1420,7 @@ const FILMS = [
     poster: "posters/robot-dreams-2023.jpg",
     srt: "subtitles/robot-dreams-2023.srt",
     authors: ["subbedAf"],
-    ratings: { letterboxd: 4.1 },
+    ratings: { imdb: 7.6, letterboxd: 4.1 },
     award: true,
     description: ""
   },
@@ -1444,7 +1445,7 @@ const FILMS = [
     poster: "posters/sad-girlz-2026.jpg",
     srt: "subtitles/sad-girlz-2026.srt",
     authors: ["afterAll"],
-    ratings: { letterboxd: 3.9 },
+    ratings: { imdb: 6.9, letterboxd: 3.9 },
     award: true,
     description: ""
   },
@@ -1470,7 +1471,7 @@ const FILMS = [
     poster: "posters/extra-geography-2026.jpg",
     srt: "subtitles/extra-geography-2026.srt",
     authors: ["afterAll"],
-    ratings: { letterboxd: 3.6 },
+    ratings: { imdb: 6.4, letterboxd: 3.6 },
     description: ""
   },
 
@@ -1482,7 +1483,7 @@ const FILMS = [
     poster: "posters/extra-geography-2026.jpg",
     srt: "subtitles/extra-geography-2026-nobetter.srt",
     authors: ["noBetter"],
-    ratings: { letterboxd: 3.6 },
+    ratings: { imdb: 6.4, letterboxd: 3.6 },
     description: ""
   },
 
@@ -1571,7 +1572,7 @@ const FILMS = [
     poster: "posters/your-mother-your-mother-your-mother-2026.jpg",
     srt: "subtitles/your-mother-your-mother-your-mother-2026.srt",
     authors: ["summer"],
-    ratings: { letterboxd: 3.9 },
+    ratings: { imdb: 6.6, letterboxd: 3.9 },
     description: ""
   },
 
@@ -1608,7 +1609,7 @@ const FILMS = [
     poster: "posters/resident-evil-2026.jpg",
     srt: "subtitles/resident-evil-2026-r.srt",
     authors: ["ripley", "chatAndalou"],
-    ratings: { letterboxd: 3.7 },
+    ratings: { imdb: 7.4, letterboxd: 3.7 },
     description: ""
   },
 
@@ -1620,7 +1621,7 @@ const FILMS = [
     poster: "posters/resident-evil-2026.jpg",
     srt: "subtitles/resident-evil-2026-c.srt",
     authors: ["coolStory"],
-    ratings: { letterboxd: 3.7 },
+    ratings: { imdb: 7.4, letterboxd: 3.7 },
     description: ""
   },
 
@@ -1660,7 +1661,7 @@ const FILMS = [
     poster: "posters/the-last-blossom-2025.jpg",
     srt: "subtitles/the-last-blossom-2025.srt",
     authors: ["chatAndalou"],
-    ratings: { letterboxd: 3.4 },
+    ratings: { imdb: 7.0, letterboxd: 3.4 },
     description: ""
   },
 
@@ -1696,7 +1697,7 @@ const FILMS = [
     poster: "posters/the-incomer-2026.jpg",
     srt: "subtitles/the-incomer-2026.srt",
     authors: ["alice", "focs"],
-    ratings: { letterboxd: 3.8 },
+    ratings: { imdb: 7.0, letterboxd: 3.8 },
     description: ""
   },
 
@@ -1708,7 +1709,7 @@ const FILMS = [
     poster: "posters/late-fame-2025.jpg",
     srt: "subtitles/late-fame-2025.srt",
     authors: ["focs"],
-    ratings: { letterboxd: 3.4 },
+    ratings: { imdb: 6.6, letterboxd: 3.4 },
     description: ""
   },
 
@@ -1812,7 +1813,7 @@ const FILMS = [
     poster: "posters/sometimes-i-think-about-dying-2023.jpg",
     srt: "subtitles/sometimes-i-think-about-dying-2023.srt",
     authors: ["lebowski"],
-    ratings: { letterboxd: 3.7 },
+    ratings: { imdb: 6.6, letterboxd: 3.7 },
     description: ""
   },
 
@@ -1958,7 +1959,7 @@ const FILMS = [
     poster: "posters/burn-2026.jpg",
     srt: "subtitles/burn-2026.srt",
     authors: ["dark"],
-    ratings: { letterboxd: 3.6 },
+    ratings: { imdb: 6.5, letterboxd: 3.6 },
     description: ""
   },
 
@@ -2054,7 +2055,7 @@ const FILMS = [
     poster: "posters/carolina-caroline-2025.jpg",
     srt: "subtitles/carolina-caroline-2025.srt",
     authors: ["chatAndalou", "dark"],
-    ratings: { letterboxd: 3.5 },
+    ratings: { imdb: 6.6, letterboxd: 3.5 },
     description: ""
   },
 
@@ -2114,7 +2115,7 @@ const FILMS = [
     poster: "posters/phantosmia-2024.jpg",
     srt: "subtitles/phantosmia-2024.srt",
     authors: ["genco"],
-    ratings: { letterboxd: 3.7 },
+    ratings: { imdb: 6.7, letterboxd: 3.7 },
     description: ""
   },
 
@@ -2291,7 +2292,7 @@ const FILMS = [
     poster: "posters/the-love-that-remains-2025.jpg",
     srt: "subtitles/the-love-that-remains-2025.srt",
     authors: ["genco"],
-    ratings: { letterboxd: 3.7 },
+    ratings: { imdb: 6.8, letterboxd: 3.7 },
     description: ""
   },
 
@@ -2303,7 +2304,7 @@ const FILMS = [
     poster: "posters/drifting-laurent-2025.jpg",
     srt: "subtitles/drifting-laurent-2025.srt",
     authors: ["alice"],
-    ratings: { letterboxd: 3.5 },
+    ratings: { imdb: 6.2, letterboxd: 3.5 },
     description: ""
   },
 
@@ -2315,7 +2316,7 @@ const FILMS = [
     poster: "posters/on-the-sea-2025.jpg",
     srt: "subtitles/on-the-sea-2025.srt",
     authors: ["alice", "focs"],
-    ratings: { letterboxd: 3.4 },
+    ratings: { imdb: 7.0, letterboxd: 3.4 },
     description: ""
   },
 
@@ -2339,7 +2340,7 @@ const FILMS = [
     poster: "posters/pillion-2025.jpg",
     srt: "subtitles/pillion-2025.srt",
     authors: ["focs", "alice"],
-    ratings: { letterboxd: 3.5 },
+    ratings: { imdb: 6.9, letterboxd: 3.5 },
     award: true,
     description: ""
   },
@@ -2400,7 +2401,7 @@ const FILMS = [
     poster: "posters/i-am-frankelda-2025.jpg",
     srt: "subtitles/i-am-frankelda-2025.srt",
     authors: ["chatAndalou", "chacun"],
-    ratings: { letterboxd: 3.6 },
+    ratings: { imdb: 6.8, letterboxd: 3.6 },
     description: ""
   },
 
@@ -2452,7 +2453,7 @@ const FILMS = [
     poster: "posters/friendship-2024.jpg",
     srt: "subtitles/friendship-2024.srt",
     authors: ["homoSubiens"],
-    ratings: { letterboxd: 3.4 },
+    ratings: { imdb: 6.6, letterboxd: 3.4 },
     description: ""
   },
 
@@ -2476,7 +2477,7 @@ const FILMS = [
     poster: "posters/good-valley-stories-2025.jpg",
     srt: "subtitles/good-valley-stories-2025.srt",
     authors: ["genco"],
-    ratings: { letterboxd: 3.85 },
+    ratings: { imdb: 7.2, letterboxd: 3.85 },
   },
 
   {
@@ -2621,7 +2622,7 @@ const FILMS = [
     poster: "posters/the-presidents-cake-2025.jpg",
     srt: "subtitles/the-presidents-cake-2025.srt",
     authors: ["one"],
-    ratings: { letterboxd: 4.0 },
+    ratings: { imdb: 7.5, letterboxd: 4.0 },
     description: ""
   },
 
@@ -2719,7 +2720,7 @@ const FILMS = [
     poster: "posters/amrum-2025.jpg",
     srt: "subtitles/amrum-2025.srt",
     authors: ["dulov"],
-    ratings: { letterboxd: 3.5 },
+    ratings: { imdb: 7.2, letterboxd: 3.5 },
     description: ""
   },
 
@@ -2755,7 +2756,7 @@ const FILMS = [
     poster: "posters/undertone-2025.jpg",
     srt: "subtitles/undertone-2025.srt",
     authors: ["focs"],
-    ratings: { letterboxd: 2.9 },
+    ratings: { imdb: 5.9, letterboxd: 2.9 },
     description: ""
   },
 
@@ -2796,7 +2797,7 @@ const FILMS = [
     episodesAvailable: 4,
     episodesTotal: 4,
     authors: ["focs"],
-    ratings: { letterboxd: 3.1 },
+    ratings: { imdb: 6.2, letterboxd: 3.1 },
     description: ""
   },
 
@@ -2821,7 +2822,7 @@ const FILMS = [
     poster: "posters/perro-perro-2025.jpg",
     srt: "subtitles/perro-perro-2025.srt",
     authors: ["playball"],
-    ratings: { letterboxd: 3.4 },
+    ratings: { imdb: 7.0, letterboxd: 3.4 },
     description: ""
   },
 
@@ -2845,7 +2846,7 @@ const FILMS = [
     poster: "posters/she-loved-blossoms-more-2024.jpg",
     srt: "subtitles/she-loved-blossoms-more-2024.srt",
     authors: ["darkSquall"],
-    ratings: { letterboxd: 2.7 },
+    ratings: { imdb: 5.3, letterboxd: 2.7 },
     description: ""
   },
 
@@ -2857,7 +2858,7 @@ const FILMS = [
     poster: "posters/trenque-lauquen-2022.jpg",
     srt: "subtitles/trenque-lauquen-part-1-2022.srt",
     authors: ["chacun", "one"],
-    ratings: { letterboxd: 4.0 },
+    ratings: { imdb: 7.2, letterboxd: 4.0 },
     description: ""
   },
 
@@ -2906,7 +2907,7 @@ const FILMS = [
     poster: "posters/wasteman-2025.jpg",
     srt: "subtitles/wasteman-2025.srt",
     authors: ["alice"],
-    ratings: { letterboxd: 3.7 },
+    ratings: { imdb: 7.2, letterboxd: 3.7 },
     description: ""
   },
 
@@ -3131,7 +3132,7 @@ const FILMS = [
     poster: "posters/coma-2022.jpg",
     srt: "subtitles/coma-2022.srt",
     authors: ["chacun", "focs"],
-    ratings: { letterboxd: 3.3 },
+    ratings: { imdb: 6.0, letterboxd: 3.3 },
     description: ""
   },
 
@@ -3179,7 +3180,7 @@ const FILMS = [
     poster: "posters/pavane-2026.jpg",
     srt: "subtitles/pavane-2026.srt",
     authors: ["subcon5"],
-    ratings: { letterboxd: 3.78 },
+    ratings: { imdb: 6.9, letterboxd: 3.78 },
     description: ""
   },
 
@@ -3203,7 +3204,7 @@ const FILMS = [
     poster: "posters/tuner-2025.jpg",
     srt: "subtitles/tuner-2025.srt",
     authors: ["dark", "chatAndalou"],
-    ratings: { letterboxd: 3.75 },
+    ratings: { imdb: 7.2, letterboxd: 3.75 },
     description: ""
   },
 
@@ -3215,7 +3216,7 @@ const FILMS = [
     poster: "posters/marama-2025.jpg",
     srt: "subtitles/marama-2025.srt",
     authors: ["focs"],
-    ratings: { letterboxd: 3.53 },
+    ratings: { imdb: 6.1, letterboxd: 3.53 },
     description: ""
   },
 
@@ -3326,7 +3327,7 @@ const FILMS = [
     poster: "posters/obsession-2025.jpg",
     srt: "subtitles/obsession-2025.srt",
     authors: ["one"],
-    ratings: { letterboxd: 4.08 },
+    ratings: { imdb: 7.8, letterboxd: 4.08 },
     description: ""
   },
 
@@ -3338,7 +3339,7 @@ const FILMS = [
     poster: "posters/the-furious-2025.jpg",
     srt: "subtitles/the-furious-2025.srt",
     authors: ["olya22222"],
-    ratings: { letterboxd: 3.83 },
+    ratings: { imdb: 7.2, letterboxd: 3.83 },
     description: ""
   },
 
@@ -3390,7 +3391,7 @@ const FILMS = [
     poster: "posters/magellan-2025.jpg",
     srt: "subtitles/magellan-2025.srt",
     authors: ["alice"],
-    ratings: { letterboxd: 2.88 },
+    ratings: { imdb: 6.2, letterboxd: 2.88 },
     description: ""
   },
 
@@ -3594,7 +3595,7 @@ const FILMS = [
     poster: "posters/good-luck-have-fun-dont-die-2025.jpg",
     srt: "subtitles/good-luck-have-fun-dont-die-2025.srt",
     authors: ["alice", "dark", "naruhinka", "summer"],
-    ratings: { letterboxd: 3.38 },
+    ratings: { imdb: 7.0, letterboxd: 3.38 },
     description: ""
   },
 
@@ -3606,7 +3607,7 @@ const FILMS = [
     poster: "posters/the-testament-of-ann-lee-2025.jpg",
     srt: "subtitles/the-testament-of-ann-lee-2025.srt",
     authors: ["one"],
-    ratings: { letterboxd: 3.44 },
+    ratings: { imdb: 6.4, letterboxd: 3.44 },
     description: ""
   },
 
@@ -3618,7 +3619,7 @@ const FILMS = [
     poster: "posters/ghost-elephants-2025.jpg",
     srt: "subtitles/ghost-elephants-2025.srt",
     authors: ["tenshi"],
-    ratings: { letterboxd: 3.67 },
+    ratings: { imdb: 7.0, letterboxd: 3.67 },
     description: ""
   },
 
@@ -3653,7 +3654,7 @@ const FILMS = [
     poster: "posters/all-thats-left-of-you-2025.jpg",
     srt: "subtitles/all-thats-left-of-you-2025.srt",
     authors: ["jwrlbex"],
-    ratings: { letterboxd: 4.19 },
+    ratings: { imdb: 7.8, letterboxd: 4.19 },
     description: ""
   },
 
@@ -3666,7 +3667,7 @@ const FILMS = [
     srt: "subtitles/atropia-2025.srt",
     authors: ["one", "chatAndalou"],
     award: true,
-    ratings: { letterboxd: 3.21 },
+    ratings: { imdb: 5.6, letterboxd: 3.21 },
     description: ""
   },
 
@@ -3726,7 +3727,7 @@ const FILMS = [
     poster: "posters/the-ninth-configuration-1979.jpg",
     srt: "subtitles/the-ninth-configuration-1979.srt",
     authors: ["blindSubs"],
-    ratings: { letterboxd: 3.58 },
+    ratings: { imdb: 6.7, letterboxd: 3.58 },
     description: ""
   },
 
@@ -3774,7 +3775,7 @@ const FILMS = [
     poster: "posters/suspended-time-2024.jpg",
     srt: "subtitles/suspended-time-2024.srt",
     authors: ["genco"],
-    ratings: { letterboxd: 2.96 },
+    ratings: { imdb: 5.6, letterboxd: 2.96 },
     description: ""
   },
 
