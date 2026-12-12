@@ -391,9 +391,82 @@ const PEOPLE = {
     href: "https://t.me/+AprekYQ8rBU1ODAy"
   },
 
+  yatsuk: {
+    label: "Катерина Яцук"
+  },
+
+  zhumasheva: {
+    label: "Молдир Жумашева"
+  },
+
+  platonova: {
+    label: "Анастасия Платонова"
+  },
+
+  simenyura: {
+    label: "Эльвира Сименюра"
+  },
+
+  lidia: {
+    label: "Лидия Д."
+  },
+
+  ivanitskaya: {
+    label: "Анна Иваницкая"
+  },
+
 };
 
 const FILMS = [
+
+  {
+    id: "in-waves-2026",
+    title: "In Waves",
+    titleRu: "В волнах",
+    year: 2026,
+    poster: "posters/in-waves-2026.jpg",
+    srt: "subtitles/in-waves-2026.srt",
+    authors: ["yatsuk"],
+    ratings: { letterboxd: 3.8 },
+    description: ""
+  },
+
+  {
+    id: "society-of-the-snow-2023",
+    title: "Society of the Snow",
+    titleRu: "Общество снега",
+    year: 2023,
+    award: true,
+    poster: "posters/society-of-the-snow-2023.jpg",
+    srt: "subtitles/society-of-the-snow-2023.srt",
+    authors: ["yatsuk"],
+    ratings: { letterboxd: 4.2 },
+    description: ""
+  },
+
+  {
+    id: "a-prayer-for-the-dying-2026",
+    title: "A Prayer for the Dying",
+    titleRu: "Отходная молитва",
+    year: 2026,
+    poster: "posters/a-prayer-for-the-dying-2026.jpg",
+    srt: "subtitles/a-prayer-for-the-dying-2026.srt",
+    authors: ["alice", "focs"],
+    ratings: { letterboxd: 3.1 },
+    description: ""
+  },
+
+  {
+    id: "beauty-and-the-beast-1946",
+    title: "Beauty and the Beast",
+    titleRu: "Красавица и чудовище",
+    year: 1946,
+    poster: "posters/beauty-and-the-beast-1946.jpg",
+    srt: "subtitles/beauty-and-the-beast-1946.srt",
+    authors: ["genco"],
+    ratings: { letterboxd: 4.1 },
+    description: ""
+  },
 
   {
     id: "wildwood-2026",
@@ -426,7 +499,7 @@ const FILMS = [
     year: 2026,
     poster: "posters/bad-day-2026.jpg",
     srt: "subtitles/bad-day-2026.srt",
-    authors: ["olya22222"],
+    authors: ["ivanitskaya"],
     description: "",
     ratings: { imdb: 5.8 },
   },
@@ -917,7 +990,7 @@ const FILMS = [
     season: 1,
     episodesAvailable: 8,
     episodesTotal: 8,
-    authors: ["olya22222"],
+    authors: ["fadeev"],
     ratings: { imdb: 7.1, metacritic: 52 },
     description: ""
   },
@@ -1019,7 +1092,7 @@ const FILMS = [
     season: 1,
     episodesAvailable: 6,
     episodesTotal: 6,
-    authors: ["olya22222"],
+    authors: ["kozlov"],
     ratings: { imdb: 7.4 },
     description: ""
   },
@@ -1035,7 +1108,7 @@ const FILMS = [
     season: 1,
     episodesAvailable: 12,
     episodesTotal: 12,
-    authors: ["olya22222"],
+    authors: ["lidia"],
     ratings: { imdb: 8.1 },
     description: ""
   },
@@ -1764,7 +1837,7 @@ const FILMS = [
     season: 1,
     episodesAvailable: 7,
     episodesTotal: 7,
-    authors: ["olya22222"],
+    authors: ["simenyura"],
     ratings: { imdb: 8.0, metacritic: 80 },
     description: ""
   },
@@ -3167,7 +3240,7 @@ const FILMS = [
     year: 2026,
     poster: "posters/remarkably-bright-creatures-2026.jpg",
     srt: "subtitles/remarkably-bright-creatures-2026.srt",
-    authors: ["olya22222"],
+    authors: ["platonova"],
     ratings: { letterboxd: 3.79 },
     description: ""
   },
@@ -3191,7 +3264,7 @@ const FILMS = [
     year: 2026,
     poster: "posters/the-sheep-detectives-2026.jpg",
     srt: "subtitles/the-sheep-detectives-2026.srt",
-    authors: ["olya22222"],
+    authors: ["zhumasheva"],
     ratings: { letterboxd: 3.78 },
     description: ""
   },
@@ -3338,7 +3411,7 @@ const FILMS = [
     year: 2025,
     poster: "posters/the-furious-2025.jpg",
     srt: "subtitles/the-furious-2025.srt",
-    authors: ["olya22222"],
+    authors: ["hdrezka"],
     ratings: { imdb: 7.2, letterboxd: 3.83 },
     description: ""
   },

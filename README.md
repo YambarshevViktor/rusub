@@ -19,4 +19,4 @@
 
 Vanilla JS, без сборки и зависимостей. Статика на Cloudflare Pages.
 
-Источники: [IMDb](https://www.imdb.com/) · [OMDb API](https://www.omdbapi.com/) · [Letterboxd](https://letterboxd.com/) · [moviesranking.com](https://moviesranking.com/) · [TMDb](https://www.themoviedb.org/) · [Кинориум](https://ru.kinorium.com/)
+Источники: [IMDb](https://www.imdb.com/) · [OMDb](https://www.omdbapi.com/) · [TMDb](https://www.themoviedb.org/) · [Letterboxd](https://letterboxd.com/) · [Moviesranking](https://moviesranking.com/) · [Кинориум](https://ru.kinorium.com/)

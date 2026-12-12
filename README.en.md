@@ -19,4 +19,4 @@ Subtitles translated and formatted by people, not by machines. No registration, 
 
 Vanilla JS, no build step, no dependencies. Static site on Cloudflare Pages.
 
-Sources: [IMDb](https://www.imdb.com/) · [OMDb API](https://www.omdbapi.com/) · [Letterboxd](https://letterboxd.com/) · [moviesranking.com](https://moviesranking.com/) · [TMDb](https://www.themoviedb.org/) · [Kinorium](https://ru.kinorium.com/)
+Sources: [IMDb](https://www.imdb.com/) · [OMDb](https://www.omdbapi.com/) · [TMDb](https://www.themoviedb.org/) · [Letterboxd](https://letterboxd.com/) · [Moviesranking](https://moviesranking.com/) · [Kinorium](https://ru.kinorium.com/)
