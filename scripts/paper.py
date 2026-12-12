@@ -44,28 +44,30 @@ BW_COLORED = 0.06  # цветных меньше 6% — почти ч/б
 BW_DARK = 0.60  # ...и тьмы больше 60% — доминантный чёрный: красивый серый
 
 
-def rgb_hs(r, g, b):
-    """Оттенок (0-359) + насыщенность (0-100) — та же математика, что hsOf()."""
+def rgb_hs(r, g, b, clamp=True):
+    """Оттенок (0-359) + насыщенность (0-100) — та же математика, что hsOf().
+    clamp=True (для цветного пути): бледные цвета дотягиваются до 45%,
+    иначе выпадают из градиента. Для tint серых — только clamp=False:
+    нейтральное среднее должно давать 0%, а не 45% в случайный hue."""
     rr, gg, bb = r / 255, g / 255, b / 255
     mx = max(rr, gg, bb)
     mn = min(rr, gg, bb)
     light = (mx + mn) / 2
     d = mx - mn
     if d == 0:
-        hue = 0
-        sv = 0
+        return 0, 45 if clamp else 0
+    sv = d / (2 - mx - mn) if light > 0.5 else d / (mx + mn)
+    if mx == rr:
+        hue = ((gg - bb) / d) % 6
+    elif mx == gg:
+        hue = (bb - rr) / d + 2
     else:
-        sv = d / (2 - mx - mn) if light > 0.5 else d / (mx + mn)
-        if mx == rr:
-            hue = ((gg - bb) / d) % 6
-        elif mx == gg:
-            hue = (bb - rr) / d + 2
-        else:
-            hue = (rr - gg) / d + 4
-        hue *= 60
-        if hue < 0:
-            hue += 360
-    return round(hue), round(min(0.7, max(0.45, sv * 1.1)) * 100)
+        hue = (rr - gg) / d + 4
+    hue *= 60
+    if hue < 0:
+        hue += 360
+    raw = round(sv * 1.1 * 100)
+    return round(hue), round(min(0.7, max(0.45, sv * 1.1)) * 100) if clamp else raw
 
 
 def shape_weights(weights):
@@ -83,9 +85,11 @@ def shape_weights(weights):
 
 def gray_palette(lums, avg):
     # Ч/б постер: серый градиент тени → света + tint среднего цвета.
+    # tint считается от НАСТОЯЩЕЙ насыщенности (без дотяжки до 45%):
+    # нейтральное среднее даёт чистый серый, холодный оттенок сохраняется.
     # Тёплый tint (хаки/олива) грязнит — душим до нейтрали; холодный
     # оставляем: любимые серые Resident Evil / AHS — холодные.
-    h, s = rgb_hs(*avg)
+    h, s = rgb_hs(*avg, clamp=False)
     t = min(8, s) if 10 <= h < 75 else min(25, s)
     n = len(lums)
     picks = [lums[min(n - 1, int(n * q))] for q in (0.15, 0.5, 0.85)]
@@ -132,6 +136,16 @@ PINNED = {
         ["hsl(0 0% 80%)", "hsl(0 0% 81%)", "hsl(0 0% 83%)"],
         ["hsl(0 0% 20%)", "hsl(0 0% 21%)", "hsl(0 0% 23%)"],
         [0.34, 0.33, 0.33],
+    ],
+    "wicker-2026.jpg": [
+        ["hsl(213 25% 82%)", "hsl(213 25% 83%)", "hsl(213 25% 90%)"],
+        ["hsl(213 25% 22%)", "hsl(213 25% 24%)", "hsl(213 25% 32%)"],
+        [0.34, 0.33, 0.33],
+    ],
+    "a-woman-under-the-influence-1974.jpg": [
+        ["hsl(19 45% 90%)", "hsl(88 45% 90%)", "hsl(226 45% 90%)"],
+        ["hsl(19 45% 32%)", "hsl(88 45% 32%)", "hsl(226 45% 32%)"],
+        [0.6, 0.25, 0.15],
     ],
 }
 

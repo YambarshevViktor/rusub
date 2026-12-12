@@ -420,6 +420,29 @@ const PEOPLE = {
 const FILMS = [
 
   {
+    id: "batman-knightfall-part-1-knightfall-2026",
+    title: "Batman: Knightfall – Part 1: Knightfall",
+    titleRu: "Бэтмен: Падение рыцаря",
+    year: 2026,
+    poster: "posters/batman-knightfall-part-1-knightfall-2026.jpg",
+    srt: "subtitles/batman-knightfall-part-1-knightfall-2026.srt",
+    authors: ["goodman"],
+    ratings: { imdb: 8.1 },
+    description: ""
+  },
+
+  {
+    id: "batman-knightfall-part-2-knightquest-2026",
+    title: "Batman: Knightfall – Part 2: Knightquest",
+    titleRu: "Бэтмен: Падение рыцаря. Часть 2",
+    year: 2026,
+    poster: "posters/batman-knightfall-part-2-knightquest-2026.jpg",
+    srt: "subtitles/batman-knightfall-part-2-knightquest-2026.srt",
+    authors: ["goodman"],
+    description: ""
+  },
+
+  {
     id: "in-waves-2026",
     title: "In Waves",
     titleRu: "В волнах",
@@ -437,6 +460,7 @@ const FILMS = [
     titleRu: "Общество снега",
     year: 2023,
     award: true,
+    shift: 13,
     poster: "posters/society-of-the-snow-2023.jpg",
     srt: "subtitles/society-of-the-snow-2023.srt",
     authors: ["yatsuk"],
@@ -4013,17 +4037,6 @@ const FILMS = [
     description: ""
   },
 
-  {
-    id: "batman-knightfall-part-1-knightfall-2026",
-    title: "Batman: Knightfall – Part 1: Knightfall",
-    titleRu: "Бэтмен: Падение рыцаря",
-    year: 2026,
-    poster: "posters/batman-knightfall-part-1-knightfall-2026.jpg",
-    srt: "subtitles/batman-knightfall-part-1-knightfall-2026.srt",
-    authors: ["goodman"],
-    ratings: { imdb: 8.1 },
-    description: ""
-  },
 
   {
     id: "preparations-to-be-together-for-an-unknown-period-of-time-2020",
@@ -4638,6 +4651,16 @@ function posterPalette(img){
         lights: ["hsl(0 0% 80%)", "hsl(0 0% 81%)", "hsl(0 0% 83%)"],
         darks: ["hsl(0 0% 20%)", "hsl(0 0% 21%)", "hsl(0 0% 23%)"],
         weights: [0.34, 0.33, 0.33]
+      },
+      "wicker-2026.jpg": {
+        lights: ["hsl(213 25% 82%)", "hsl(213 25% 83%)", "hsl(213 25% 90%)"],
+        darks: ["hsl(213 25% 22%)", "hsl(213 25% 24%)", "hsl(213 25% 32%)"],
+        weights: [0.34, 0.33, 0.33]
+      },
+      "a-woman-under-the-influence-1974.jpg": {
+        lights: ["hsl(19 45% 90%)", "hsl(88 45% 90%)", "hsl(226 45% 90%)"],
+        darks: ["hsl(19 45% 32%)", "hsl(88 45% 32%)", "hsl(226 45% 32%)"],
+        weights: [0.6, 0.25, 0.15]
       }
     };
     const _base = (img.currentSrc || img.src || "").split("/").pop().split("?")[0];
@@ -4689,26 +4712,27 @@ function posterPalette(img){
       bin.n++; bin.sat += sat; bin.r += r; bin.g += g; bin.b += b;
     }
     // RGB → оттенок/насыщенность — та же математика, что rgb_hs() в paper.py.
-    const hsOf = (r, g, b) => {
+    // clamp=false — только для tint серых: нейтральное среднее даёт 0%.
+    const hsOf = (r, g, b, clamp = true) => {
       const rr = r/255, gg = g/255, bbb = b/255;
       const mx = Math.max(rr,gg,bbb), mn = Math.min(rr,gg,bbb);
       const l = (mx+mn)/2, d = mx-mn;
       let hue, sv;
-      if(d === 0){ hue = 0; sv = 0; }
-      else{
-        sv = l > 0.5 ? d/(2-mx-mn) : d/(mx+mn);
-        if(mx === rr) hue = ((gg-bbb)/d) % 6;
-        else if(mx === gg) hue = (bbb-rr)/d + 2;
-        else hue = (rr-gg)/d + 4;
-        hue *= 60; if(hue < 0) hue += 360;
-      }
-      return [Math.round(hue), Math.round(Math.min(0.7, Math.max(0.45, sv * 1.1)) * 100)];
+      if(d === 0) return [0, clamp ? 45 : 0];
+      sv = l > 0.5 ? d/(2-mx-mn) : d/(mx+mn);
+      if(mx === rr) hue = ((gg-bbb)/d) % 6;
+      else if(mx === gg) hue = (bbb-rr)/d + 2;
+      else hue = (rr-gg)/d + 4;
+      hue *= 60; if(hue < 0) hue += 360;
+      const raw = Math.round(sv * 1.1 * 100);
+      return [Math.round(hue), clamp ? Math.round(Math.min(0.7, Math.max(0.45, sv * 1.1)) * 100) : raw];
     };
     // Ч/б постер: серый градиент тени → света + tint среднего цвета.
-    // Тёплый tint грязнит — душим до нейтрали; холодный оставляем.
+    // tint от настоящей насыщенности: нейтраль — чистый серый, холодный
+    // оттенок сохраняется. Тёплый tint грязнит — душим до нейтрали.
     const grayTones = (sorted, avg) => {
       const at = q => sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * q))];
-      const [h, s] = hsOf(avg[0], avg[1], avg[2]);
+      const [h, s] = hsOf(avg[0], avg[1], avg[2], false);
       const tint = (h >= 10 && h < 75) ? Math.min(8, s) : Math.min(25, s);
       const picks = [at(0.15), at(0.5), at(0.85)];
       return {
@@ -5237,8 +5261,10 @@ function refreshGrid(){
     if(!entryMatches(entry, state, tokenVariants)) return;
     // Соседи не повторяются: если вариант совпал с предыдущим — сдвигаем.
     // База детерминирована хэшем названия, сдвиг редок и только визуальный.
-    let shift = 0, variant = paperVariant(film.title, 0);
-    if(variant === prevVariant){ shift = 1; variant = paperVariant(film.title, 1); }
+    // Ручной override: film.shift задаёт стартовый поворот (только угол,
+    // цвета не трогает) — напр. Society of the Snow: shift 13 = 90° mirrored.
+    let shift = film.shift || 0, variant = paperVariant(film.title, shift);
+    if(variant === prevVariant){ shift += 1; variant = paperVariant(film.title, shift); }
     prevVariant = variant;
     entry.html = makeCard(film, gi, shift);
     if(entry.html) gridList.push(entry);
