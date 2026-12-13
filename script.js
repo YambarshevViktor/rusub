@@ -420,6 +420,19 @@ const PEOPLE = {
 const FILMS = [
 
   {
+    id: "remake-2025",
+    title: "Remake",
+    titleRu: "Ремейк",
+    year: 2025,
+    shift: 3,
+    poster: "posters/remake-2025.jpg",
+    srt: "subtitles/remake-2025.ass",
+    authors: ["chacun", "chatAndalou"],
+    ratings: { letterboxd: 4.0 },
+    description: ""
+  },
+
+  {
     id: "batman-knightfall-part-1-knightfall-2026",
     title: "Batman: Knightfall – Part 1: Knightfall",
     titleRu: "Бэтмен: Падение рыцаря",
@@ -4661,6 +4674,11 @@ function posterPalette(img){
         lights: ["hsl(19 45% 90%)", "hsl(88 45% 90%)", "hsl(226 45% 90%)"],
         darks: ["hsl(19 45% 32%)", "hsl(88 45% 32%)", "hsl(226 45% 32%)"],
         weights: [0.6, 0.25, 0.15]
+      },
+      "remake-2025.jpg": {
+        lights: ["hsl(92 32% 90%)", "hsl(54 42% 90%)", "hsl(210 28% 90%)"],
+        darks: ["hsl(92 32% 32%)", "hsl(54 42% 32%)", "hsl(210 28% 32%)"],
+        weights: [0.55, 0.25, 0.2]
       }
     };
     const _base = (img.currentSrc || img.src || "").split("/").pop().split("?")[0];
