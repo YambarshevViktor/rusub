@@ -365,6 +365,10 @@ const PEOPLE = {
     label: "HDrezka"
   },
 
+  lostfilm: {
+    label: "LostFilm"
+  },
+
   epoha: {
     label: "Эпоха без кино"
   },
@@ -422,6 +426,81 @@ const PEOPLE = {
 };
 
 const FILMS = [
+
+  {
+    id: "no-rest-for-the-wicked-2026",
+    title: "No Rest for the Wicked",
+    titleRu: "Нет покоя нечестивым",
+    year: 2026,
+    poster: "posters/no-rest-for-the-wicked-2026.jpg",
+    srt: "subtitles/no-rest-for-the-wicked-2026.srt",
+    authors: ["alice", "focs"],
+    ratings: { letterboxd: 3.6 },
+    description: ""
+  },
+
+  {
+    id: "yellowjackets-2021",
+    title: "Yellowjackets",
+    titleRu: "Шершни",
+    year: 2021,
+    type: "series",
+    poster: "posters/yellowjackets-2021.jpg",
+    zip: "subtitles/yellowjackets-2021.zip",
+    season: 1,
+    episodesAvailable: 10,
+    episodesTotal: 10,
+    authors: ["lostfilm"],
+    ratings: { imdb: 7.8, metacritic: 78 },
+    description: ""
+  },
+
+  {
+    id: "yellowjackets-2023",
+    title: "Yellowjackets",
+    titleRu: "Шершни",
+    year: 2023,
+    type: "series",
+    poster: "posters/yellowjackets-2023.jpg",
+    zip: "subtitles/yellowjackets-2023.zip",
+    season: 2,
+    episodesAvailable: 9,
+    episodesTotal: 9,
+    authors: ["hdrezka"],
+    ratings: { imdb: 7.6, metacritic: 77 },
+    description: ""
+  },
+
+  {
+    id: "yellowjackets-2025",
+    title: "Yellowjackets",
+    titleRu: "Шершни",
+    year: 2025,
+    type: "series",
+    poster: "posters/yellowjackets-2025.jpg",
+    zip: "subtitles/yellowjackets-2025.zip",
+    season: 3,
+    episodesAvailable: 10,
+    episodesTotal: 10,
+    authors: ["focs"],
+    ratings: { imdb: 7.4, metacritic: 64 },
+    description: ""
+  },
+
+  {
+    id: "yellowjackets-2026",
+    title: "Yellowjackets",
+    titleRu: "Шершни",
+    year: 2026,
+    type: "series",
+    poster: "posters/yellowjackets-2026.jpg",
+    zip: "subtitles/yellowjackets-2026.zip",
+    season: 4,
+    episodesAvailable: 4,
+    episodesTotal: 10,
+    authors: ["focs"],
+    description: ""
+  },
 
   {
     id: "the-invisible-man-2020",
