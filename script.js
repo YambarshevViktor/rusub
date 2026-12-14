@@ -423,9 +423,61 @@ const PEOPLE = {
     label: "Kirill Ivanov"
   },
 
+  noyellow: {
+    label: "noyellow"
+  },
+
 };
 
 const FILMS = [
+
+  {
+    id: "the-leftovers-2014",
+    title: "The Leftovers",
+    titleRu: "Оставленные",
+    year: 2014,
+    type: "series",
+    poster: "posters/the-leftovers-2014.jpg",
+    zip: "subtitles/the-leftovers-2014.zip",
+    season: 1,
+    episodesAvailable: 10,
+    episodesTotal: 10,
+    authors: ["noyellow"],
+    ratings: { imdb: 8.4, metacritic: 65 },
+    description: ""
+  },
+
+  {
+    id: "the-leftovers-2015",
+    title: "The Leftovers",
+    titleRu: "Оставленные",
+    year: 2015,
+    type: "series",
+    poster: "posters/the-leftovers-2015.jpg",
+    zip: "subtitles/the-leftovers-2015.zip",
+    season: 2,
+    episodesAvailable: 10,
+    episodesTotal: 10,
+    authors: ["noyellow"],
+    ratings: { imdb: 9.0, metacritic: 80 },
+    description: ""
+  },
+
+  {
+    id: "the-leftovers-2017",
+    title: "The Leftovers",
+    titleRu: "Оставленные",
+    year: 2017,
+    type: "series",
+    poster: "posters/the-leftovers-2017.jpg",
+    zip: "subtitles/the-leftovers-2017.zip",
+    season: 3,
+    episodesAvailable: 8,
+    episodesTotal: 8,
+    authors: ["noyellow"],
+    ratings: { imdb: 9.0, metacritic: 98 },
+    description: ""
+  },
 
   {
     id: "no-rest-for-the-wicked-2026",
