@@ -415,9 +415,50 @@ const PEOPLE = {
     label: "Анна Иваницкая"
   },
 
+  kirill_ivanov: {
+    label: "Kirill Ivanov"
+  },
+
 };
 
 const FILMS = [
+
+  {
+    id: "the-invisible-man-2020",
+    title: "The Invisible Man",
+    titleRu: "Человек-невидимка",
+    year: 2020,
+    award: true,
+    poster: "posters/the-invisible-man-2020.jpg",
+    srt: "subtitles/the-invisible-man-2020.srt",
+    authors: ["subbedAf"],
+    ratings: { letterboxd: 3.4 },
+    description: ""
+  },
+
+  {
+    id: "lilies-not-for-me-2024",
+    title: "Lilies Not for Me",
+    titleRu: "Лилии не для меня",
+    year: 2024,
+    poster: "posters/lilies-not-for-me-2024.jpg",
+    srt: "subtitles/lilies-not-for-me-2024.srt",
+    authors: ["kirill_ivanov"],
+    ratings: { letterboxd: 3.6 },
+    description: ""
+  },
+
+  {
+    id: "tethered-wings-2024",
+    title: "Tethered Wings",
+    titleRu: "Склеенные крылья",
+    year: 2024,
+    poster: "posters/tethered-wings-2024.jpg",
+    srt: "subtitles/tethered-wings-2024.srt",
+    authors: ["kirill_ivanov"],
+    ratings: { letterboxd: 3.2 },
+    description: ""
+  },
 
   {
     id: "remake-2025",
