@@ -485,6 +485,42 @@ const FILMS = [
   },
 
   {
+    id: "rise-of-the-guardians-2012",
+    title: "Rise of the Guardians",
+    titleRu: "Хранители снов",
+    year: 2012,
+    poster: "posters/rise-of-the-guardians-2012.jpg",
+    srt: "subtitles/rise-of-the-guardians-2012.srt",
+    ratings: { letterboxd: 3.7 },
+    description: ""
+  },
+
+  {
+    id: "klaus-2019",
+    title: "Klaus",
+    titleRu: "Клаус",
+    year: 2019,
+    poster: "posters/klaus-2019.jpg",
+    srt: "subtitles/klaus-2019.srt",
+    authors: ["focs"],
+    award: true,
+    ratings: { letterboxd: 4.2 },
+    description: ""
+  },
+
+  {
+    id: "incendies-2010",
+    title: "Incendies",
+    titleRu: "Пожары",
+    year: 2010,
+    poster: "posters/incendies-2010.jpg",
+    srt: "subtitles/incendies-2010.srt",
+    award: true,
+    ratings: { letterboxd: 4.5 },
+    description: ""
+  },
+
+  {
     id: "9-1-1-s01",
     title: "9-1-1",
     titleRu: "9-1-1",
