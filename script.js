@@ -437,6 +437,18 @@ const PEOPLE = {
 const FILMS = [
 
   {
+    id: "i-play-rocky-2026",
+    title: "I Play Rocky",
+    titleRu: "Рокки — это я",
+    year: 2026,
+    poster: "posters/i-play-rocky-2026.jpg",
+    srt: "subtitles/i-play-rocky-2026.srt",
+    authors: ["noBetter"],
+    ratings: { imdb: 8.2, metacritic: 68, letterboxd: 3.85 },
+    description: ""
+  },
+
+  {
     id: "the-leftovers-2014",
     title: "The Leftovers",
     titleRu: "Оставленные",
