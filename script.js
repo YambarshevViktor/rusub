@@ -559,7 +559,7 @@ const FILMS = [
     season: 5,
     episodesAvailable: 18,
     episodesTotal: 18,
-    authors: ["physkids"],
+    authors: ["physkids", "hdrezka"],
     ratings: { imdb: 7.7 },
     description: ""
   },
