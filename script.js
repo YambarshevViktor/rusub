@@ -423,8 +423,8 @@ const PEOPLE = {
     label: "Kirill Ivanov"
   },
 
-  noyellow: {
-    label: "noyellow"
+  notabenoid: {
+    label: "Нотабеноид"
   },
 
   wys_subs: {
@@ -432,9 +432,81 @@ const PEOPLE = {
     href: "https://t.me/wys_subs_9"
   },
 
+  gordeychuk: {
+    label: "Денис Гордейчук"
+  },
+
+  tsekhmeystruk: {
+    label: "Елена Цехмейструк"
+  },
+
 };
 
 const FILMS = [
+
+  {
+    id: "the-oa-2016",
+    title: "The OA",
+    titleRu: "ОА",
+    year: 2016,
+    type: "series",
+    poster: "posters/the-oa-2016.jpg",
+    zip: "subtitles/the-oa-2016.zip",
+    season: 1,
+    episodesAvailable: 8,
+    episodesTotal: 8,
+    authors: ["gordeychuk"],
+    ratings: { imdb: 8.1, metacritic: 61 },
+    description: ""
+  },
+
+  {
+    id: "the-oa-2016-n",
+    title: "The OA",
+    titleRu: "ОА",
+    year: 2016,
+    type: "series",
+    poster: "posters/the-oa-2016.jpg",
+    zip: "subtitles/the-oa-2016-n.zip",
+    season: 1,
+    episodesAvailable: 8,
+    episodesTotal: 8,
+    authors: ["notabenoid"],
+    ratings: { imdb: 8.1, metacritic: 61 },
+    description: ""
+  },
+
+  {
+    id: "the-oa-2019",
+    title: "The OA",
+    titleRu: "ОА",
+    year: 2019,
+    type: "series",
+    poster: "posters/the-oa-2019.jpg",
+    zip: "subtitles/the-oa-2019.zip",
+    season: 2,
+    episodesAvailable: 8,
+    episodesTotal: 8,
+    authors: ["tsekhmeystruk"],
+    ratings: { imdb: 8.6, metacritic: 67 },
+    description: ""
+  },
+
+  {
+    id: "the-oa-2019-l",
+    title: "The OA",
+    titleRu: "ОА",
+    year: 2019,
+    type: "series",
+    poster: "posters/the-oa-2019.jpg",
+    zip: "subtitles/the-oa-2019-l.zip",
+    season: 2,
+    episodesAvailable: 8,
+    episodesTotal: 8,
+    authors: ["lostfilm"],
+    ratings: { imdb: 8.6, metacritic: 67 },
+    description: ""
+  },
 
   {
     id: "i-play-rocky-2026",
@@ -459,7 +531,7 @@ const FILMS = [
     season: 1,
     episodesAvailable: 10,
     episodesTotal: 10,
-    authors: ["noyellow"],
+    authors: ["notabenoid"],
     ratings: { imdb: 8.4, metacritic: 65 },
     description: ""
   },
@@ -475,7 +547,7 @@ const FILMS = [
     season: 2,
     episodesAvailable: 10,
     episodesTotal: 10,
-    authors: ["noyellow"],
+    authors: ["notabenoid"],
     ratings: { imdb: 9.0, metacritic: 80 },
     description: ""
   },
@@ -491,7 +563,7 @@ const FILMS = [
     season: 3,
     episodesAvailable: 8,
     episodesTotal: 8,
-    authors: ["noyellow"],
+    authors: ["notabenoid"],
     ratings: { imdb: 9.0, metacritic: 98 },
     description: ""
   },
