@@ -5937,9 +5937,9 @@ async function renderPage(){
   attachFilterHandlers();
   renderShell();
 
-  const titleCount = new Set(
-    FILMS.map(f => f.title + f.year)
-  ).size;
+  // Счётчик — число distinct-названий: сезоны и версии с разными
+  // переводами одного тайтла считаются за один тайтл.
+  const titleCount = new Set(FILMS.map(f => f.title)).size;
   renderMetaLine(titleCount);
 
   fitTitles();
