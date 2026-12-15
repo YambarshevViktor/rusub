@@ -427,6 +427,11 @@ const PEOPLE = {
     label: "noyellow"
   },
 
+  wys_subs: {
+    label: "SUBmergency",
+    href: "https://t.me/wys_subs_9"
+  },
+
 };
 
 const FILMS = [
@@ -476,6 +481,163 @@ const FILMS = [
     episodesTotal: 8,
     authors: ["noyellow"],
     ratings: { imdb: 9.0, metacritic: 98 },
+    description: ""
+  },
+
+  {
+    id: "9-1-1-s01",
+    title: "9-1-1",
+    titleRu: "9-1-1",
+    year: 2018,
+    type: "series",
+    poster: "posters/9-1-1-s01.jpg",
+    zip: "subtitles/9-1-1-s01.zip",
+    season: 1,
+    episodesAvailable: 10,
+    episodesTotal: 10,
+    authors: ["physkids"],
+    ratings: { imdb: 8.0, metacritic: 60 },
+    description: ""
+  },
+
+  {
+    id: "9-1-1-s02",
+    title: "9-1-1",
+    titleRu: "9-1-1",
+    year: 2018,
+    type: "series",
+    poster: "posters/9-1-1-s02.jpg",
+    zip: "subtitles/9-1-1-s02.zip",
+    season: 2,
+    episodesAvailable: 18,
+    episodesTotal: 18,
+    authors: ["physkids"],
+    ratings: { imdb: 8.3 },
+    description: ""
+  },
+
+  {
+    id: "9-1-1-s03",
+    title: "9-1-1",
+    titleRu: "9-1-1",
+    year: 2019,
+    type: "series",
+    poster: "posters/9-1-1-s03.jpg",
+    zip: "subtitles/9-1-1-s03.zip",
+    season: 3,
+    episodesAvailable: 18,
+    episodesTotal: 18,
+    authors: ["physkids"],
+    ratings: { imdb: 8.3 },
+    description: ""
+  },
+
+  {
+    id: "9-1-1-s04",
+    title: "9-1-1",
+    titleRu: "9-1-1",
+    year: 2021,
+    type: "series",
+    poster: "posters/9-1-1-s04.jpg",
+    zip: "subtitles/9-1-1-s04.zip",
+    season: 4,
+    episodesAvailable: 14,
+    episodesTotal: 14,
+    authors: ["physkids"],
+    ratings: { imdb: 8.0 },
+    description: ""
+  },
+
+  {
+    id: "9-1-1-s05",
+    title: "9-1-1",
+    titleRu: "9-1-1",
+    year: 2021,
+    type: "series",
+    poster: "posters/9-1-1-s05.jpg",
+    zip: "subtitles/9-1-1-s05.zip",
+    season: 5,
+    episodesAvailable: 18,
+    episodesTotal: 18,
+    authors: ["physkids"],
+    ratings: { imdb: 7.7 },
+    description: ""
+  },
+
+  {
+    id: "9-1-1-s06",
+    title: "9-1-1",
+    titleRu: "9-1-1",
+    year: 2022,
+    type: "series",
+    poster: "posters/9-1-1-s06.jpg",
+    zip: "subtitles/9-1-1-s06.zip",
+    season: 6,
+    episodesAvailable: 18,
+    episodesTotal: 18,
+    ratings: { imdb: 7.8 },
+    description: ""
+  },
+
+  {
+    id: "9-1-1-s07",
+    title: "9-1-1",
+    titleRu: "9-1-1",
+    year: 2024,
+    type: "series",
+    poster: "posters/9-1-1-s07.jpg",
+    zip: "subtitles/9-1-1-s07.zip",
+    season: 7,
+    episodesAvailable: 10,
+    episodesTotal: 10,
+    ratings: { imdb: 7.6 },
+    description: ""
+  },
+
+  {
+    id: "9-1-1-s08",
+    title: "9-1-1",
+    titleRu: "9-1-1",
+    year: 2024,
+    type: "series",
+    poster: "posters/9-1-1-s08.jpg",
+    zip: "subtitles/9-1-1-s08.zip",
+    season: 8,
+    episodesAvailable: 18,
+    episodesTotal: 18,
+    authors: ["wys_subs"],
+    ratings: { imdb: 6.5 },
+    description: ""
+  },
+
+  {
+    id: "9-1-1-s09",
+    title: "9-1-1",
+    titleRu: "9-1-1",
+    year: 2025,
+    type: "series",
+    poster: "posters/9-1-1-s09.jpg",
+    zip: "subtitles/9-1-1-s09.zip",
+    season: 9,
+    episodesAvailable: 18,
+    episodesTotal: 18,
+    authors: ["wys_subs"],
+    ratings: { imdb: 7.1 },
+    description: ""
+  },
+
+  {
+    id: "9-1-1-s10",
+    title: "9-1-1",
+    titleRu: "9-1-1",
+    year: 2026,
+    type: "series",
+    poster: "posters/9-1-1-s10.jpg",
+    zip: "subtitles/9-1-1-s10.zip",
+    season: 10,
+    episodesAvailable: 6,
+    episodesTotal: "TBA",
+    authors: ["wys_subs"],
     description: ""
   },
 
