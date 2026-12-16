@@ -453,225 +453,6 @@ const PEOPLE = {
 const FILMS = [
 
   {
-    id: "teen-wolf-s01",
-    title: "Teen Wolf",
-    titleRu: "Волчонок",
-    year: 2011,
-    type: "series",
-    poster: "posters/teen-wolf-s01.jpg",
-    zip: "subtitles/teen-wolf-s01.zip",
-    season: 1,
-    episodesAvailable: 12,
-    episodesTotal: 12,
-    authors: ["notabenoid"],
-    ratings: { imdb: 8.1, metacritic: 61 },
-    award: true,
-    description: ""
-  },
-
-  {
-    id: "teen-wolf-s02",
-    title: "Teen Wolf",
-    titleRu: "Волчонок",
-    year: 2012,
-    type: "series",
-    poster: "posters/teen-wolf-s02.jpg",
-    zip: "subtitles/teen-wolf-s02.zip",
-    season: 2,
-    episodesAvailable: 12,
-    episodesTotal: 12,
-    authors: ["notabenoid"],
-    ratings: { imdb: 8.5 },
-    award: true,
-    description: ""
-  },
-
-  {
-    id: "teen-wolf-s03",
-    title: "Teen Wolf",
-    titleRu: "Волчонок",
-    year: 2013,
-    type: "series",
-    poster: "posters/teen-wolf-s03.jpg",
-    zip: "subtitles/teen-wolf-s03.zip",
-    season: 3,
-    episodesAvailable: 24,
-    episodesTotal: 24,
-    authors: ["notabenoid"],
-    ratings: { imdb: 8.8 },
-    award: true,
-    description: ""
-  },
-
-  {
-    id: "teen-wolf-s04",
-    title: "Teen Wolf",
-    titleRu: "Волчонок",
-    year: 2014,
-    type: "series",
-    poster: "posters/teen-wolf-s04.jpg",
-    zip: "subtitles/teen-wolf-s04.zip",
-    season: 4,
-    episodesAvailable: 12,
-    episodesTotal: 12,
-    authors: ["coffeeTranslate", "notabenoid"],
-    ratings: { imdb: 8.4 },
-    description: ""
-  },
-
-  {
-    id: "teen-wolf-s05",
-    title: "Teen Wolf",
-    titleRu: "Волчонок",
-    year: 2015,
-    type: "series",
-    poster: "posters/teen-wolf-s05.jpg",
-    zip: "subtitles/teen-wolf-s05.zip",
-    season: 5,
-    episodesAvailable: 20,
-    episodesTotal: 20,
-    authors: ["coffeeTranslate", "notabenoid"],
-    ratings: { imdb: 8.4 },
-    description: ""
-  },
-
-  {
-    id: "teen-wolf-s06",
-    title: "Teen Wolf",
-    titleRu: "Волчонок",
-    year: 2016,
-    type: "series",
-    poster: "posters/teen-wolf-s06.jpg",
-    zip: "subtitles/teen-wolf-s06.zip",
-    season: 6,
-    episodesAvailable: 20,
-    episodesTotal: 20,
-    authors: ["coffeeTranslate", "notabenoid"],
-    ratings: { imdb: 8.5 },
-    description: ""
-  },
-
-  {
-    id: "teen-wolf-the-movie-2023",
-    title: "Teen Wolf: The Movie",
-    titleRu: "Волчонок: Фильм",
-    year: 2023,
-    poster: "posters/teen-wolf-the-movie-2023.jpg",
-    srt: "subtitles/teen-wolf-the-movie-2023.srt",
-    authors: ["homoSubiens"],
-    ratings: { imdb: 5.6, letterboxd: 2.1 },
-    description: ""
-  },
-
-  {
-    id: "the-body-2026",
-    title: "The Body",
-    titleRu: "Тело",
-    year: 2026,
-    type: "series",
-    poster: "posters/the-body-2026.jpg",
-    zip: "subtitles/the-body-2026.zip",
-    season: 1,
-    episodesAvailable: 8,
-    episodesTotal: 8,
-    authors: ["skarzhenovskaya"],
-    ratings: { imdb: 7.3 },
-    description: ""
-  },
-
-  {
-    id: "honey-2026",
-    title: "Honey",
-    titleRu: "Медовая ловушка",
-    year: 2026,
-    type: "series",
-    poster: "posters/honey-2026.jpg",
-    zip: "subtitles/honey-2026.zip",
-    season: 1,
-    episodesAvailable: 6,
-    episodesTotal: 6,
-    authors: ["konovalov"],
-    ratings: { imdb: 6.7 },
-    description: ""
-  },
-
-  {
-    id: "silent-friend-2025",
-    title: "Silent Friend",
-    titleRu: "Молчаливый друг",
-    year: 2025,
-    poster: "posters/silent-friend-2025.jpg",
-    srt: "subtitles/silent-friend-2025.srt",
-    authors: ["chacun"],
-    ratings: { letterboxd: 3.8 },
-    description: ""
-  },
-
-  {
-    id: "the-oa-2016",
-    title: "The OA",
-    titleRu: "ОА",
-    year: 2016,
-    type: "series",
-    poster: "posters/the-oa-2016.jpg",
-    zip: "subtitles/the-oa-2016.zip",
-    season: 1,
-    episodesAvailable: 8,
-    episodesTotal: 8,
-    authors: ["gordeychuk"],
-    ratings: { imdb: 8.1, metacritic: 61 },
-    description: ""
-  },
-
-  {
-    id: "the-oa-2016-n",
-    title: "The OA",
-    titleRu: "ОА",
-    year: 2016,
-    type: "series",
-    poster: "posters/the-oa-2016.jpg",
-    zip: "subtitles/the-oa-2016-n.zip",
-    season: 1,
-    episodesAvailable: 8,
-    episodesTotal: 8,
-    authors: ["notabenoid"],
-    ratings: { imdb: 8.1, metacritic: 61 },
-    description: ""
-  },
-
-  {
-    id: "the-oa-2019",
-    title: "The OA",
-    titleRu: "ОА",
-    year: 2019,
-    type: "series",
-    poster: "posters/the-oa-2019.jpg",
-    zip: "subtitles/the-oa-2019.zip",
-    season: 2,
-    episodesAvailable: 8,
-    episodesTotal: 8,
-    authors: ["tsekhmeystruk"],
-    ratings: { imdb: 8.6, metacritic: 67 },
-    description: ""
-  },
-
-  {
-    id: "the-oa-2019-l",
-    title: "The OA",
-    titleRu: "ОА",
-    year: 2019,
-    type: "series",
-    poster: "posters/the-oa-2019.jpg",
-    zip: "subtitles/the-oa-2019-l.zip",
-    season: 2,
-    episodesAvailable: 8,
-    episodesTotal: 8,
-    authors: ["lostfilm"],
-    ratings: { imdb: 8.6, metacritic: 67 },
-    description: ""
-  },
-
-  {
     id: "klara-and-the-sun-2026",
     title: "Klara and the Sun",
     titleRu: "Клара и Солнце",
@@ -3995,6 +3776,225 @@ const FILMS = [
     ratings: { letterboxd: 3.14 },
     description: ""
 },
+
+  {
+    id: "teen-wolf-s01",
+    title: "Teen Wolf",
+    titleRu: "Волчонок",
+    year: 2011,
+    type: "series",
+    poster: "posters/teen-wolf-s01.jpg",
+    zip: "subtitles/teen-wolf-s01.zip",
+    season: 1,
+    episodesAvailable: 12,
+    episodesTotal: 12,
+    authors: ["notabenoid"],
+    ratings: { imdb: 8.1, metacritic: 61 },
+    award: true,
+    description: ""
+  },
+
+  {
+    id: "teen-wolf-s02",
+    title: "Teen Wolf",
+    titleRu: "Волчонок",
+    year: 2012,
+    type: "series",
+    poster: "posters/teen-wolf-s02.jpg",
+    zip: "subtitles/teen-wolf-s02.zip",
+    season: 2,
+    episodesAvailable: 12,
+    episodesTotal: 12,
+    authors: ["notabenoid"],
+    ratings: { imdb: 8.5 },
+    award: true,
+    description: ""
+  },
+
+  {
+    id: "teen-wolf-s03",
+    title: "Teen Wolf",
+    titleRu: "Волчонок",
+    year: 2013,
+    type: "series",
+    poster: "posters/teen-wolf-s03.jpg",
+    zip: "subtitles/teen-wolf-s03.zip",
+    season: 3,
+    episodesAvailable: 24,
+    episodesTotal: 24,
+    authors: ["notabenoid"],
+    ratings: { imdb: 8.8 },
+    award: true,
+    description: ""
+  },
+
+  {
+    id: "teen-wolf-s04",
+    title: "Teen Wolf",
+    titleRu: "Волчонок",
+    year: 2014,
+    type: "series",
+    poster: "posters/teen-wolf-s04.jpg",
+    zip: "subtitles/teen-wolf-s04.zip",
+    season: 4,
+    episodesAvailable: 12,
+    episodesTotal: 12,
+    authors: ["notabenoid"],
+    ratings: { imdb: 8.4 },
+    description: ""
+  },
+
+  {
+    id: "teen-wolf-s05",
+    title: "Teen Wolf",
+    titleRu: "Волчонок",
+    year: 2015,
+    type: "series",
+    poster: "posters/teen-wolf-s05.jpg",
+    zip: "subtitles/teen-wolf-s05.zip",
+    season: 5,
+    episodesAvailable: 20,
+    episodesTotal: 20,
+    authors: ["coffeeTranslate", "notabenoid"],
+    ratings: { imdb: 8.4 },
+    description: ""
+  },
+
+  {
+    id: "teen-wolf-s06",
+    title: "Teen Wolf",
+    titleRu: "Волчонок",
+    year: 2016,
+    type: "series",
+    poster: "posters/teen-wolf-s06.jpg",
+    zip: "subtitles/teen-wolf-s06.zip",
+    season: 6,
+    episodesAvailable: 20,
+    episodesTotal: 20,
+    authors: ["coffeeTranslate", "notabenoid"],
+    ratings: { imdb: 8.5 },
+    description: ""
+  },
+
+  {
+    id: "teen-wolf-the-movie-2023",
+    title: "Teen Wolf: The Movie",
+    titleRu: "Волчонок: Фильм",
+    year: 2023,
+    poster: "posters/teen-wolf-the-movie-2023.jpg",
+    srt: "subtitles/teen-wolf-the-movie-2023.srt",
+    authors: ["homoSubiens"],
+    ratings: { imdb: 5.6, letterboxd: 2.1 },
+    description: ""
+  },
+
+  {
+    id: "the-body-2026",
+    title: "The Body",
+    titleRu: "Тело",
+    year: 2026,
+    type: "series",
+    poster: "posters/the-body-2026.jpg",
+    zip: "subtitles/the-body-2026.zip",
+    season: 1,
+    episodesAvailable: 8,
+    episodesTotal: 8,
+    authors: ["skarzhenovskaya"],
+    ratings: { imdb: 7.3 },
+    description: ""
+  },
+
+  {
+    id: "honey-2026",
+    title: "Honey",
+    titleRu: "Медовая ловушка",
+    year: 2026,
+    type: "series",
+    poster: "posters/honey-2026.jpg",
+    zip: "subtitles/honey-2026.zip",
+    season: 1,
+    episodesAvailable: 6,
+    episodesTotal: 6,
+    authors: ["konovalov"],
+    ratings: { imdb: 6.7 },
+    description: ""
+  },
+
+  {
+    id: "silent-friend-2025",
+    title: "Silent Friend",
+    titleRu: "Молчаливый друг",
+    year: 2025,
+    poster: "posters/silent-friend-2025.jpg",
+    srt: "subtitles/silent-friend-2025.srt",
+    authors: ["chacun"],
+    ratings: { letterboxd: 3.8 },
+    description: ""
+  },
+
+  {
+    id: "the-oa-2016",
+    title: "The OA",
+    titleRu: "ОА",
+    year: 2016,
+    type: "series",
+    poster: "posters/the-oa-2016.jpg",
+    zip: "subtitles/the-oa-2016.zip",
+    season: 1,
+    episodesAvailable: 8,
+    episodesTotal: 8,
+    authors: ["gordeychuk"],
+    ratings: { imdb: 8.1, metacritic: 61 },
+    description: ""
+  },
+
+  {
+    id: "the-oa-2016-n",
+    title: "The OA",
+    titleRu: "ОА",
+    year: 2016,
+    type: "series",
+    poster: "posters/the-oa-2016.jpg",
+    zip: "subtitles/the-oa-2016-n.zip",
+    season: 1,
+    episodesAvailable: 8,
+    episodesTotal: 8,
+    authors: ["notabenoid"],
+    ratings: { imdb: 8.1, metacritic: 61 },
+    description: ""
+  },
+
+  {
+    id: "the-oa-2019",
+    title: "The OA",
+    titleRu: "ОА",
+    year: 2019,
+    type: "series",
+    poster: "posters/the-oa-2019.jpg",
+    zip: "subtitles/the-oa-2019.zip",
+    season: 2,
+    episodesAvailable: 8,
+    episodesTotal: 8,
+    authors: ["tsekhmeystruk"],
+    ratings: { imdb: 8.6, metacritic: 67 },
+    description: ""
+  },
+
+  {
+    id: "the-oa-2019-l",
+    title: "The OA",
+    titleRu: "ОА",
+    year: 2019,
+    type: "series",
+    poster: "posters/the-oa-2019.jpg",
+    zip: "subtitles/the-oa-2019-l.zip",
+    season: 2,
+    episodesAvailable: 8,
+    episodesTotal: 8,
+    authors: ["lostfilm"],
+    ratings: { imdb: 8.6, metacritic: 67 },
+    description: ""
+  },
 
   {
     id: "i-want-your-sex-2026",
