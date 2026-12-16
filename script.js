@@ -445,6 +445,18 @@ const PEOPLE = {
 const FILMS = [
 
   {
+    id: "silent-friend-2025",
+    title: "Silent Friend",
+    titleRu: "Молчаливый друг",
+    year: 2025,
+    poster: "posters/silent-friend-2025.jpg",
+    srt: "subtitles/silent-friend-2025.srt",
+    authors: ["chacun"],
+    ratings: { letterboxd: 3.8 },
+    description: ""
+  },
+
+  {
     id: "the-oa-2016",
     title: "The OA",
     titleRu: "ОА",
@@ -505,6 +517,18 @@ const FILMS = [
     episodesTotal: 8,
     authors: ["lostfilm"],
     ratings: { imdb: 8.6, metacritic: 67 },
+    description: ""
+  },
+
+  {
+    id: "klara-and-the-sun-2026",
+    title: "Klara and the Sun",
+    titleRu: "Клара и Солнце",
+    year: 2026,
+    poster: "posters/klara-and-the-sun-2026.jpg",
+    srt: "subtitles/klara-and-the-sun-2026.srt",
+    authors: ["focs"],
+    ratings: { imdb: 6.2, metacritic: 31, letterboxd: 3.1 },
     description: ""
   },
 
