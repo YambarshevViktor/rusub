@@ -1291,5 +1291,27 @@
   "9-1-1-s10": {
     "imdb": 7.6,
     "updated": "2026-12-16"
+  },
+  "klara-and-the-sun-2026": {
+    "imdb": 6.4,
+    "rt": 25,
+    "metacritic": 31,
+    "updated": "2026-12-16"
+  },
+  "teen-wolf-the-movie-2023": {
+    "imdb": 5.6,
+    "rt": 33,
+    "metacritic": 51,
+    "updated": "2026-12-16"
+  },
+  "the-body-2026": {
+    "imdb": 8.7,
+    "updated": "2026-12-16"
+  },
+  "silent-friend-2025": {
+    "imdb": 7.3,
+    "rt": 95,
+    "metacritic": 90,
+    "updated": "2026-12-16"
   }
 }
