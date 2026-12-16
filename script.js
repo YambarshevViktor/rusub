@@ -440,9 +440,29 @@ const PEOPLE = {
     label: "Елена Цехмейструк"
   },
 
+  konovalov: {
+    label: "Михаил Коновалов"
+  },
+
 };
 
 const FILMS = [
+
+  {
+    id: "honey-2026",
+    title: "Honey",
+    titleRu: "Медовая ловушка",
+    year: 2026,
+    type: "series",
+    poster: "posters/honey-2026.jpg",
+    zip: "subtitles/honey-2026.zip",
+    season: 1,
+    episodesAvailable: 6,
+    episodesTotal: 6,
+    authors: ["konovalov"],
+    ratings: { imdb: 6.7 },
+    description: ""
+  },
 
   {
     id: "silent-friend-2025",
