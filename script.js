@@ -453,6 +453,18 @@ const PEOPLE = {
 const FILMS = [
 
   {
+    id: "klara-and-the-sun-2026",
+    title: "Klara and the Sun",
+    titleRu: "Клара и Солнце",
+    year: 2026,
+    poster: "posters/klara-and-the-sun-2026.jpg",
+    srt: "subtitles/klara-and-the-sun-2026.srt",
+    authors: ["focs"],
+    ratings: { imdb: 6.2, metacritic: 31, letterboxd: 3.1 },
+    description: ""
+  },
+
+  {
     id: "teen-wolf-s01",
     title: "Teen Wolf",
     titleRu: "Волчонок",
@@ -668,18 +680,6 @@ const FILMS = [
     episodesTotal: 8,
     authors: ["lostfilm"],
     ratings: { imdb: 8.6, metacritic: 67 },
-    description: ""
-  },
-
-  {
-    id: "klara-and-the-sun-2026",
-    title: "Klara and the Sun",
-    titleRu: "Клара и Солнце",
-    year: 2026,
-    poster: "posters/klara-and-the-sun-2026.jpg",
-    srt: "subtitles/klara-and-the-sun-2026.srt",
-    authors: ["focs"],
-    ratings: { imdb: 6.2, metacritic: 31, letterboxd: 3.1 },
     description: ""
   },
 
