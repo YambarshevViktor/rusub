@@ -427,6 +427,10 @@ const PEOPLE = {
     label: "Нотабеноид"
   },
 
+  noyellow: {
+    label: "noyellow"
+  },
+
   wys_subs: {
     label: "SUBmergency",
     href: "https://t.me/wys_subs_9"
@@ -706,7 +710,7 @@ const FILMS = [
     season: 1,
     episodesAvailable: 10,
     episodesTotal: 10,
-    authors: ["notabenoid"],
+    authors: ["notabenoid", "noyellow"],
     ratings: { imdb: 8.4, metacritic: 65 },
     description: ""
   },
@@ -722,7 +726,7 @@ const FILMS = [
     season: 2,
     episodesAvailable: 10,
     episodesTotal: 10,
-    authors: ["notabenoid"],
+    authors: ["notabenoid", "noyellow"],
     ratings: { imdb: 9.0, metacritic: 80 },
     description: ""
   },
@@ -738,7 +742,7 @@ const FILMS = [
     season: 3,
     episodesAvailable: 8,
     episodesTotal: 8,
-    authors: ["notabenoid"],
+    authors: ["notabenoid", "noyellow"],
     ratings: { imdb: 9.0, metacritic: 98 },
     description: ""
   },
