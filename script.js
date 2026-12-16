@@ -444,9 +444,29 @@ const PEOPLE = {
     label: "Михаил Коновалов"
   },
 
+  skarzhenovskaya: {
+    label: "Татьяна Скарженовская"
+  },
+
 };
 
 const FILMS = [
+
+  {
+    id: "the-body-2026",
+    title: "The Body",
+    titleRu: "Тело",
+    year: 2026,
+    type: "series",
+    poster: "posters/the-body-2026.jpg",
+    zip: "subtitles/the-body-2026.zip",
+    season: 1,
+    episodesAvailable: 8,
+    episodesTotal: 8,
+    authors: ["skarzhenovskaya"],
+    ratings: { imdb: 7.3 },
+    description: ""
+  },
 
   {
     id: "honey-2026",
