@@ -457,6 +457,18 @@ const PEOPLE = {
 const FILMS = [
 
   {
+    id: "rohmer-in-paris-2013",
+    title: "Rohmer in Paris",
+    titleRu: "Ромер в Париже",
+    year: 2013,
+    poster: "posters/rohmer-in-paris-2013.jpg",
+    srt: "subtitles/rohmer-in-paris-2013.srt",
+    authors: ["chacun"],
+    ratings: { letterboxd: 3.5 },
+    description: ""
+  },
+
+  {
     id: "paper-tiger-2026",
     title: "Paper Tiger",
     titleRu: "Бумажный тигр",
