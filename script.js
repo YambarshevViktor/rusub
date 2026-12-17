@@ -457,6 +457,18 @@ const PEOPLE = {
 const FILMS = [
 
   {
+    id: "the-devils-1971",
+    title: "The Devils",
+    titleRu: "Дьяволы",
+    year: 1971,
+    poster: "posters/the-devils-1971.jpg",
+    srt: "subtitles/the-devils-1971.srt",
+    authors: ["afterAll"],
+    ratings: { imdb: 8.0, metacritic: 69, letterboxd: 4.3 },
+    description: ""
+  },
+
+  {
     id: "klara-and-the-sun-2026",
     title: "Klara and the Sun",
     titleRu: "Клара и Солнце",
