@@ -461,6 +461,7 @@ const FILMS = [
     title: "The Devils",
     titleRu: "Дьяволы",
     year: 1971,
+    badge: "Director's cut",
     poster: "posters/the-devils-1971.jpg",
     srt: "subtitles/the-devils-1971.srt",
     authors: ["afterAll"],
