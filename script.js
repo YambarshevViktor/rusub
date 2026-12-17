@@ -457,6 +457,18 @@ const PEOPLE = {
 const FILMS = [
 
   {
+    id: "paper-tiger-2026",
+    title: "Paper Tiger",
+    titleRu: "Бумажный тигр",
+    year: 2026,
+    poster: "posters/paper-tiger-2026.jpg",
+    srt: "subtitles/paper-tiger-2026.srt",
+    authors: ["genco"],
+    ratings: { imdb: 7.0, metacritic: 81, letterboxd: 3.4 },
+    description: ""
+  },
+
+  {
     id: "the-devils-1971",
     title: "The Devils",
     titleRu: "Дьяволы",
