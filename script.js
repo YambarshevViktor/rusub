@@ -461,6 +461,18 @@ const PEOPLE = {
 const FILMS = [
 
   {
+    id: "victorian-psycho-2026",
+    title: "Victorian Psycho",
+    titleRu: "Психопатка",
+    year: 2026,
+    poster: "posters/victorian-psycho-2026.jpg",
+    srt: "subtitles/victorian-psycho-2026.srt",
+    authors: ["hdrezka"],
+    ratings: { imdb: 6.1, letterboxd: 2.9 },
+    description: ""
+  },
+
+  {
     id: "le-lac-2025",
     title: "Le lac",
     titleRu: "Озеро",
