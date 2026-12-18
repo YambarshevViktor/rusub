@@ -452,9 +452,25 @@ const PEOPLE = {
     label: "Татьяна Скарженовская"
   },
 
+  ivankov: {
+    label: "Вадим Иванков"
+  },
+
 };
 
 const FILMS = [
+
+  {
+    id: "ray-gunn-2026",
+    title: "Ray Gunn",
+    titleRu: "Рэй Ганн",
+    year: 2026,
+    poster: "posters/ray-gunn-2026.jpg",
+    srt: "subtitles/ray-gunn-2026.srt",
+    authors: ["ivankov"],
+    ratings: { imdb: 7.6, metacritic: 73, letterboxd: 3.7 },
+    description: ""
+  },
 
   {
     id: "rohmer-in-paris-2013",
