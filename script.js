@@ -461,6 +461,18 @@ const PEOPLE = {
 const FILMS = [
 
   {
+    id: "le-lac-2025",
+    title: "Le lac",
+    titleRu: "Озеро",
+    year: 2025,
+    poster: "posters/le-lac-2025.jpg",
+    srt: "subtitles/le-lac-2025.srt",
+    authors: ["kleinzeit"],
+    ratings: { letterboxd: 3.2 },
+    description: ""
+  },
+
+  {
     id: "ray-gunn-2026",
     title: "Ray Gunn",
     titleRu: "Рэй Ганн",
