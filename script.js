@@ -461,6 +461,18 @@ const PEOPLE = {
 const FILMS = [
 
   {
+    id: "climax-2018",
+    title: "Climax",
+    titleRu: "Климакс",
+    year: 2018,
+    poster: "posters/climax-2018.jpg",
+    srt: "subtitles/climax-2018.srt",
+    authors: ["alice"],
+    ratings: { letterboxd: 3.8 },
+    description: ""
+  },
+
+  {
     id: "victorian-psycho-2026",
     title: "Victorian Psycho",
     titleRu: "Психопатка",
