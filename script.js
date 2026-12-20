@@ -456,9 +456,33 @@ const PEOPLE = {
     label: "Вадим Иванков"
   },
 
+  marina_rich: {
+    label: "Марина Рич"
+  },
+
+  irina_parsons: {
+    label: "Ирина Парсонс"
+  },
+
 };
 
 const FILMS = [
+
+  {
+    id: "the-murder-of-jonbenet-ramsey-2026",
+    title: "The Murder of JonBenét Ramsey",
+    titleRu: "Убийство Джонбенет Рэмси",
+    year: 2026,
+    type: "series",
+    poster: "posters/the-murder-of-jonbenet-ramsey-2026.jpg",
+    zip: "subtitles/the-murder-of-jonbenet-ramsey-2026.zip",
+    season: 1,
+    episodesAvailable: 6,
+    episodesTotal: 6,
+    authors: ["marina_rich", "irina_parsons"],
+    ratings: { letterboxd: 3.3 },
+    description: ""
+  },
 
   {
     id: "climax-2018",
