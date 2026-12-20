@@ -34,6 +34,16 @@ body{
   font-variant-ligatures: common-ligatures discretionary-ligatures;
 }
 
+/* Снег поверх страницы: клики проходят сквозь canvas */
+#snow-canvas{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:100;
+}
+
 .page{
   width:min(100%,1319px);
   margin:0 auto;
@@ -1285,6 +1295,30 @@ body{
   background:var(--blue);
   color:#0c1013;
 }
+
+/* Кнопка снега — круглая, справа от переключателя языка */
+.lang-group{display:inline-flex;align-items:center;gap:9px;vertical-align:middle}
+.snow-toggle{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:28px;
+  height:28px;
+  padding:0;
+  border:0;
+  border-radius:50%;
+  background:rgba(12,16,19,.22);
+  color:#5b6266;
+  box-shadow:0 0 0 1px rgba(241,238,232,.42);
+  cursor:pointer;
+  transition:color .18s ease,background-color .18s ease,box-shadow .18s ease;
+}
+.snow-toggle:hover{
+  color:#fff;
+  background:rgba(74,168,255,.1);
+  box-shadow:0 0 0 1px rgba(74,168,255,.9);
+}
+.snow-toggle.is-active{color:#fff}
 
 .card.is-hidden{ display:none; }
 
