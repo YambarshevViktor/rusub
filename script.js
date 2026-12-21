@@ -464,9 +464,30 @@ const PEOPLE = {
     label: "Ирина Парсонс"
   },
 
+  rusub: {
+    label: "rusub",
+    href: "https://t.me/russubs"
+  },
+
 };
 
 const FILMS = [
+
+  {
+    id: "hunting-season-2012",
+    title: "Hunting Season",
+    titleRu: "Сезон охоты",
+    year: 2012,
+    type: "series",
+    poster: "posters/hunting-season-2012.jpg",
+    zip: "subtitles/hunting-season-2012.zip",
+    season: 1,
+    episodesAvailable: 8,
+    episodesTotal: 8,
+    authors: ["rusub"],
+    ratings: { imdb: 7.0 },
+    description: ""
+  },
 
   {
     id: "the-murder-of-jonbenet-ramsey-2026",
