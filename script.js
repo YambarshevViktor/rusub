@@ -464,6 +464,18 @@ const PEOPLE = {
     label: "Ирина Парсонс"
   },
 
+  paravyan: {
+    label: "Анна Паравян"
+  },
+
+  chudnovskaya: {
+    label: "Екатерина Чудновская"
+  },
+
+  smirnova: {
+    label: "Яна Смирнова"
+  },
+
   rusub: {
     label: "rusub",
     href: "https://t.me/russubs"
@@ -486,6 +498,90 @@ const FILMS = [
     episodesTotal: 8,
     authors: ["rusub"],
     ratings: { imdb: 7.0 },
+    description: ""
+  },
+
+  {
+    id: "widows-bay-2026",
+    title: "Widow's Bay",
+    titleRu: "Бухта вдов",
+    year: 2026,
+    type: "series",
+    poster: "posters/widows-bay-2026.jpg",
+    zip: "subtitles/widows-bay-2026.zip",
+    season: 1,
+    episodesAvailable: 10,
+    episodesTotal: 10,
+    authors: ["smirnova"],
+    ratings: { imdb: 8.1, metacritic: 78 },
+    award: true,
+    description: ""
+  },
+
+  {
+    id: "the-pitt-2025",
+    title: "The Pitt",
+    titleRu: "Больница Питт",
+    year: 2025,
+    type: "series",
+    poster: "posters/the-pitt-2025.jpg",
+    zip: "subtitles/the-pitt-2025.zip",
+    season: 1,
+    episodesAvailable: 15,
+    episodesTotal: 15,
+    authors: ["hdrezka"],
+    ratings: { imdb: 8.8, metacritic: 78 },
+    award: true,
+    description: ""
+  },
+
+  {
+    id: "the-pitt-2026",
+    title: "The Pitt",
+    titleRu: "Больница Питт",
+    year: 2026,
+    type: "series",
+    poster: "posters/the-pitt-2026.jpg",
+    zip: "subtitles/the-pitt-2026.zip",
+    season: 2,
+    episodesAvailable: 15,
+    episodesTotal: 15,
+    authors: ["hdrezka"],
+    ratings: { imdb: 8.5, metacritic: 92 },
+    award: true,
+    description: ""
+  },
+
+  {
+    id: "beef-2023",
+    title: "Beef",
+    titleRu: "Грызня",
+    year: 2023,
+    type: "series",
+    poster: "posters/beef-2023.jpg",
+    zip: "subtitles/beef-2023.zip",
+    season: 1,
+    episodesAvailable: 10,
+    episodesTotal: 10,
+    authors: ["paravyan"],
+    ratings: { imdb: 8.0, metacritic: 86 },
+    award: true,
+    description: ""
+  },
+
+  {
+    id: "beef-2026",
+    title: "Beef",
+    titleRu: "Грызня",
+    year: 2026,
+    type: "series",
+    poster: "posters/beef-2026.jpg",
+    zip: "subtitles/beef-2026.zip",
+    season: 2,
+    episodesAvailable: 8,
+    episodesTotal: 8,
+    authors: ["chudnovskaya"],
+    ratings: { imdb: 7.4, metacritic: 77 },
     description: ""
   },
 
@@ -1143,9 +1239,10 @@ const FILMS = [
     poster: "posters/yellowjackets-2026.jpg",
     zip: "subtitles/yellowjackets-2026.zip",
     season: 4,
-    episodesAvailable: 4,
+    episodesAvailable: 5,
     episodesTotal: 10,
     authors: ["focs"],
+    ratings: { imdb: 7.3 },
     description: ""
   },
 
