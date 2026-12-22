@@ -485,9 +485,40 @@ const PEOPLE = {
     href: "https://t.me/russubs"
   },
 
+  deletedmovies: {
+    label: "deletedmovies"
+  },
+
 };
 
 const FILMS = [
+
+  {
+    id: "club-kid-2026-dark",
+    title: "Club Kid",
+    titleRu: "Тусовщик",
+    year: 2026,
+    badge: "Updates soon",
+    shift: 8,
+    poster: "posters/club-kid-2026.jpg",
+    srt: "subtitles/club-kid-2026-dark.srt",
+    authors: ["dark", "summer", "chatAndalou"],
+    ratings: { imdb: 8.4, metacritic: 81, letterboxd: 4.4 },
+    description: ""
+  },
+
+  {
+    id: "club-kid-2026-deletedmovies",
+    title: "Club Kid",
+    titleRu: "Тусовщик",
+    year: 2026,
+    shift: 8,
+    poster: "posters/club-kid-2026.jpg",
+    srt: "subtitles/club-kid-2026-deletedmovies.srt",
+    authors: ["deletedmovies"],
+    ratings: { imdb: 8.4, metacritic: 81, letterboxd: 4.4 },
+    description: ""
+  },
 
   {
     id: "harry-potter-and-the-sorcerers-stone-2001",
@@ -5558,7 +5589,7 @@ function t(key){
 function shownTitle(film){
   return (lang === "ru" && film.titleRu) ? film.titleRu : film.title;
 }
-const BADGE_RU = { "Director's cut": "Режиссёр. версия" };
+const BADGE_RU = { "Director's cut": "Режиссёр. версия", "Updates soon": "Скоро обновим" };
 function shownBadge(film){
   return (lang === "ru" && BADGE_RU[film.badge]) ? BADGE_RU[film.badge] : film.badge;
 }
@@ -5704,6 +5735,11 @@ function posterPalette(img){
         lights: ["hsl(92 32% 90%)", "hsl(54 42% 90%)", "hsl(210 28% 90%)"],
         darks: ["hsl(92 32% 32%)", "hsl(54 42% 32%)", "hsl(210 28% 32%)"],
         weights: [0.55, 0.25, 0.2]
+      },
+      "club-kid-2026.jpg": {
+        lights: ["hsl(338 52% 90%)", "hsl(18 68% 90%)", "hsl(46 72% 90%)"],
+        darks: ["hsl(338 52% 44%)", "hsl(18 68% 45%)", "hsl(46 72% 44%)"],
+        weights: [0.35, 0.35, 0.3]
       }
     };
     const _base = (img.currentSrc || img.src || "").split("/").pop().split("?")[0];
