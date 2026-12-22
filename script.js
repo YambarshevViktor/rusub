@@ -468,6 +468,10 @@ const PEOPLE = {
     label: "Анна Паравян"
   },
 
+  verma: {
+    label: "Екатерина Верма"
+  },
+
   chudnovskaya: {
     label: "Екатерина Чудновская"
   },
@@ -486,6 +490,18 @@ const PEOPLE = {
 const FILMS = [
 
   {
+    id: "harry-potter-and-the-sorcerers-stone-2001",
+    title: "Harry Potter and the Sorcerer's Stone",
+    titleRu: "Гарри Поттер и философский камень",
+    year: 2001,
+    badge: "Director's cut",
+    poster: "posters/harry-potter-and-the-sorcerers-stone-2001.jpg",
+    srt: "subtitles/harry-potter-and-the-sorcerers-stone-2001.srt",
+    ratings: { imdb: 7.7, metacritic: 65, letterboxd: 3.8 },
+    description: ""
+  },
+
+  {
     id: "hunting-season-2012",
     title: "Hunting Season",
     titleRu: "Сезон охоты",
@@ -498,6 +514,18 @@ const FILMS = [
     episodesTotal: 8,
     authors: ["rusub"],
     ratings: { imdb: 7.0 },
+    description: ""
+  },
+
+  {
+    id: "a-matter-of-life-and-death-1946",
+    title: "A Matter of Life and Death",
+    titleRu: "Лестница в небо",
+    year: 1946,
+    poster: "posters/a-matter-of-life-and-death-1946.jpg",
+    srt: "subtitles/a-matter-of-life-and-death-1946.srt",
+    authors: ["genco"],
+    ratings: { imdb: 8.0, letterboxd: 4.3 },
     description: ""
   },
 
@@ -515,6 +543,18 @@ const FILMS = [
     authors: ["smirnova"],
     ratings: { imdb: 8.1, metacritic: 78 },
     award: true,
+    description: ""
+  },
+
+  {
+    id: "our-son-2023",
+    title: "Our Son",
+    titleRu: "Наш сын",
+    year: 2023,
+    poster: "posters/our-son-2023.jpg",
+    srt: "subtitles/our-son-2023.srt",
+    authors: ["paravyan"],
+    ratings: { letterboxd: 3.2 },
     description: ""
   },
 
@@ -549,6 +589,18 @@ const FILMS = [
     authors: ["hdrezka"],
     ratings: { imdb: 8.5, metacritic: 92 },
     award: true,
+    description: ""
+  },
+
+  {
+    id: "the-thursday-murder-club-2025",
+    title: "The Thursday Murder Club",
+    titleRu: "Клуб убийств по четвергам",
+    year: 2025,
+    poster: "posters/the-thursday-murder-club-2025.jpg",
+    srt: "subtitles/the-thursday-murder-club-2025.srt",
+    authors: ["verma"],
+    ratings: { imdb: 6.5, metacritic: 60, letterboxd: 3.0 },
     description: ""
   },
 
@@ -5284,7 +5336,8 @@ const AUTHOR_ICON = '<path d="M2.5 2 v4.2 a2 2 0 0 0 2 2 h7"/><path d="M8.5 5.6 
 // Переключатель живёт в #filters (рендерится из JS, стили переиспользует
 // от .type-option — CSS не трогаем). Выбор хранится в localStorage.
 // Правила: srt/zip/ass, имена авторов, названия рейтингов и содержимое
-// полей FILMS (title/titleRu/description/badge) не переводятся — только UI.
+// полей FILMS (title/titleRu/description) не переводятся — только UI.
+// Бейдж Director's cut переводится на русский через BADGE_RU.
 // В РУ-режиме крупным идёт titleRu, оригинал — второй строкой (.title-orig).
 const STRINGS = {
   en: {
@@ -5402,6 +5455,10 @@ function t(key){
 // Название, крупно показанное на карточке; в РУ-режиме — русское (с фолбэком).
 function shownTitle(film){
   return (lang === "ru" && film.titleRu) ? film.titleRu : film.title;
+}
+const BADGE_RU = { "Director's cut": "Режиссёр. версия" };
+function shownBadge(film){
+  return (lang === "ru" && BADGE_RU[film.badge]) ? BADGE_RU[film.badge] : film.badge;
 }
 
 // Скачивается всегда только ОДИН сезон целиком (один zip), поэтому подпись
@@ -5796,7 +5853,7 @@ function makeCard(film, i, shift){
       <span class="poster-content">
         <span class="year">${film.year}</span>
         ${episodes ? `<span class="episodes">${escapeHtml(episodes)}</span>` : ""}
-        ${film.badge ? `<span class="badge">${escapeHtml(film.badge)}</span>` : ""}
+        ${film.badge ? `<span class="badge">${escapeHtml(shownBadge(film))}</span>` : ""}
         ${film.ai ? `<span class="ai-badge">AI-assisted</span>` : ""}
 
         <span class="title-wrap">
