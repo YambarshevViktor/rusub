@@ -502,6 +502,108 @@ const FILMS = [
   },
 
   {
+    id: "harry-potter-and-the-chamber-of-secrets-2002",
+    title: "Harry Potter and the Chamber of Secrets",
+    titleRu: "Гарри Поттер и Тайная комната",
+    year: 2002,
+    badge: "Director's cut",
+    poster: "posters/harry-potter-and-the-chamber-of-secrets-2002.jpg",
+    srt: "subtitles/harry-potter-and-the-chamber-of-secrets-2002.srt",
+    ratings: { imdb: 7.5, metacritic: 63, letterboxd: 3.66 },
+    description: ""
+  },
+
+  {
+    id: "harry-potter-and-the-prisoner-of-azkaban-2004",
+    title: "Harry Potter and the Prisoner of Azkaban",
+    titleRu: "Гарри Поттер и узник Азкабана",
+    year: 2004,
+    poster: "posters/harry-potter-and-the-prisoner-of-azkaban-2004.jpg",
+    srt: "subtitles/harry-potter-and-the-prisoner-of-azkaban-2004.srt",
+    ratings: { imdb: 7.9, metacritic: 82, letterboxd: 4.16 },
+    description: ""
+  },
+
+  {
+    id: "harry-potter-and-the-goblet-of-fire-2005",
+    title: "Harry Potter and the Goblet of Fire",
+    titleRu: "Гарри Поттер и Кубок огня",
+    year: 2005,
+    poster: "posters/harry-potter-and-the-goblet-of-fire-2005.jpg",
+    srt: "subtitles/harry-potter-and-the-goblet-of-fire-2005.srt",
+    ratings: { imdb: 7.7, metacritic: 81, letterboxd: 3.91 },
+    description: ""
+  },
+
+  {
+    id: "harry-potter-and-the-order-of-the-phoenix-2007",
+    title: "Harry Potter and the Order of the Phoenix",
+    titleRu: "Гарри Поттер и Орден Феникса",
+    year: 2007,
+    poster: "posters/harry-potter-and-the-order-of-the-phoenix-2007.jpg",
+    srt: "subtitles/harry-potter-and-the-order-of-the-phoenix-2007.srt",
+    ratings: { imdb: 7.5, metacritic: 71, letterboxd: 3.72 },
+    description: ""
+  },
+
+  {
+    id: "harry-potter-and-the-half-blood-prince-2009",
+    title: "Harry Potter and the Half-Blood Prince",
+    titleRu: "Гарри Поттер и Принц-полукровка",
+    year: 2009,
+    poster: "posters/harry-potter-and-the-half-blood-prince-2009.jpg",
+    srt: "subtitles/harry-potter-and-the-half-blood-prince-2009.srt",
+    ratings: { imdb: 7.6, metacritic: 78, letterboxd: 3.76 },
+    description: ""
+  },
+
+  {
+    id: "harry-potter-and-the-deathly-hallows-part-1-2010",
+    title: "Harry Potter and the Deathly Hallows: Part 1",
+    titleRu: "Гарри Поттер и Дары Смерти: Часть I",
+    year: 2010,
+    poster: "posters/harry-potter-and-the-deathly-hallows-part-1-2010.jpg",
+    srt: "subtitles/harry-potter-and-the-deathly-hallows-part-1-2010.srt",
+    ratings: { imdb: 7.7, metacritic: 65, letterboxd: 3.75 },
+    description: ""
+  },
+
+  {
+    id: "harry-potter-and-the-deathly-hallows-part-2-2011",
+    title: "Harry Potter and the Deathly Hallows: Part 2",
+    titleRu: "Гарри Поттер и Дары Смерти: Часть II",
+    year: 2011,
+    poster: "posters/harry-potter-and-the-deathly-hallows-part-2-2011.jpg",
+    srt: "subtitles/harry-potter-and-the-deathly-hallows-part-2-2011.srt",
+    ratings: { imdb: 8.1, metacritic: 85, letterboxd: 4.04 },
+    description: ""
+  },
+
+  {
+    id: "mouse-2026",
+    title: "Mouse",
+    titleRu: "Мышь",
+    year: 2026,
+    poster: "posters/mouse-2026.jpg",
+    srt: "subtitles/mouse-2026.srt",
+    authors: ["one"],
+    ratings: { imdb: 8.0, letterboxd: 4.02 },
+    description: ""
+  },
+
+  {
+    id: "proxies-2026",
+    title: "Proxies",
+    titleRu: "От чужого имени",
+    year: 2026,
+    poster: "posters/proxies-2026.jpg",
+    srt: "subtitles/proxies-2026.srt",
+    authors: ["platonova"],
+    ratings: { imdb: 7.5, letterboxd: 3.67 },
+    description: ""
+  },
+
+  {
     id: "hunting-season-2012",
     title: "Hunting Season",
     titleRu: "Сезон охоты",
