@@ -81,6 +81,9 @@ ${items}
 let html = fs.readFileSync("index.html", "utf8");
 html = html
   .replace(/(href=")styles\.css(\?v=[0-9a-f]{8})?(")/, `$1${assetTag("styles.css")}$3`)
+  .replace(/(href=")holidays\/holidays\.css(\?v=[0-9a-f]{8})?(")/, `$1${assetTag("holidays/holidays.css")}$3`)
+  .replace(/(src=")holidays\/snow\.js(\?v=[0-9a-f]{8})?(")/, `$1${assetTag("holidays/snow.js")}$3`)
+  .replace(/(src=")holidays\/garland\.js(\?v=[0-9a-f]{8})?(")/, `$1${assetTag("holidays/garland.js")}$3`)
   .replace(/(src=")script\.js(\?v=[0-9a-f]{8})?(")/, `$1${assetTag("script.js")}$3`);
 if(/<noscript>[\s\S]*?<\/noscript>/.test(html)){
   html = html.replace(/<noscript>[\s\S]*?<\/noscript>/, noscriptBlock);
