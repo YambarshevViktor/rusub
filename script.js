@@ -502,6 +502,18 @@ const PEOPLE = {
 const FILMS = [
 
   {
+    id: "ebenezer-2026",
+    title: "Ebenezer",
+    titleRu: "Скрудж",
+    year: 2026,
+    poster: "posters/ebenezer-2026.jpg",
+    srt: "subtitles/ebenezer-2026.srt",
+    authors: ["hdrezka"],
+    ratings: { imdb: 7.2, metacritic: 46, letterboxd: 3.2 },
+    description: ""
+  },
+
+  {
     id: "once-upon-a-time-in-hollywood-2019",
     title: "Once Upon a Time... in Hollywood",
     titleRu: "Однажды в… Голливуде",
