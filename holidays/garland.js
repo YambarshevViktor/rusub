@@ -735,7 +735,8 @@ function createGarland(canvas, wrap){
 
   function onPointerMove(e){
     if(!layout) return;
-    const x = e.clientX, y = e.clientY;
+    // Полотно прибито к верху документа, поэтому координаты курсора — в координатах страницы.
+    const x = e.clientX, y = e.clientY + (view.scrollY || 0);
     pointer.x = x; pointer.y = y;
     pointer.over = x >= -40 && x <= width + 40 && y >= -40 && y <= height + 120;
     if(!pointer.has){
