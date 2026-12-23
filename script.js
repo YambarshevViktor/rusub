@@ -485,6 +485,14 @@ const PEOPLE = {
     href: "https://t.me/russubs"
   },
 
+  cherpnin: {
+    label: "Михаил Черпнин"
+  },
+
+  rakitina: {
+    label: "Марина Ракитина"
+  },
+
   deletedmovies: {
     label: "deletedmovies"
   },
@@ -494,11 +502,35 @@ const PEOPLE = {
 const FILMS = [
 
   {
+    id: "once-upon-a-time-in-hollywood-2019",
+    title: "Once Upon a Time... in Hollywood",
+    titleRu: "Однажды в… Голливуде",
+    year: 2019,
+    poster: "posters/once-upon-a-time-in-hollywood-2019.jpg",
+    srt: "subtitles/once-upon-a-time-in-hollywood-2019.srt",
+    authors: ["cherpnin"],
+    ratings: { imdb: 7.6, metacritic: 84, letterboxd: 3.8 },
+    award: true,
+    description: ""
+  },
+
+  {
+    id: "the-further-mis-adventures-of-cliff-booth-2026",
+    title: "The Further Mis-Adventures of Cliff Booth",
+    titleRu: "Новые похождения Клиффа Бута",
+    year: 2026,
+    poster: "posters/the-further-mis-adventures-of-cliff-booth-2026.jpg",
+    srt: "subtitles/the-further-mis-adventures-of-cliff-booth-2026.srt",
+    authors: ["rakitina"],
+    ratings: { imdb: 7.8, metacritic: 68, letterboxd: 3.6 },
+    description: ""
+  },
+
+  {
     id: "club-kid-2026-dark",
     title: "Club Kid",
     titleRu: "Тусовщик",
     year: 2026,
-    badge: "Updates soon",
     shift: 8,
     poster: "posters/club-kid-2026.jpg",
     srt: "subtitles/club-kid-2026-dark.srt",
