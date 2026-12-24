@@ -695,6 +695,22 @@ const FILMS = [
   },
 
   {
+    id: "hunting-season-2015",
+    title: "Hunting Season",
+    titleRu: "Сезон охоты",
+    year: 2015,
+    type: "series",
+    poster: "posters/hunting-season-2015.jpg",
+    zip: "subtitles/hunting-season-2015.zip",
+    season: 2,
+    episodesAvailable: 4,
+    episodesTotal: 4,
+    authors: ["rusub"],
+    ratings: { imdb: 7.5 },
+    description: ""
+  },
+
+  {
     id: "a-matter-of-life-and-death-1946",
     title: "A Matter of Life and Death",
     titleRu: "Лестница в небо",
