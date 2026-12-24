@@ -517,6 +517,7 @@ const FILMS = [
     episodesAvailable: 8,
     episodesTotal: 8,
     authors: ["verma"],
+    ratings: { imdb: 7.1 },
     description: ""
   },
 
@@ -532,6 +533,7 @@ const FILMS = [
     episodesAvailable: 8,
     episodesTotal: 8,
     authors: ["evo"],
+    ratings: { imdb: 7.2 },
     description: ""
   },
 
