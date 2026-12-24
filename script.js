@@ -472,6 +472,10 @@ const PEOPLE = {
     label: "Екатерина Верма"
   },
 
+  evo: {
+    label: "Юлия Эво"
+  },
+
   chudnovskaya: {
     label: "Екатерина Чудновская"
   },
@@ -513,6 +517,21 @@ const FILMS = [
     episodesAvailable: 8,
     episodesTotal: 8,
     authors: ["verma"],
+    description: ""
+  },
+
+  {
+    id: "holy-family-2023",
+    title: "Holy Family",
+    titleRu: "Святое семейство",
+    year: 2023,
+    type: "series",
+    poster: "posters/holy-family-2023.jpg",
+    zip: "subtitles/holy-family-2023.zip",
+    season: 2,
+    episodesAvailable: 8,
+    episodesTotal: 8,
+    authors: ["evo"],
     description: ""
   },
 
