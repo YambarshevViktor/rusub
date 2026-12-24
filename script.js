@@ -502,6 +502,21 @@ const PEOPLE = {
 const FILMS = [
 
   {
+    id: "holy-family-2022",
+    title: "Holy Family",
+    titleRu: "Святое семейство",
+    year: 2022,
+    type: "series",
+    poster: "posters/holy-family-2022.jpg",
+    zip: "subtitles/holy-family-2022.zip",
+    season: 1,
+    episodesAvailable: 8,
+    episodesTotal: 8,
+    authors: ["verma"],
+    description: ""
+  },
+
+  {
     id: "ebenezer-2026",
     title: "Ebenezer",
     titleRu: "Скрудж",
