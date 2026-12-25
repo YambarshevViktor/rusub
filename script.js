@@ -501,9 +501,48 @@ const PEOPLE = {
     label: "deletedmovies"
   },
 
+  hbo: {
+    label: "HBO"
+  },
+
+  onetenthmm: {
+    label: "Onetenthmm"
+  },
+
 };
 
 const FILMS = [
+
+  {
+    id: "harry-potter-2026-hbo",
+    title: "Harry Potter",
+    titleRu: "Гарри Поттер",
+    year: 2026,
+    type: "series",
+    poster: "posters/harry-potter-2026.jpg",
+    zip: "subtitles/harry-potter-2026-hbo.zip",
+    season: 1,
+    episodesAvailable: 2,
+    episodesTotal: 8,
+    authors: ["hbo"],
+    description: ""
+  },
+
+  {
+    id: "bait-2026",
+    title: "Bait",
+    titleRu: "Наживка",
+    year: 2026,
+    type: "series",
+    poster: "posters/bait-2026.jpg",
+    zip: "subtitles/bait-2026.zip",
+    season: 1,
+    episodesAvailable: 5,
+    episodesTotal: 6,
+    authors: ["onetenthmm"],
+    ratings: { imdb: 7.3, metacritic: 85 },
+    description: ""
+  },
 
   {
     id: "holy-family-2022",
