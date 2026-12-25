@@ -514,6 +514,21 @@ const PEOPLE = {
 const FILMS = [
 
   {
+    id: "harry-potter-2026-c",
+    title: "Harry Potter",
+    titleRu: "Гарри Поттер",
+    year: 2026,
+    type: "series",
+    poster: "posters/harry-potter-2026.jpg",
+    zip: "subtitles/harry-potter-2026-c.zip",
+    season: 1,
+    episodesAvailable: 2,
+    episodesTotal: 8,
+    authors: ["coolStory"],
+    description: ""
+  },
+
+  {
     id: "harry-potter-2026-hbo",
     title: "Harry Potter",
     titleRu: "Гарри Поттер",
