@@ -509,9 +509,37 @@ const PEOPLE = {
     label: "Onetenthmm"
   },
 
+  cjkmdtqu: {
+    label: "cjkmdtqu"
+  },
+
 };
 
 const FILMS = [
+
+  {
+    id: "the-only-living-pickpocket-in-new-york-2026-afterall",
+    title: "The Only Living Pickpocket in New York",
+    titleRu: "Единственный карманник в Нью-Йорке",
+    year: 2026,
+    poster: "posters/the-only-living-pickpocket-in-new-york-2026.jpg",
+    srt: "subtitles/the-only-living-pickpocket-in-new-york-2026-afterall.srt",
+    authors: ["afterAll"],
+    ratings: { imdb: 7.0, metacritic: 82, letterboxd: 3.5 },
+    description: ""
+  },
+
+  {
+    id: "the-only-living-pickpocket-in-new-york-2026-cjkmdtqu",
+    title: "The Only Living Pickpocket in New York",
+    titleRu: "Единственный карманник в Нью-Йорке",
+    year: 2026,
+    poster: "posters/the-only-living-pickpocket-in-new-york-2026.jpg",
+    srt: "subtitles/the-only-living-pickpocket-in-new-york-2026-cjkmdtqu.srt",
+    authors: ["cjkmdtqu"],
+    ratings: { imdb: 7.0, metacritic: 82, letterboxd: 3.5 },
+    description: ""
+  },
 
   {
     id: "harry-potter-2026-c",
@@ -525,6 +553,7 @@ const FILMS = [
     episodesAvailable: 2,
     episodesTotal: 8,
     authors: ["coolStory"],
+    ratings: { imdb: 8.5 },
     description: ""
   },
 
@@ -540,6 +569,7 @@ const FILMS = [
     episodesAvailable: 2,
     episodesTotal: 8,
     authors: ["hbo"],
+    ratings: { imdb: 8.5 },
     description: ""
   },
 
