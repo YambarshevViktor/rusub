@@ -513,9 +513,53 @@ const PEOPLE = {
     label: "cjkmdtqu"
   },
 
+  muzoboz: {
+    label: "Muzoboz"
+  },
+
+  expressionist: {
+    label: "eXpressionist"
+  },
+
 };
 
 const FILMS = [
+
+  {
+    id: "the-holdovers-2023",
+    title: "The Holdovers",
+    titleRu: "Оставленные",
+    year: 2023,
+    poster: "posters/the-holdovers-2023.jpg",
+    srt: "subtitles/the-holdovers-2023.srt",
+    authors: ["directorCard"],
+    ratings: { imdb: 7.9, metacritic: 82, letterboxd: 4.3 },
+    description: ""
+  },
+
+  {
+    id: "once-upon-a-time-in-the-middle-east-2026",
+    title: "Once Upon a Time in the Middle East",
+    titleRu: "Однажды на Ближнем Востоке",
+    year: 2026,
+    poster: "posters/once-upon-a-time-in-the-middle-east-2026.jpg",
+    srt: "subtitles/once-upon-a-time-in-the-middle-east-2026.srt",
+    authors: ["muzoboz", "expressionist"],
+    ratings: { imdb: 8.3, letterboxd: 4.0 },
+    description: ""
+  },
+
+  {
+    id: "once-upon-a-time-in-harlem-2026",
+    title: "Once Upon a Time in Harlem",
+    titleRu: "Однажды в Гарлеме",
+    year: 2026,
+    poster: "posters/once-upon-a-time-in-harlem-2026.jpg",
+    srt: "subtitles/once-upon-a-time-in-harlem-2026.srt",
+    authors: ["deletedmovies"],
+    ratings: { letterboxd: 4.0 },
+    description: ""
+  },
 
   {
     id: "the-only-living-pickpocket-in-new-york-2026-afterall",
