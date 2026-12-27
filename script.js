@@ -521,9 +521,90 @@ const PEOPLE = {
     label: "eXpressionist"
   },
 
+  kovalenko: {
+    label: "Юлия Коваленко"
+  },
+
+  sonnyb: {
+    label: "SonnyB"
+  },
+
 };
 
 const FILMS = [
+
+  {
+    id: "christmas-again-2014",
+    title: "Christmas, Again",
+    titleRu: "Рождество, опять",
+    year: 2014,
+    poster: "posters/christmas-again-2014.jpg",
+    srt: "subtitles/christmas-again-2014.srt",
+    authors: ["sonnyb"],
+    ratings: { letterboxd: 3.6 },
+    description: ""
+  },
+
+  {
+    id: "the-boy-the-mole-the-fox-and-the-horse-2022",
+    title: "The Boy, the Mole, the Fox and the Horse",
+    titleRu: "Мальчик, Крот, Лис и Конь",
+    year: 2022,
+    poster: "posters/the-boy-the-mole-the-fox-and-the-horse-2022.jpg",
+    srt: "subtitles/the-boy-the-mole-the-fox-and-the-horse-2022.srt",
+    authors: ["kovalenko"],
+    ratings: { imdb: 7.8, metacritic: 75, letterboxd: 3.8 },
+    award: true,
+    description: ""
+  },
+
+  {
+    id: "paddington-the-musical-2025",
+    title: "Paddington: The Musical",
+    titleRu: "Паддингтон. Мюзикл",
+    year: 2025,
+    poster: "posters/paddington-the-musical-2025.jpg",
+    srt: "subtitles/paddington-the-musical-2025.srt",
+    authors: ["wastedTime"],
+    description: ""
+  },
+
+  {
+    id: "tender-loving-care-2026",
+    title: "Tender Loving Care",
+    titleRu: "Нежная забота",
+    year: 2026,
+    poster: "posters/tender-loving-care-2026.jpg",
+    srt: "subtitles/tender-loving-care-2026.srt",
+    authors: ["genco"],
+    ratings: { letterboxd: 3.9 },
+    award: true,
+    description: ""
+  },
+
+  {
+    id: "chronovisor-2026",
+    title: "Chronovisor",
+    titleRu: "Хроновизор",
+    year: 2026,
+    poster: "posters/chronovisor-2026.jpg",
+    srt: "subtitles/chronovisor-2026.srt",
+    authors: ["deletedmovies"],
+    ratings: { letterboxd: 3.9 },
+    description: ""
+  },
+
+  {
+    id: "matapanki-2025",
+    title: "Matapanki",
+    titleRu: "Матапанки",
+    year: 2025,
+    poster: "posters/matapanki-2025.jpg",
+    srt: "subtitles/matapanki-2025.srt",
+    authors: ["kleinzeit"],
+    ratings: { letterboxd: 3.6 },
+    description: ""
+  },
 
   {
     id: "the-holdovers-2023",
@@ -5962,6 +6043,11 @@ function posterPalette(img){
         lights: ["hsl(338 52% 90%)", "hsl(18 68% 90%)", "hsl(46 72% 90%)"],
         darks: ["hsl(338 52% 44%)", "hsl(18 68% 45%)", "hsl(46 72% 44%)"],
         weights: [0.35, 0.35, 0.3]
+      },
+      "paddington-the-musical-2025.jpg": {
+        lights: ["hsl(52 65% 90%)", "hsl(3 70% 90%)", "hsl(232 70% 90%)"],
+        darks: ["hsl(52 65% 32%)", "hsl(3 70% 32%)", "hsl(232 70% 32%)"],
+        weights: [0.2, 0.15, 0.65]
       }
     };
     const _base = (img.currentSrc || img.src || "").split("/").pop().split("?")[0];
