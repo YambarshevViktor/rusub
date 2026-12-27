@@ -560,7 +560,7 @@ const FILMS = [
 
   {
     id: "paddington-the-musical-2025",
-    title: "Paddington: The Musical",
+    title: "Paddington: The Musical",
     titleRu: "Паддингтон. Мюзикл",
     year: 2025,
     poster: "posters/paddington-the-musical-2025.jpg",
