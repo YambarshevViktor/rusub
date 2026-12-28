@@ -534,6 +534,17 @@ const PEOPLE = {
 const FILMS = [
 
   {
+    id: "pompo-the-cinephile-2021",
+    title: "Pompo: The Cinéphile",
+    titleRu: "Киноманка Помпо",
+    year: 2021,
+    poster: "posters/pompo-the-cinephile-2021.jpg",
+    srt: "subtitles/pompo-the-cinephile-2021.srt",
+    ratings: { imdb: 7.2, metacritic: 61, letterboxd: 3.7 },
+    description: ""
+  },
+
+  {
     id: "yellowjackets-2026",
     title: "Yellowjackets",
     titleRu: "Шершни",
