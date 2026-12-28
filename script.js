@@ -534,6 +534,18 @@ const PEOPLE = {
 const FILMS = [
 
   {
+    id: "digger-2026",
+    title: "Digger",
+    titleRu: "Диггер",
+    year: 2026,
+    poster: "posters/digger-2026.jpg",
+    srt: "subtitles/digger-2026.srt",
+    authors: ["hdrezka"],
+    ratings: { imdb: 7.5, metacritic: 46, letterboxd: 3.9 },
+    description: ""
+  },
+
+  {
     id: "christmas-again-2014",
     title: "Christmas, Again",
     titleRu: "Рождество, опять",
