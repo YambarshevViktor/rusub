@@ -534,6 +534,22 @@ const PEOPLE = {
 const FILMS = [
 
   {
+    id: "yellowjackets-2026",
+    title: "Yellowjackets",
+    titleRu: "Шершни",
+    year: 2026,
+    type: "series",
+    poster: "posters/yellowjackets-2026.jpg",
+    zip: "subtitles/yellowjackets-2026.zip",
+    season: 4,
+    episodesAvailable: 6,
+    episodesTotal: 10,
+    authors: ["focs"],
+    ratings: { imdb: 7.4 },
+    description: ""
+  },
+
+  {
     id: "digger-2026",
     title: "Digger",
     titleRu: "Диггер",
@@ -1729,22 +1745,6 @@ const FILMS = [
     episodesTotal: 10,
     authors: ["focs"],
     ratings: { imdb: 7.4, metacritic: 64 },
-    description: ""
-  },
-
-  {
-    id: "yellowjackets-2026",
-    title: "Yellowjackets",
-    titleRu: "Шершни",
-    year: 2026,
-    type: "series",
-    poster: "posters/yellowjackets-2026.jpg",
-    zip: "subtitles/yellowjackets-2026.zip",
-    season: 4,
-    episodesAvailable: 5,
-    episodesTotal: 10,
-    authors: ["focs"],
-    ratings: { imdb: 7.3 },
     description: ""
   },
 
