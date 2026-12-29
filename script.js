@@ -529,9 +529,41 @@ const PEOPLE = {
     label: "SonnyB"
   },
 
+  boris: {
+    label: "BORIS"
+  },
+
 };
 
 const FILMS = [
+
+  {
+    id: "theater-camp-2023",
+    title: "Theater Camp",
+    titleRu: "Театральный лагерь",
+    year: 2023,
+    poster: "posters/theater-camp-2023.jpg",
+    srt: "subtitles/theater-camp-2023.srt",
+    authors: ["rusub"],
+    ratings: { imdb: 6.9, metacritic: 70, letterboxd: 3.6 },
+    description: ""
+  },
+
+  {
+    id: "it-gets-worse-2026",
+    title: "It Gets Worse",
+    titleRu: "Дальше — хуже",
+    year: 2026,
+    type: "series",
+    poster: "posters/it-gets-worse-2026.jpg",
+    zip: "subtitles/it-gets-worse-2026.zip",
+    season: 1,
+    episodesAvailable: 6,
+    episodesTotal: 6,
+    authors: ["boris"],
+    ratings: { imdb: 7.2 },
+    description: ""
+  },
 
   {
     id: "pompo-the-cinephile-2021",
