@@ -550,6 +550,18 @@ const FILMS = [
   },
 
   {
+    id: "a-moment-of-innocence-1996",
+    title: "A Moment of Innocence",
+    titleRu: "Миг невинности",
+    year: 1996,
+    poster: "posters/a-moment-of-innocence-1996.jpg",
+    srt: "subtitles/a-moment-of-innocence-1996.srt",
+    authors: ["genco"],
+    ratings: { letterboxd: 4.3 },
+    description: ""
+  },
+
+  {
     id: "it-gets-worse-2026",
     title: "It Gets Worse",
     titleRu: "Дальше — хуже",
@@ -6098,6 +6110,11 @@ function posterPalette(img){
         lights: ["hsl(338 52% 90%)", "hsl(18 68% 90%)", "hsl(46 72% 90%)"],
         darks: ["hsl(338 52% 44%)", "hsl(18 68% 45%)", "hsl(46 72% 44%)"],
         weights: [0.35, 0.35, 0.3]
+      },
+      "a-moment-of-innocence-1996.jpg": {
+        lights: ["hsl(15 8% 82%)", "hsl(15 8% 82%)", "hsl(15 8% 86%)"],
+        darks: ["hsl(15 8% 22%)", "hsl(15 8% 22%)", "hsl(15 8% 28%)"],
+        weights: [0.34, 0.33, 0.33]
       },
       "paddington-the-musical-2025.jpg": {
         lights: ["hsl(52 65% 90%)", "hsl(3 70% 90%)", "hsl(232 70% 90%)"],
