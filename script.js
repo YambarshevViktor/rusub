@@ -550,6 +550,18 @@ const FILMS = [
   },
 
   {
+    id: "the-hunger-games-sunrise-on-the-reaping-2026",
+    title: "The Hunger Games: Sunrise on the Reaping",
+    titleRu: "Голодные игры: Рассвет жатвы",
+    year: 2026,
+    poster: "posters/the-hunger-games-sunrise-on-the-reaping-2026.jpg",
+    srt: "subtitles/the-hunger-games-sunrise-on-the-reaping-2026.srt",
+    authors: ["hdrezka"],
+    ratings: { imdb: 7.3, metacritic: 55, letterboxd: 3.9 },
+    description: ""
+  },
+
+  {
     id: "a-moment-of-innocence-1996",
     title: "A Moment of Innocence",
     titleRu: "Миг невинности",
