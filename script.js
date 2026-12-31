@@ -533,6 +533,11 @@ const PEOPLE = {
     label: "BORIS"
   },
 
+  inTheMoodForHehe: {
+    label: "in the mood for hehe",
+    href: "https://t.me/fornthg"
+  },
+
 };
 
 const FILMS = [
@@ -546,6 +551,46 @@ const FILMS = [
     srt: "subtitles/theater-camp-2023.srt",
     authors: ["rusub"],
     ratings: { imdb: 6.9, metacritic: 70, letterboxd: 3.6 },
+    description: ""
+  },
+
+  {
+    id: "bait-2026",
+    title: "Bait",
+    titleRu: "Наживка",
+    year: 2026,
+    type: "series",
+    poster: "posters/bait-2026.jpg",
+    zip: "subtitles/bait-2026.zip",
+    season: 1,
+    episodesAvailable: 6,
+    episodesTotal: 6,
+    authors: ["onetenthmm"],
+    ratings: { imdb: 7.3, metacritic: 85 },
+    description: ""
+  },
+
+  {
+    id: "mistaken-for-strangers-2013",
+    title: "Mistaken for Strangers",
+    titleRu: "Принятые за незнакомцев",
+    year: 2013,
+    poster: "posters/mistaken-for-strangers-2013.jpg",
+    srt: "subtitles/mistaken-for-strangers-2013.srt",
+    authors: ["inTheMoodForHehe"],
+    ratings: { letterboxd: 3.8 },
+    description: ""
+  },
+
+  {
+    id: "the-unknown-2026",
+    title: "The Unknown",
+    titleRu: "Неизвестная",
+    year: 2026,
+    poster: "posters/the-unknown-2026.jpg",
+    srt: "subtitles/the-unknown-2026.srt",
+    authors: ["inTheMoodForHehe"],
+    ratings: { letterboxd: 3.3 },
     description: ""
   },
 
@@ -790,22 +835,6 @@ const FILMS = [
     episodesTotal: 8,
     authors: ["hbo"],
     ratings: { imdb: 8.5 },
-    description: ""
-  },
-
-  {
-    id: "bait-2026",
-    title: "Bait",
-    titleRu: "Наживка",
-    year: 2026,
-    type: "series",
-    poster: "posters/bait-2026.jpg",
-    zip: "subtitles/bait-2026.zip",
-    season: 1,
-    episodesAvailable: 5,
-    episodesTotal: 6,
-    authors: ["onetenthmm"],
-    ratings: { imdb: 7.3, metacritic: 85 },
     description: ""
   },
 
